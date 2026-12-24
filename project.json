@@ -7,9 +7,49 @@
     "name": "G1 obstacle walking: SuperMimic vs PPO",
     "description": "A Unitree G1 learns to walk and cross stairs and obstacles with two methods, PPO (model-free) and a SuperMimic-style learned world model, on the same task and GPU, with a comparative analysis.",
     "type": "robotics",
-    "cover": "c2",
-    "cover_file": "assets/cover.svg",
-    "readme": null,
-    "blueprints": [],
-    "blocks": []
+    "cover": "upload",
+    "cover_file": "assets/cover.jpg",
+    "readme": "README.md",
+    "blueprints": [
+        {
+            "name": "1 · Train and compare (SuperMimic vs PPO)",
+            "file": "blueprints/1-train-and-compare-supermimic-vs-ppo.json",
+            "published_version": 2,
+            "nodes": 8
+        },
+        {
+            "name": "2 · Exam and stress tests (saved policies)",
+            "file": "blueprints/2-exam-and-stress-tests-saved-policies.json",
+            "published_version": 1,
+            "nodes": 6
+        },
+        {
+            "name": "Lab · Quick trials",
+            "file": "blueprints/lab-quick-trials.json",
+            "published_version": 6,
+            "nodes": 2
+        }
+    ],
+    "blocks": [
+        {
+            "id": "ws-g1-course-learn",
+            "version": 1,
+            "name": "G1 course · Learn"
+        },
+        {
+            "id": "ws-g1-course-final-exam",
+            "version": 1,
+            "name": "G1 course · Final exam"
+        },
+        {
+            "id": "ws-g1-course-stress-tests",
+            "version": 1,
+            "name": "G1 course · Stress tests"
+        },
+        {
+            "id": "ws-g1-course-dashboard",
+            "version": 11,
+            "name": "G1 course · Dashboard"
+        }
+    ]
 }

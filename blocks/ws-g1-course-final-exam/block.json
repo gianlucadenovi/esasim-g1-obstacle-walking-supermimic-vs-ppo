@@ -1,0 +1,125 @@
+{
+    "id": "ws-g1-course-final-exam",
+    "version": "1",
+    "name": "G1 course · Final exam",
+    "category": "Robotics",
+    "icon": "check",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Both trained G1 policies walk the same obstacle course hundreds of times under the same held-out conditions; scores per obstacle, a replay of each and a written comparison",
+    "help": "Wire the project's assets to Files, the policies of the two Learn blocks to Policies and their learning curves to Curves. results.json feeds the dashboard; report.md says it in words.",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Files",
+            "type": "files",
+            "many": true
+        },
+        {
+            "id": "policies",
+            "label": "Policies",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "curves",
+            "label": "Learning curves",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "json"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "id": "results",
+            "label": "Results",
+            "type": "files",
+            "formats": [
+                "json"
+            ],
+            "help": "results.json: scores, curves and replays"
+        },
+        {
+            "id": "table",
+            "label": "Score table",
+            "type": "table",
+            "formats": [
+                "csv"
+            ]
+        },
+        {
+            "id": "report",
+            "label": "Report",
+            "type": "text",
+            "formats": [
+                "md"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "attempts",
+            "label": "Attempts each",
+            "type": "number",
+            "default": 512,
+            "min": 8,
+            "max": 4096
+        },
+        {
+            "key": "which",
+            "label": "Policy tested",
+            "type": "select",
+            "default": "Best in training",
+            "options": [
+                "Best in training",
+                "Last"
+            ]
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 1000
+        },
+        {
+            "key": "backend",
+            "label": "Backend",
+            "type": "select",
+            "default": "NVIDIA",
+            "options": [
+                "NVIDIA",
+                "CPU"
+            ]
+        }
+    ],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "hardware_by": {
+        "param": "backend",
+        "map": {
+            "CPU": [
+                "cpu"
+            ],
+            "NVIDIA": [
+                "nvidia"
+            ]
+        }
+    },
+    "packages": [
+        "torch",
+        "mujoco>=3.3,<4",
+        "mujoco-warp>=3.5,<4",
+        "warp-lang"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

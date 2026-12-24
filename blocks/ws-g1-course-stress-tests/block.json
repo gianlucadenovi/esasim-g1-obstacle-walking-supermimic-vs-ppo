@@ -1,0 +1,109 @@
+{
+    "id": "ws-g1-course-stress-tests",
+    "version": "1",
+    "name": "G1 course · Stress tests",
+    "category": "Robotics",
+    "icon": "alert",
+    "side": "backend",
+    "customizable": true,
+    "summary": "How trained G1 policies cope with what they never met: balls thrown at them, a trap that learns to topple them, slippery ground, weak motors, noise, delay, speed, load, and an unseen course",
+    "help": "Wire the project's assets to Files (with the projectiles: trap-ball.prop.json and the cardboard box) and the policies of the Learn blocks to Policies. Nothing is trained. stress.json feeds the dashboard's Results; stress.csv has every condition.",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Files",
+            "type": "files",
+            "many": true
+        },
+        {
+            "id": "policies",
+            "label": "Policies",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "pt"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "id": "results",
+            "label": "Results",
+            "type": "files",
+            "formats": [
+                "json"
+            ],
+            "help": "stress.json"
+        },
+        {
+            "id": "table",
+            "label": "Every condition",
+            "type": "table",
+            "formats": [
+                "csv"
+            ],
+            "help": "stress.csv: method, test, level, measure, value, interval"
+        }
+    ],
+    "params": [
+        {
+            "key": "which",
+            "label": "Policy tested",
+            "type": "select",
+            "default": "Best in training",
+            "options": [
+                "Best in training",
+                "Last"
+            ]
+        },
+        {
+            "key": "size",
+            "label": "Attempts, times the usual",
+            "type": "number",
+            "default": 1,
+            "min": 0.1,
+            "max": 4,
+            "help": "1: about 4,000 single balls, 96 walks a condition and 512 walks of the new course for each policy"
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 2000
+        },
+        {
+            "key": "backend",
+            "label": "Backend",
+            "type": "select",
+            "default": "NVIDIA",
+            "options": [
+                "NVIDIA",
+                "CPU"
+            ]
+        }
+    ],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "hardware_by": {
+        "param": "backend",
+        "map": {
+            "CPU": [
+                "cpu"
+            ],
+            "NVIDIA": [
+                "nvidia"
+            ]
+        }
+    },
+    "packages": [
+        "torch",
+        "mujoco>=3.3,<4",
+        "mujoco-warp>=3.5,<4",
+        "warp-lang"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

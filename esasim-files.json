@@ -1,0 +1,2412 @@
+{
+    "esasim": {
+        "kind": "files",
+        "version": 1
+    },
+    "release": null,
+    "datasets": [],
+    "assets": [
+        {
+            "path": "LICENSE_357564211",
+            "size": 1537,
+            "sha256": "98335465f43a20b5850e4651db6e74c4aa1e9fc8e8813d38f345178045c0da50",
+            "zip": "assets/LICENSE_357564211",
+            "in": "repo"
+        },
+        {
+            "path": "armchair_413536033.glb",
+            "size": 4016,
+            "sha256": "eb58eaab0947d01d40bc1a063ace2704c1935efb4b9019b53178f382d32655b5",
+            "zip": "assets/armchair_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "armchair_413536033.prop.json",
+            "size": 2224,
+            "sha256": "bfc4ebe008640e1d7cb1b376c736eea5aec6f227a8efd9adddc695765e6cd955",
+            "zip": "assets/armchair_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "armchair_413536033.webp",
+            "size": 44778,
+            "sha256": "74af6f55aa71b444f1313103c2dfb61d61da059da9338805dad7f5282f580da3",
+            "zip": "assets/armchair_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "armchair_413536033.xml",
+            "size": 1051,
+            "sha256": "f21ec42b1aba30fa71a3e7736974d3a4cfa51a549415b5e81939ec794e747c46",
+            "zip": "assets/armchair_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "balance-beam_413536033.glb",
+            "size": 4832,
+            "sha256": "7d7505c54f69b1f649e743dbe1481957cebc91ebeb2e0a5958c52b8fea6bff8a",
+            "zip": "assets/balance-beam_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "balance-beam_413536033.prop.json",
+            "size": 2255,
+            "sha256": "5bbf2d8531a44d60e961aa9aebab0893ce8f92c8e1b0cd8858d33c175d746ce2",
+            "zip": "assets/balance-beam_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "balance-beam_413536033.webp",
+            "size": 55064,
+            "sha256": "9acac0ff3158b34ddabc8edbed846d457a47affbc7b19fb34747064e817fde36",
+            "zip": "assets/balance-beam_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "balance-beam_413536033.xml",
+            "size": 1017,
+            "sha256": "85970eac6d6a11d7f20a8656127d4946dc4958a29be12a7f020c30cfe159ef0b",
+            "zip": "assets/balance-beam_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "barrel-drum_413536033.glb",
+            "size": 19476,
+            "sha256": "a2969e659c609b5edbe8f51c49d387ac174a256ccf70148fba8f71ed6a9be90d",
+            "zip": "assets/barrel-drum_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "barrel-drum_413536033.prop.json",
+            "size": 1363,
+            "sha256": "f0d7790431d3a10f9878b662e8cd9faa0773e3f6ea4790caafe11c65f8896759",
+            "zip": "assets/barrel-drum_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "barrel-drum_413536033.webp",
+            "size": 47496,
+            "sha256": "1b5ee6ab974697a48bad924e322852793fc239d2fc6f6fb37f673a68061f316b",
+            "zip": "assets/barrel-drum_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "barrel-drum_413536033.xml",
+            "size": 522,
+            "sha256": "77849fd0a3d4f10cb96156b4bc36693bdfe54da0ab7d45eb14a9cc7ac8ab6ebf",
+            "zip": "assets/barrel-drum_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "bench-park_413536033.glb",
+            "size": 4168,
+            "sha256": "033f53bdc8355453bb86336a86a770f8393e28963945449c1f2662d1ef991c43",
+            "zip": "assets/bench-park_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "bench-park_413536033.prop.json",
+            "size": 1952,
+            "sha256": "2c05106bcdf549e1200aa3f0876824bee162a5a0e4344e4b93f4020a4870bfe0",
+            "zip": "assets/bench-park_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "bench-park_413536033.webp",
+            "size": 44266,
+            "sha256": "d141393008ffdd6c0695e89a3fef2bef390d5a5b5471243a269b12a5e38fad76",
+            "zip": "assets/bench-park_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "bench-park_413536033.xml",
+            "size": 820,
+            "sha256": "cdaf21ffeff7d62f7bb6c4abc76def9213a76dce0976f12bbfab6e6cc0713661",
+            "zip": "assets/bench-park_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "block-obstacle-30-cm_413536033.glb",
+            "size": 1860,
+            "sha256": "3edb9981985f8d0b032013f569f8b34d18055e2c6596830d324dca13508e2fdb",
+            "zip": "assets/block-obstacle-30-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "block-obstacle-30-cm_413536033.prop.json",
+            "size": 1412,
+            "sha256": "27b17eb1e4cdd61d4cb3b56e08de0fa09fc21e48430b139e6437509315742c76",
+            "zip": "assets/block-obstacle-30-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "block-obstacle-30-cm_413536033.webp",
+            "size": 21500,
+            "sha256": "b0733accf015951274c8a8b90c0b05b338e4c2d4b79649e5889dde032d6640c9",
+            "zip": "assets/block-obstacle-30-cm_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "block-obstacle-30-cm_413536033.xml",
+            "size": 511,
+            "sha256": "93c2e1acac1ff9a765f34e8f253ef7c5e640d902d321ac4199d11b88b3149ad0",
+            "zip": "assets/block-obstacle-30-cm_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "bollard_413536033.glb",
+            "size": 11336,
+            "sha256": "4cbf963484235505cff0dbfe264daf2da14b7ab42c97720a879ecea7eb6801fb",
+            "zip": "assets/bollard_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "bollard_413536033.prop.json",
+            "size": 1335,
+            "sha256": "62ac680a0f190f9124b8432dbbe4d843d7f891cbfbce176c063ed344ed5fea2b",
+            "zip": "assets/bollard_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "bollard_413536033.webp",
+            "size": 55550,
+            "sha256": "6e2502948d94f58654e1dd6f3416e399df0cd0314779ffe10d26c89ee7a0226a",
+            "zip": "assets/bollard_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "bollard_413536033.xml",
+            "size": 448,
+            "sha256": "6a47f82b6f52fc15cd03b307a6878050fbe4575d03991bf1d2f3a50df1d5fbd0",
+            "zip": "assets/bollard_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-30_413536033.glb",
+            "size": 3464,
+            "sha256": "a07e1f094efa333242356c7e5705b941063322bc5ca75db47dbdfc87ac1aef65",
+            "zip": "assets/box-cardboard-30_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-30_413536033.prop.json",
+            "size": 1377,
+            "sha256": "1c1a77903ac404ca926df914f7364f1638b8eae0d128ba4417e648fed16b1ad5",
+            "zip": "assets/box-cardboard-30_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-30_413536033.webp",
+            "size": 24272,
+            "sha256": "cefb21734d960b9285ab72af5969f2282d50c5f2f29eb34cf66f94ba027e0a59",
+            "zip": "assets/box-cardboard-30_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-30_413536033.xml",
+            "size": 553,
+            "sha256": "6766f629ee6914a060156b251c76e880be9cb4985fee97ff93ea5ae53f13d70e",
+            "zip": "assets/box-cardboard-30_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-50_413536033.glb",
+            "size": 3408,
+            "sha256": "1b5f31bb467e4e805db8b1eff6db98a0891c97387563d233b07e8480f82f64ef",
+            "zip": "assets/box-cardboard-50_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-50_413536033.prop.json",
+            "size": 1386,
+            "sha256": "f93974ee64b12ad9110cb8515de20a20c32d3362fa9c2d817e4ed74ae67fe97e",
+            "zip": "assets/box-cardboard-50_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-50_413536033.webp",
+            "size": 26184,
+            "sha256": "681ab73e27e71ffa9063f214c0c0033a16223a2b133b1893da4b02792997da19",
+            "zip": "assets/box-cardboard-50_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-50_413536033.xml",
+            "size": 566,
+            "sha256": "ebc64606a38d2699a9fec4cecfd55f897350da94be7dbc0daabfd7671a976237",
+            "zip": "assets/box-cardboard-50_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "bucket_413536033.glb",
+            "size": 11612,
+            "sha256": "6dcb6baa7eb368643342cbdad3ea32fd0f080f25b98badec34f92ba4c7edee0c",
+            "zip": "assets/bucket_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "bucket_413536033.prop.json",
+            "size": 1651,
+            "sha256": "de26e28596e8dceedd42dab9fe8cd8fcf57298e61458110ed6773cd66f6fcc9c",
+            "zip": "assets/bucket_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "bucket_413536033.webp",
+            "size": 25914,
+            "sha256": "1e6573027e87cfb1ae0c7e8ad646b5784f0a7b2777fdecb6e8f5afa41784b10e",
+            "zip": "assets/bucket_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "bucket_413536033.xml",
+            "size": 681,
+            "sha256": "70434c0007e5dcae53e41ef46ec0c51829a74001b73608e942bc82c221e2cc8e",
+            "zip": "assets/bucket_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "cabinet-drawers_413536033.glb",
+            "size": 9400,
+            "sha256": "9211c11e5c0c361680016d91099e98698ebd9eeb8caa32146e377e66d4cf45ef",
+            "zip": "assets/cabinet-drawers_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "cabinet-drawers_413536033.prop.json",
+            "size": 1388,
+            "sha256": "70a3b8b4d34b1ab94167623ab43a031acad88fabae30050447962ee4fa68c874",
+            "zip": "assets/cabinet-drawers_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "cabinet-drawers_413536033.webp",
+            "size": 49158,
+            "sha256": "4b5935f22e95e9f3fe401d92681d936cdb85daf7a3d33d31bc4bd3f5e91dca5f",
+            "zip": "assets/cabinet-drawers_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "cabinet-drawers_413536033.xml",
+            "size": 550,
+            "sha256": "6eee9d6924ffa24b1d460f573382d618e91a06533b842ea5bbf586edbce061e1",
+            "zip": "assets/cabinet-drawers_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "chair-office_413536033.glb",
+            "size": 35980,
+            "sha256": "e1cc0f8aba6d0a22ec4fd8eb5de5f7316324b62d1d78a80b87eb3e1b9c3989ee",
+            "zip": "assets/chair-office_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "chair-office_413536033.prop.json",
+            "size": 5163,
+            "sha256": "bff123499d6df291f9e2a129b571c8e03df82794e8ebf101c8e92ff032d7c677",
+            "zip": "assets/chair-office_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "chair-office_413536033.webp",
+            "size": 54880,
+            "sha256": "384bedf465b6b50312169d250516c911d96e872ca91008bc28e8ab2fa49d7c77",
+            "zip": "assets/chair-office_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "chair-office_413536033.xml",
+            "size": 2874,
+            "sha256": "070f5dd73b4260f2802f0cdb75c18bce57878963ffc2a7b699cc7d9473045740",
+            "zip": "assets/chair-office_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "chair-wood_413536033.glb",
+            "size": 6876,
+            "sha256": "7caa1ad35bcb22e0454bb2cc18b3e371622ed18d032e70df6b492886cdceb18b",
+            "zip": "assets/chair-wood_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "chair-wood_413536033.prop.json",
+            "size": 3415,
+            "sha256": "fb6fb4a6565c7dfd1345ad639ece32ebc1fba44a799d1b1ec338015208cb8807",
+            "zip": "assets/chair-wood_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "chair-wood_413536033.webp",
+            "size": 55078,
+            "sha256": "f5509418aa9a51ff92fc473fa905453ae112fee006ad57d9dec70565913a24ab",
+            "zip": "assets/chair-wood_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "chair-wood_413536033.xml",
+            "size": 1799,
+            "sha256": "baf55a0f40719aa0e8e8a519917a31b3ff4d82122feb3725637d34d09d32350e",
+            "zip": "assets/chair-wood_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "cinder-blocks-row_413536033.glb",
+            "size": 4744,
+            "sha256": "4b7c9a1d95acf58cf338c9430358732f1abd2b17b89334e07804e9105c6248fe",
+            "zip": "assets/cinder-blocks-row_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "cinder-blocks-row_413536033.prop.json",
+            "size": 2738,
+            "sha256": "dd6629dd489dab7df38ecd8cfcd3cadf0fadfb8fe9c0688a116a7e39d5aeec0e",
+            "zip": "assets/cinder-blocks-row_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "cinder-blocks-row_413536033.webp",
+            "size": 41410,
+            "sha256": "2f1060c7d32f0862d45132a2ec3cc430f79572cf590e61ef0748294dd872879d",
+            "zip": "assets/cinder-blocks-row_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "cinder-blocks-row_413536033.xml",
+            "size": 1321,
+            "sha256": "350476c9345d76eead9311c0d952c502f18749652893f7315f55b45491fc2b50",
+            "zip": "assets/cinder-blocks-row_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "covers/52c3bb64-04c6-40c2-99a8-bb46561cfb6f.png",
+            "size": 150401,
+            "sha256": "bdd4ab3dcf1085dd32ab8d244c88374ef9cc3d6bf5da0f3a6ff24b84ba9361ea",
+            "zip": "assets/covers/52c3bb64-04c6-40c2-99a8-bb46561cfb6f.png",
+            "in": "repo"
+        },
+        {
+            "path": "crate-plastic_413536033.glb",
+            "size": 4748,
+            "sha256": "8b3db3287b168e08c19c53ed886adccc91d4cd1798eac34bb6e845edb1420fcc",
+            "zip": "assets/crate-plastic_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "crate-plastic_413536033.prop.json",
+            "size": 2545,
+            "sha256": "96373d3e766c2a4600fa5312e852f90edb1ff0cc334b089617253c78a5a5260a",
+            "zip": "assets/crate-plastic_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "crate-plastic_413536033.webp",
+            "size": 27410,
+            "sha256": "46174f5126b3c79e8baa7126199e6ff682c61cb537d5be39de31421853cc6b08",
+            "zip": "assets/crate-plastic_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "crate-plastic_413536033.xml",
+            "size": 1264,
+            "sha256": "74abb8f9dd3f15f88d4976cc8589d752780af0bdac9e53fbba73d13b29a84821",
+            "zip": "assets/crate-plastic_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "desk-office_413536033.glb",
+            "size": 7948,
+            "sha256": "5c93b576cd92b2bd8085fe85cc17c1dba0477de9db132b4917f67fa2e89688e3",
+            "zip": "assets/desk-office_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "desk-office_413536033.prop.json",
+            "size": 2270,
+            "sha256": "5b1c801f807bce314f86c613586f3e81660b292837ff622b0ac453d0ec751c9c",
+            "zip": "assets/desk-office_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "desk-office_413536033.webp",
+            "size": 46500,
+            "sha256": "1996be40ee0a8722155fea5a705d21939a24e3c5336975a0799659104022e07b",
+            "zip": "assets/desk-office_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "desk-office_413536033.xml",
+            "size": 1078,
+            "sha256": "71328609a51698c16f2514c6e433b1146fc506475a90ea8b1bcf03ce3b87f010",
+            "zip": "assets/desk-office_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "door-frame-open_413536033.glb",
+            "size": 10472,
+            "sha256": "619add0fd18aefcf7da1c2a0526300945e2e75e980e94223b3ef2121c7e660be",
+            "zip": "assets/door-frame-open_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "door-frame-open_413536033.prop.json",
+            "size": 2386,
+            "sha256": "6234d12a1dceb6e8ca653513a6fdcd033b0fb68750f788c37fd60187a4592352",
+            "zip": "assets/door-frame-open_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "door-frame-open_413536033.webp",
+            "size": 89794,
+            "sha256": "e0501a86d9d7d2294fc3ee80fd8fcc5fa30885295ee643163942c49edc826350",
+            "zip": "assets/door-frame-open_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "door-frame-open_413536033.xml",
+            "size": 1060,
+            "sha256": "fbf22ed151765c6a623513a154c30cf77dacc461391d057ca2544653e1d75417",
+            "zip": "assets/door-frame-open_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "doorway-threshold_413536033.glb",
+            "size": 4892,
+            "sha256": "d166642761f1611fe109ee620944f4f5ed138578b217095b6f085d050e904cbf",
+            "zip": "assets/doorway-threshold_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "doorway-threshold_413536033.prop.json",
+            "size": 2333,
+            "sha256": "a1831de5e9aa096b2928fa4ffc6a273bd6412dfc1caa12bcf635de0d8615db2e",
+            "zip": "assets/doorway-threshold_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "doorway-threshold_413536033.webp",
+            "size": 89412,
+            "sha256": "595f727a3e1b90021b0b17fc2751d11dd9d84441805d98d9d02f1201b0055ffd",
+            "zip": "assets/doorway-threshold_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "doorway-threshold_413536033.xml",
+            "size": 1043,
+            "sha256": "c043068966839fb38ec9ffb630f9994bd6d5caa77b0748abdef74817838af654",
+            "zip": "assets/doorway-threshold_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "g1-course_357564211.task.json",
+            "size": 4123,
+            "sha256": "5fa49a3e56c442bcd4dbc610438754936527ade7853ea048528376dd4b470baa",
+            "zip": "assets/g1-course_357564211.task.json",
+            "in": "repo"
+        },
+        {
+            "path": "g1-obstacles_357564211.task.json",
+            "size": 3549,
+            "sha256": "7a5406739110ad0f3c3637d967b692bb2ef157a4f299dcc9bbe4d9122fe59945",
+            "zip": "assets/g1-obstacles_357564211.task.json",
+            "in": "repo"
+        },
+        {
+            "path": "g1-stairs-slopes_357564211.task.json",
+            "size": 3570,
+            "sha256": "0583e58c550be5f3126970ba48efed271c34d70b5e82104648b3197753ec1a78",
+            "zip": "assets/g1-stairs-slopes_357564211.task.json",
+            "in": "repo"
+        },
+        {
+            "path": "g1-stand_357564211.task.json",
+            "size": 2776,
+            "sha256": "7393e1673838d381c0e63757ae2afe205e1eb2838eed3e5d49cf4c42283ca579",
+            "zip": "assets/g1-stand_357564211.task.json",
+            "in": "repo"
+        },
+        {
+            "path": "g1-walk_357564211.README.md",
+            "size": 1308,
+            "sha256": "33207229aa66e302d33d10f7c76702c8cb229843604bf1fc655a0c95ddf21e89",
+            "zip": "assets/g1-walk_357564211.README.md",
+            "in": "repo"
+        },
+        {
+            "path": "g1-walk_357564211.card.json",
+            "size": 10416,
+            "sha256": "e79f650704a347879762022584ee0198be323d26ed5b960a5d5b247490fb689a",
+            "zip": "assets/g1-walk_357564211.card.json",
+            "in": "repo"
+        },
+        {
+            "path": "g1-walk_357564211.onnx",
+            "size": 887278,
+            "sha256": "ae2cfd426b9460e817c873a33af20016b87d06cc016c22776d437d1dda1c66cf",
+            "zip": "assets/g1-walk_357564211.onnx",
+            "in": "repo"
+        },
+        {
+            "path": "g1-walk_357564211.policy.pt",
+            "size": 5311404,
+            "sha256": "b13580ae924e822d69ca9bb066b07bb62ffd1021dc8840875ffdac5226e2b2e8",
+            "zip": "assets/g1-walk_357564211.policy.pt",
+            "in": "repo"
+        },
+        {
+            "path": "g1-walk_357564211.task.json",
+            "size": 3603,
+            "sha256": "cf4c70e3ac6a1656350254fc9ad9fc524e644d5d451e524122f25cddd371685d",
+            "zip": "assets/g1-walk_357564211.task.json",
+            "in": "repo"
+        },
+        {
+            "path": "g1-walk_357564211.training.csv",
+            "size": 328192,
+            "sha256": "50b3a730857f4d602a16c496c93c86317c734612dc302fecc16e07309c74ab45",
+            "zip": "assets/g1-walk_357564211.training.csv",
+            "in": "repo"
+        },
+        {
+            "path": "gap-two-platforms_413536033.glb",
+            "size": 2560,
+            "sha256": "33cf6f68be9e44a927eef734150208a1e5e5d8ecd85bb3d64f3aac1a423272d7",
+            "zip": "assets/gap-two-platforms_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "gap-two-platforms_413536033.prop.json",
+            "size": 1697,
+            "sha256": "2abea1120ea95ffbfa0c5d073936c634345bb905a96abf80527cdc81fbbfe438",
+            "zip": "assets/gap-two-platforms_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "gap-two-platforms_413536033.webp",
+            "size": 40476,
+            "sha256": "4221794baadcf37b2d5acf2c98f741757944fceb1a28ea2259f94fd82e16e5fe",
+            "zip": "assets/gap-two-platforms_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "gap-two-platforms_413536033.xml",
+            "size": 687,
+            "sha256": "979abba0e5282c22fbfad07dc2283576a86fd2d5d053e877833feb12d219cab5",
+            "zip": "assets/gap-two-platforms_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "head_link_357564211.STL",
+            "size": 932784,
+            "sha256": "6b002dbcc26052a7bdc78e535d764d005773707b9dfcb1f56d0b3864ba62f548",
+            "zip": "assets/head_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "head_neon_357564211.obj",
+            "size": 27062,
+            "sha256": "17ac8421ef753b5521d237a81637ce29309a3a10c948f4d27da64a9a95d42211",
+            "zip": "assets/head_neon_357564211.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-10-cm_413536033.glb",
+            "size": 9508,
+            "sha256": "89ef09801420c4ec980e2eef0271eaa2cf269bd73aaf6178b5e46069bdd00a01",
+            "zip": "assets/hurdle-10-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-10-cm_413536033.prop.json",
+            "size": 2641,
+            "sha256": "e8f0e16b1cffd1015e320aabf6c84e06eccab0a0f60ebe41474bfaf817b19322",
+            "zip": "assets/hurdle-10-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-10-cm_413536033.webp",
+            "size": 34178,
+            "sha256": "e50996a21eaa8ded1ce0988ee6244ab3fadff92f9a8bdacc6472c3e5ca4d7540",
+            "zip": "assets/hurdle-10-cm_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-10-cm_413536033.xml",
+            "size": 1277,
+            "sha256": "571e366126611dfcd01ffcec4a847e87b7c5da84571276e65c6337a905cdeb39",
+            "zip": "assets/hurdle-10-cm_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-25-cm_413536033.glb",
+            "size": 9492,
+            "sha256": "da7dc6666d52d52591c0d05bdc73b6d7e331c726e0b71819d0d1173320672fbc",
+            "zip": "assets/hurdle-25-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-25-cm_413536033.prop.json",
+            "size": 2653,
+            "sha256": "cff54e9e82551a681a8de586e484bd66ba54a0cfeb1d23390584102b12be074b",
+            "zip": "assets/hurdle-25-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-25-cm_413536033.webp",
+            "size": 40762,
+            "sha256": "83703401099f472a53cdb26f5daad71cac8c4b34f5030baba951563888850c45",
+            "zip": "assets/hurdle-25-cm_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-25-cm_413536033.xml",
+            "size": 1282,
+            "sha256": "9dd5dbe73ba2abafa85535504ece73d22608375dea0d07ae86c6ccd8bec4b6f4",
+            "zip": "assets/hurdle-25-cm_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "jersey-barrier_413536033.glb",
+            "size": 3252,
+            "sha256": "ec297c685d83ce8d217bd4ba0ffe32a98995bc73a5586d13570c13f6e75bd6ca",
+            "zip": "assets/jersey-barrier_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "jersey-barrier_413536033.prop.json",
+            "size": 1973,
+            "sha256": "5053d91c445f56662f28be154038d92e52b00203db481cb998e4034190d9f078",
+            "zip": "assets/jersey-barrier_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "jersey-barrier_413536033.webp",
+            "size": 54468,
+            "sha256": "4877a5bd206d53a4bef23fd7d1e884158ef5db1bde21fc6538b39a2e96d90695",
+            "zip": "assets/jersey-barrier_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "jersey-barrier_413536033.xml",
+            "size": 825,
+            "sha256": "c0135f5296bb2ea516caad14c1bfdfb3873a6307415d832bef09871d30b1e423",
+            "zip": "assets/jersey-barrier_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "kerb-15-cm_413536033.glb",
+            "size": 1828,
+            "sha256": "2528ff1e3a3388e38bcf1ec006e4f0fc7e25c7ef11e27f5c8854b5543c495979",
+            "zip": "assets/kerb-15-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "kerb-15-cm_413536033.prop.json",
+            "size": 1379,
+            "sha256": "f80eeb7f5aab763dbe77f584088460a85db8ac34028ac69587ed588ffaba756e",
+            "zip": "assets/kerb-15-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "kerb-15-cm_413536033.webp",
+            "size": 45316,
+            "sha256": "4f096723e0e565835940a0a0c1a35e2bd982cb1a059c45d4aec46e5709552fbd",
+            "zip": "assets/kerb-15-cm_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "kerb-15-cm_413536033.xml",
+            "size": 468,
+            "sha256": "a93cffe555d3258220cf22a0b2435917757d0a98c7e412254c52f7e7ff4b2284",
+            "zip": "assets/kerb-15-cm_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "ladder-stairs-wood_413536033.glb",
+            "size": 8568,
+            "sha256": "b3cd5f4dc4ddda3b426732b5a5494a6449fd6435d05033200f9bc566ce52a4a0",
+            "zip": "assets/ladder-stairs-wood_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ladder-stairs-wood_413536033.prop.json",
+            "size": 3856,
+            "sha256": "ffdec715ccda92ac6a5cc311ca6fbef67b6e2a4eabda3275b121a81412d79ba1",
+            "zip": "assets/ladder-stairs-wood_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ladder-stairs-wood_413536033.webp",
+            "size": 80304,
+            "sha256": "2c6e1cb27aa4d2b94df9e73d400878092bb0e8e6eb06ec9dd45076e07473565b",
+            "zip": "assets/ladder-stairs-wood_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "ladder-stairs-wood_413536033.xml",
+            "size": 2075,
+            "sha256": "22ab47ac86388e1f686b9f510b60bd7a689c7d397ef7a52cfd58fd3d3633e24a",
+            "zip": "assets/ladder-stairs-wood_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "left_ankle_pitch_link_357564211.STL",
+            "size": 71184,
+            "sha256": "92bd6026c6a9fcb6b60410569c797ae042802a93d0fe5a4b4dcf7bd3a7ce0860",
+            "zip": "assets/left_ankle_pitch_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_ankle_roll_link_357564211.STL",
+            "size": 653384,
+            "sha256": "113f252f6cadcd37239d0af5e41291c777f337b20cee7a11f56864ee1dc08010",
+            "zip": "assets/left_ankle_roll_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_elbow_link_357564211.STL",
+            "size": 88784,
+            "sha256": "4216172f3d98d8abf38ac76b7a79f63debd64d640c31da9b3f8348a781ae32db",
+            "zip": "assets/left_elbow_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_hip_pitch_link_357564211.STL",
+            "size": 181684,
+            "sha256": "b3ec3813d3bcafd060deaa362c6cc03fb8ac53f5dfde862abd8be2ad3074ebd8",
+            "zip": "assets/left_hip_pitch_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_hip_roll_link_357564211.STL",
+            "size": 192184,
+            "sha256": "1d44090940bbe43a8f411e21f39d6789a2f59ac2ddf4594934762ab33f4e05dd",
+            "zip": "assets/left_hip_roll_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_hip_yaw_link_357564211.STL",
+            "size": 296284,
+            "sha256": "8064708d73be607c1535d54d04980a81ec08532ceeeb74f288febfd6c811038a",
+            "zip": "assets/left_hip_yaw_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_knee_link_357564211.STL",
+            "size": 854884,
+            "sha256": "fe1d1813221947a58a71836b5b177c3df2fc6d01282a8729fabe2f9929dcac70",
+            "zip": "assets/left_knee_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_rubber_hand_357564211.STL",
+            "size": 2287484,
+            "sha256": "a1bcb336e1265021870bd7cfb3bb0b3cd2a396efbee86e6c24ee4d5949883431",
+            "zip": "assets/left_rubber_hand_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_shoulder_pitch_link_357564211.STL",
+            "size": 176784,
+            "sha256": "851447573a7e87c9030211798d44ec2e7a2cc002778545445e096d85f8c38ac3",
+            "zip": "assets/left_shoulder_pitch_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_shoulder_roll_link_357564211.STL",
+            "size": 400284,
+            "sha256": "bfb10be4f25bfbd4c06d097031564c02a796a97b62fa7940ad6d908ac98ce0d0",
+            "zip": "assets/left_shoulder_roll_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_shoulder_yaw_link_357564211.STL",
+            "size": 249184,
+            "sha256": "2a01bc9b3e8e662a7187db26086f4a119d898550d7567845972fce064b0385d2",
+            "zip": "assets/left_shoulder_yaw_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_wrist_pitch_link_357564211.STL",
+            "size": 85984,
+            "sha256": "00d2320a3af58f7d2ef7488e6efc3dc36d662b1901e3ebe7503beb5e68439888",
+            "zip": "assets/left_wrist_pitch_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_wrist_roll_link_357564211.STL",
+            "size": 356184,
+            "sha256": "192168c9707249a0a4adc2ae962e3ad7a7f82001a9e423fa53879b57f4c526ba",
+            "zip": "assets/left_wrist_roll_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "left_wrist_yaw_link_357564211.STL",
+            "size": 318684,
+            "sha256": "a15315a890fff672ea5c4ad597970166362036ad5f46c0e2bc47f10b8912d459",
+            "zip": "assets/left_wrist_yaw_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "lib/esasim_component.py",
+            "size": 13382,
+            "sha256": "1e1d1b4068e7807af1f4cd4a793c4bd1bd772e28ee2ab8ae117ea200791589d5",
+            "zip": "assets/lib/esasim_component.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/g1race.py",
+            "size": 54394,
+            "sha256": "f0babc29f9fc72e088e3d91340538301040370b8175e706b2462b38826dbaf8d",
+            "zip": "assets/lib/g1race.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/g1stress.py",
+            "size": 26970,
+            "sha256": "2ad61ba26e1aa8dd578fe1b8fe18b438ba6ce0872095c6ec64d8a981b0ea5e6a",
+            "zip": "assets/lib/g1stress.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_actions.py",
+            "size": 9485,
+            "sha256": "d3a47acabdf89e1ee5f8788fb0a4f1819d6b017ede96282bfcf832e2812c5392",
+            "zip": "assets/lib/rl_actions.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_actuator.py",
+            "size": 13456,
+            "sha256": "1750e135e16cae09306a2b093b7f5b37a62e938fab56fb382e23e4f6e7ecbef2",
+            "zip": "assets/lib/rl_actuator.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_components.py",
+            "size": 15745,
+            "sha256": "ce907b9bfde95f377f9280e029b4f20e95e00d6368acb6b9af924afecb737101",
+            "zip": "assets/lib/rl_components.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_course.py",
+            "size": 40115,
+            "sha256": "4d66322bd0f1717d367a6c9656a5be4a3ab68910be8d464c43b804c3205eb130",
+            "zip": "assets/lib/rl_course.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_devices.py",
+            "size": 10873,
+            "sha256": "757062648094734c1cd48ab2370e66c142888755817ee3a48e9400c4d27d3e8b",
+            "zip": "assets/lib/rl_devices.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_directions.py",
+            "size": 8364,
+            "sha256": "f3a4c860fbe2a401f90a167e43d251f667e9a7ecf86f08bcf938ae2e83e43180",
+            "zip": "assets/lib/rl_directions.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_drive.py",
+            "size": 24340,
+            "sha256": "91047d0df9297eaad17506ac756b0b086d6cdccab9be99650e4c8d02da085504",
+            "zip": "assets/lib/rl_drive.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_env.py",
+            "size": 26376,
+            "sha256": "33006446a91b2f7124c357d535705e8b92ec41eb946ac262e0647afd9923b67b",
+            "zip": "assets/lib/rl_env.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_envlib.py",
+            "size": 7085,
+            "sha256": "bca85565fcd0f78bde247433c5f1afe598f8848a55f3952bee775ae9faec5b18",
+            "zip": "assets/lib/rl_envlib.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_eval.py",
+            "size": 8259,
+            "sha256": "08bd204e65c046cb1e5e2a349bf478a1e4475b0d7700a5a75ca24d00f743d01c",
+            "zip": "assets/lib/rl_eval.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_fetch.py",
+            "size": 3216,
+            "sha256": "f717945b67500b6e81d77ffa6c0535758c6979afc4c4e92fc134489592f0fc7c",
+            "zip": "assets/lib/rl_fetch.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_fixes.py",
+            "size": 26207,
+            "sha256": "2cf34e80055e770d9d3cec94b899736e6b35362a58c22d05ddb5b0c41803bd94",
+            "zip": "assets/lib/rl_fixes.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_fixes2.py",
+            "size": 7903,
+            "sha256": "170ddaa481ee7603e7000806c43e810198080b3f6cd4d527fe52d278ee6e2ceb",
+            "zip": "assets/lib/rl_fixes2.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_import.py",
+            "size": 65644,
+            "sha256": "83be5019a732ce58eb301cba91fb977fda62432a28e87ede6cdc69ac8e0f3e45",
+            "zip": "assets/lib/rl_import.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_loco.py",
+            "size": 19442,
+            "sha256": "344b75c72e22629cea2008faa5cf78a10afbf64b65920c97a11d4e65024f54c8",
+            "zip": "assets/lib/rl_loco.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_loco2.py",
+            "size": 6144,
+            "sha256": "eff316502faca21b22702b5bb8ae7a14a158b8b062f42f65cd701e4d5857982a",
+            "zip": "assets/lib/rl_loco2.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_model.py",
+            "size": 16449,
+            "sha256": "dda18a21e84898bd43af7e0e4525536404b0c23c55341ad2873da3418f450316",
+            "zip": "assets/lib/rl_model.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_parts.py",
+            "size": 4047,
+            "sha256": "9d4439a88b80493a63007ade76cd09881d7afe6fa8bddd8c2327aae28ef7274d",
+            "zip": "assets/lib/rl_parts.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_path.py",
+            "size": 10032,
+            "sha256": "dcba6ebf084a533b50497de8b163ca770fb7e8896cbdcca488291f04fca3e6a8",
+            "zip": "assets/lib/rl_path.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_physcheck.py",
+            "size": 21096,
+            "sha256": "15b471070c0a6ecaad3953b6d647ad3a51300731664c71bddf2fb966b5d7b814",
+            "zip": "assets/lib/rl_physcheck.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_policy.py",
+            "size": 5459,
+            "sha256": "abb8bc0a2359d37841bbb0bc7c4e1b0bcc17f0d9acaec99e83ac0211bd7716de",
+            "zip": "assets/lib/rl_policy.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_ppo.py",
+            "size": 11031,
+            "sha256": "766225fe9c388a069007af14b96f150e9fd67fc5e6b0014f09c5a4b396180fff",
+            "zip": "assets/lib/rl_ppo.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_probe.py",
+            "size": 6789,
+            "sha256": "293b0d58e7e3064acd7adc248470b133b3d8e0f35036beba26ec5d21efb6749e",
+            "zip": "assets/lib/rl_probe.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_profile.py",
+            "size": 10138,
+            "sha256": "ba0379c83d7e48ea96ef598380dc03a23bcbb719ed251f48fa002c0fb6623cee",
+            "zip": "assets/lib/rl_profile.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_recipe.py",
+            "size": 23305,
+            "sha256": "44df389653acf21e1271f9ab99c3b19cff46b9631979c687a2953185bb74efc5",
+            "zip": "assets/lib/rl_recipe.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_sim.py",
+            "size": 13179,
+            "sha256": "9a208b83c55fcfeed184dc7e6c4a8f8cb8d4d1716d4db894c2e10c910e6c790e",
+            "zip": "assets/lib/rl_sim.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_task.py",
+            "size": 7712,
+            "sha256": "a34612fc618ece9efaec5c4ed6674aff6d4f32218fb2f1a741a71c9a7067a7d9",
+            "zip": "assets/lib/rl_task.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_terms.py",
+            "size": 35648,
+            "sha256": "b9a4ad5fe0410b464da26f1ab5cad2943837888a85e25d268c4cb99c7605ac0a",
+            "zip": "assets/lib/rl_terms.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_terms_manip.py",
+            "size": 30096,
+            "sha256": "8de2933413a4cb4597aa2bc6b808d825b9276a241b9a0f214e7508ff8b06e42f",
+            "zip": "assets/lib/rl_terms_manip.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_terms_more.py",
+            "size": 12357,
+            "sha256": "df529c120a3550c91ec46612d333dc07823143db64a961e8ae05c27439a38517",
+            "zip": "assets/lib/rl_terms_more.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_terrain.py",
+            "size": 18009,
+            "sha256": "6b169fd0e34723c558e7317845e59d1fe778a9374932c1ff850e4f77c28eda26",
+            "zip": "assets/lib/rl_terrain.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_tests.py",
+            "size": 4432,
+            "sha256": "38096a008c6e693a9a6ad9ec7a98efb5753a675cf5e5c1f8b0455ffdfa182921",
+            "zip": "assets/lib/rl_tests.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_train.py",
+            "size": 26439,
+            "sha256": "fb71d06582b309909f7c0878d3527c02f1d723328e1da077bbd58ee1df65862b",
+            "zip": "assets/lib/rl_train.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_usd.py",
+            "size": 29116,
+            "sha256": "1ad8704a0c8511f22d921ed190b2e3386bb8fa6a631eacc63726430109d90e22",
+            "zip": "assets/lib/rl_usd.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_via.py",
+            "size": 7523,
+            "sha256": "892153fe96a9c7feafbb3024ec8f32395a49208e0915d89a798df5379ccbd7c4",
+            "zip": "assets/lib/rl_via.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_viz.py",
+            "size": 22520,
+            "sha256": "89f3b6f50b3b365eb36ee8f2d25f0efab02cdb1445e4f06dc324ae9ae39d714c",
+            "zip": "assets/lib/rl_viz.py",
+            "in": "repo"
+        },
+        {
+            "path": "logo_link_357564211.STL",
+            "size": 243384,
+            "sha256": "8f082f6854bbd4d54a2438e773f3c808fac9962c0fa6fd463c8e1ebfdecc8ec5",
+            "zip": "assets/logo_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "low-beam-duck_413536033.glb",
+            "size": 4176,
+            "sha256": "f3d00d1b337b218610572acd15cbaf96274ba8964b91de0ecb6fda4d331e1ce6",
+            "zip": "assets/low-beam-duck_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "low-beam-duck_413536033.prop.json",
+            "size": 2000,
+            "sha256": "944756f0a4220217c6fc0a1a1c157144a3dc36db71447bdeff8dc232df7bc56b",
+            "zip": "assets/low-beam-duck_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "low-beam-duck_413536033.webp",
+            "size": 68830,
+            "sha256": "c0db3b5fbeba2dfe13a45b3ca5749968ee35a44ba0853e5bc3ddfb7f73dafb63",
+            "zip": "assets/low-beam-duck_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "low-beam-duck_413536033.xml",
+            "size": 843,
+            "sha256": "4a082c20d6daef0b0a677270f79b4b8450c6a7501ca1ec5b66a16e8b5bb64bb4",
+            "zip": "assets/low-beam-duck_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "narrow-corridor_413536033.glb",
+            "size": 2504,
+            "sha256": "4ea1b9f8e63806a3044d27537981960b03303a45022fa691d600e9abef1de8d3",
+            "zip": "assets/narrow-corridor_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "narrow-corridor_413536033.prop.json",
+            "size": 1715,
+            "sha256": "65d9dedcac968797e9cc2928da3ab38fc897ea4ec306192737313e9d461614bd",
+            "zip": "assets/narrow-corridor_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "narrow-corridor_413536033.webp",
+            "size": 54466,
+            "sha256": "e621ffda26c2fe73a9e435aed95f915938e8c09d3e4d52cea40131ef0977b473",
+            "zip": "assets/narrow-corridor_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "narrow-corridor_413536033.xml",
+            "size": 675,
+            "sha256": "fe0ef9def2dfd373988fd678d5859ee27801fca32930a699c6e4923e0aedeae8",
+            "zip": "assets/narrow-corridor_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "pallet-euro_413536033.glb",
+            "size": 6880,
+            "sha256": "0abd38ebb219b8561e81e5acb4673cea07b3296792edf046dd44c77e8517b48b",
+            "zip": "assets/pallet-euro_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "pallet-euro_413536033.prop.json",
+            "size": 3377,
+            "sha256": "0fa73ff94d7605cfd19f9418b23017ebb283a3d139ccfa4e78b10b6154d333ec",
+            "zip": "assets/pallet-euro_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "pallet-euro_413536033.webp",
+            "size": 37334,
+            "sha256": "aa31e22240c3d5acadb8b3a9cb6eb640b40478099c2ca5bce64bc6b90f037cab",
+            "zip": "assets/pallet-euro_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "pallet-euro_413536033.xml",
+            "size": 1786,
+            "sha256": "452354a8063c15ac619eca7a43df97e61baf6423554c365657f4c5d84b681e40",
+            "zip": "assets/pallet-euro_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "pelvis_357564211.STL",
+            "size": 1060884,
+            "sha256": "942d3a513ead676e76bc96ec18e270c267b5019f0de21add17b8fee9acbb5d09",
+            "zip": "assets/pelvis_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "pelvis_contour_link_357564211.STL",
+            "size": 1805184,
+            "sha256": "cbd1b949a1daf598e64a259b4f91a8779682bcecd16d36a87173d9688e0b03cf",
+            "zip": "assets/pelvis_contour_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "pipe-on-floor_413536033.glb",
+            "size": 9552,
+            "sha256": "3a01cb7b669623c4ca369364b25854511924a25f0f7cc17dbea69c116dc1fee6",
+            "zip": "assets/pipe-on-floor_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "pipe-on-floor_413536033.prop.json",
+            "size": 2595,
+            "sha256": "758109f7f150cdd47b56089418f70b849303ce59fa71b55ac8eaec4233c429cb",
+            "zip": "assets/pipe-on-floor_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "pipe-on-floor_413536033.webp",
+            "size": 45764,
+            "sha256": "d9947a062f98bc9b8f03b6b0b28d5cdb69c3f40121cfbad8773ae53fd94014a6",
+            "zip": "assets/pipe-on-floor_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "pipe-on-floor_413536033.xml",
+            "size": 1237,
+            "sha256": "a84b424bde198d5211cb7fbc31975d46ef9e6b85104b79a38989240415d8823b",
+            "zip": "assets/pipe-on-floor_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "plank-bridge_413536033.glb",
+            "size": 4120,
+            "sha256": "3bb0d23bd8e594c5dde040494df6c12f75f521654b9e6abd601fcd055eb4eff8",
+            "zip": "assets/plank-bridge_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "plank-bridge_413536033.prop.json",
+            "size": 1990,
+            "sha256": "dd9c80046acfdbf6a9b7154222d537d7e4537c57dc0642b0cc92e1760281bc98",
+            "zip": "assets/plank-bridge_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "plank-bridge_413536033.webp",
+            "size": 44804,
+            "sha256": "c623ff4c0db625eea5cd57943891d3a3d0954b347cf9ffa06b89ee206b5310d0",
+            "zip": "assets/plank-bridge_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "plank-bridge_413536033.xml",
+            "size": 844,
+            "sha256": "e764bdb891a3780570339233486869ffa7c68c3b23ada99a64ff794e3e1c1b82",
+            "zip": "assets/plank-bridge_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "platform-low-2x2_413536033.glb",
+            "size": 1756,
+            "sha256": "a996e61883445ea636c3d6b91281ad8f07596877f5d20c314c1a4db71fee71ba",
+            "zip": "assets/platform-low-2x2_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "platform-low-2x2_413536033.prop.json",
+            "size": 1433,
+            "sha256": "4dba8f88bdb235bd14c88414d7f06d7b311cd98c86661436cf86ed6810b2cda6",
+            "zip": "assets/platform-low-2x2_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "platform-low-2x2_413536033.webp",
+            "size": 39226,
+            "sha256": "ff9187f55a2fe679ff5a906553d7325a37ec02de737715fd2500f3dea9f39635",
+            "zip": "assets/platform-low-2x2_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "platform-low-2x2_413536033.xml",
+            "size": 498,
+            "sha256": "ef34643dd65064aafb57dd28620dea21a4e412ab1764cd35c7e1b098a3e38cda",
+            "zip": "assets/platform-low-2x2_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "policies/g1_ppo.pt",
+            "size": 1962317,
+            "sha256": "fea5825c2eec420594f514c524391ea91ca9638a8b209ab3ea80f23b0cf30a4b",
+            "zip": "assets/policies/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/g1_supermimic.pt",
+            "size": 6797037,
+            "sha256": "584aa3f6f2866f36ceddd7cb5972e6660b6239c1f0a6419837d57771bf4fe5c4",
+            "zip": "assets/policies/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/ppo-60min/curve_ppo.json",
+            "size": 42930,
+            "sha256": "7ab45234bf4c4d64c70e652ef7591c24e11b08aac3c26bb0347f1f4a5373048d",
+            "zip": "assets/policies/ppo-60min/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/supermimic-60min/curve_supermimic.json",
+            "size": 46401,
+            "sha256": "cf90d9144c608ff043fb234193d1a41290cf92048335a1c2fd6bd78df51fa638",
+            "zip": "assets/policies/supermimic-60min/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-10-deg_413536033.glb",
+            "size": 2376,
+            "sha256": "772258212aaab6d408ada4395031d7445f0cdf184938af4f09036f396b1f6099",
+            "zip": "assets/ramp-10-deg_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-10-deg_413536033.prop.json",
+            "size": 1757,
+            "sha256": "2d0d9fe916ec25e78ce1a31f9598565f8132647ecdf2eafd363bee427e99aade",
+            "zip": "assets/ramp-10-deg_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-10-deg_413536033.webp",
+            "size": 42104,
+            "sha256": "be18c6c16306c55e871a9c4e767bb26b821330ef7e7fa4e1a225c76fbb7b8cb3",
+            "zip": "assets/ramp-10-deg_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-10-deg_413536033.xml",
+            "size": 683,
+            "sha256": "11a495dc5e36dab1f1536a58e3125c69639f1ff7f7f88cadd12486e578adc6cf",
+            "zip": "assets/ramp-10-deg_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-20-deg_413536033.glb",
+            "size": 2376,
+            "sha256": "1486cbafa17246d9bac7ff06c2ec2ba8a8b83137b1d939016a43e392ced3808a",
+            "zip": "assets/ramp-20-deg_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-20-deg_413536033.prop.json",
+            "size": 1756,
+            "sha256": "3a8310dc9b6de0697ffa0f0c0e6002e5d6db34c7ed681e57ee8b98d893b9c608",
+            "zip": "assets/ramp-20-deg_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-20-deg_413536033.webp",
+            "size": 38570,
+            "sha256": "8304fefe008bd24164fdd72d1cda2dfd2f02589febe82a43a6a57ca74a76deb0",
+            "zip": "assets/ramp-20-deg_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-20-deg_413536033.xml",
+            "size": 683,
+            "sha256": "8bbe5db06aec8a87998a5722d4801d57eb65abea3640fd61328d0f2dbadfa5a5",
+            "zip": "assets/ramp-20-deg_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-bridge-up-flat-down_413536033.glb",
+            "size": 2900,
+            "sha256": "13aecd9394710a5fdf71892567e194db1694f97d8610706f7f247ba1794e1742",
+            "zip": "assets/ramp-bridge-up-flat-down_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-bridge-up-flat-down_413536033.prop.json",
+            "size": 2118,
+            "sha256": "b934619c8c6541b899a6e2dd4df7c435285ce4ebb6d0c129a00032560ae2b201",
+            "zip": "assets/ramp-bridge-up-flat-down_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-bridge-up-flat-down_413536033.webp",
+            "size": 56696,
+            "sha256": "83a65924a46826bcbb24035ff00ee4a1367490f82b9a0b6c3215c54361d5adfd",
+            "zip": "assets/ramp-bridge-up-flat-down_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-bridge-up-flat-down_413536033.xml",
+            "size": 956,
+            "sha256": "6c6b3950d6cb8fdde692575834fb70fcb12f1dadec7e97d43e38ca77c022e4de",
+            "zip": "assets/ramp-bridge-up-flat-down_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-loading-steel_413536033.glb",
+            "size": 3144,
+            "sha256": "e5e99343ddc46696e54e8b86e489e3d2d043f2d326eca2b605ebc1b8e7f080fb",
+            "zip": "assets/ramp-loading-steel_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-loading-steel_413536033.prop.json",
+            "size": 1499,
+            "sha256": "2e9a150560b6c1801930814512344f1d19f269f58bd9983c212eb4a5d9b7259c",
+            "zip": "assets/ramp-loading-steel_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-loading-steel_413536033.webp",
+            "size": 44812,
+            "sha256": "95480ab432ab651f2aac2d86ce8b444b3afc2e94436e4355e0589e4ebb86d6f7",
+            "zip": "assets/ramp-loading-steel_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-loading-steel_413536033.xml",
+            "size": 536,
+            "sha256": "c51a66cf1bc4ada2ed518492d4f372fbded69383cdccffa9dcf01147f8e132ed",
+            "zip": "assets/ramp-loading-steel_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-side-slope_413536033.glb",
+            "size": 5444,
+            "sha256": "e1d928601ec1c5a6ac53b049f4b9a1184cdb4924a92ec42e2e54decbe9a1b4f0",
+            "zip": "assets/ramp-side-slope_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-side-slope_413536033.prop.json",
+            "size": 1487,
+            "sha256": "532a7b0a26995546381f4c3ebbbe2536aae1c6b872cf02effeb85eb1fd7d47ce",
+            "zip": "assets/ramp-side-slope_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-side-slope_413536033.webp",
+            "size": 41598,
+            "sha256": "b6dfc065895572c04bc62cbc56897caf45a6f354d3ff4c37741acdceba0ca54f",
+            "zip": "assets/ramp-side-slope_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-side-slope_413536033.xml",
+            "size": 522,
+            "sha256": "e50623b3ced5ff5e0e562fbe1b9adc17751a384b37ec7dbef2fe0e0eaecb2c39",
+            "zip": "assets/ramp-side-slope_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-wave_413536033.glb",
+            "size": 3820,
+            "sha256": "59b843af0fb40f150b6760b7a7ec5cd237e6bc4ea020f9507bd20e0d0377bd5e",
+            "zip": "assets/ramp-wave_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-wave_413536033.prop.json",
+            "size": 2428,
+            "sha256": "25bf68af62f686d05496c6e3bf93b9be74ee383f89482ad4a5abe721d88e5805",
+            "zip": "assets/ramp-wave_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-wave_413536033.webp",
+            "size": 59144,
+            "sha256": "29943dc23d01f8361be5c35491b3dfe9142e4b77379e331d01b048f1e7429152",
+            "zip": "assets/ramp-wave_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-wave_413536033.xml",
+            "size": 1088,
+            "sha256": "2f3f8ea8faaecbcf0f41b5a6e1be065d61b0464e97546367602c059109416a64",
+            "zip": "assets/ramp-wave_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-with-step-top_413536033.glb",
+            "size": 3096,
+            "sha256": "988ecf9b7267d54dcdef14b6dc901a15c47ced0afbd9c9626dce10f309d6d1fe",
+            "zip": "assets/ramp-with-step-top_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-with-step-top_413536033.prop.json",
+            "size": 2049,
+            "sha256": "52b6892ba2311155e95e869c584e5090ff95cb8ae9470ee5c62f641d200c8f9f",
+            "zip": "assets/ramp-with-step-top_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-with-step-top_413536033.webp",
+            "size": 40088,
+            "sha256": "8795a6fbaa68f8f09ae75e924401c6e61f005087b44a9610b9029a5e2671fa7f",
+            "zip": "assets/ramp-with-step-top_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-with-step-top_413536033.xml",
+            "size": 902,
+            "sha256": "59f80cc741169fe0fb87f96a901343eb3f77c08fd4a5a0c3c4db9d972127cd22",
+            "zip": "assets/ramp-with-step-top_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "right_ankle_pitch_link_357564211.STL",
+            "size": 71184,
+            "sha256": "6db1954953e45fe391169aa6611daf9dbcc9522791bee88897f45d22833d49b0",
+            "zip": "assets/right_ankle_pitch_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_ankle_roll_link_357564211.STL",
+            "size": 653784,
+            "sha256": "66d2c44272f8dbd2d3a3c0fee7fa5ebe4c63284e70c1f2252e2b914c506be26e",
+            "zip": "assets/right_ankle_roll_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_elbow_link_357564211.STL",
+            "size": 88784,
+            "sha256": "ab7a14baa5a726ba1a92d300004ddbf761a12ccccf0d78ed03765cf2937b4319",
+            "zip": "assets/right_elbow_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_hip_pitch_link_357564211.STL",
+            "size": 181284,
+            "sha256": "a17e0d3ab1a6e27b4b85d67373a28c0a28aa46dfe3c498270f7cae43cd7fa101",
+            "zip": "assets/right_hip_pitch_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_hip_roll_link_357564211.STL",
+            "size": 192684,
+            "sha256": "836cc421f806b9c7cfbeb6642a122e6600113bfb04d67270436d575292477676",
+            "zip": "assets/right_hip_roll_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_hip_yaw_link_357564211.STL",
+            "size": 296284,
+            "sha256": "a0fca064ff04de71988263d03c2bb21f2fd92c4a7b58491ec7d0c1fd5a235cd6",
+            "zip": "assets/right_hip_yaw_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_knee_link_357564211.STL",
+            "size": 852284,
+            "sha256": "bb3e685fd119145b08ad1f709e13e9bcb0642d4e9062d56cfd8dcec47952b95e",
+            "zip": "assets/right_knee_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_rubber_hand_357564211.STL",
+            "size": 2192684,
+            "sha256": "af04cecbffc0c9707ae83503d6ea6aa392711b6bf480e81b0718527e1abedbdc",
+            "zip": "assets/right_rubber_hand_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_shoulder_pitch_link_357564211.STL",
+            "size": 176784,
+            "sha256": "5c12e3c27a11888606b31f2af190f0d7b253fcf46b07c32a285a9db3e1acdf85",
+            "zip": "assets/right_shoulder_pitch_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_shoulder_roll_link_357564211.STL",
+            "size": 401884,
+            "sha256": "a494a9dbfc8078a4c8ee0c9eb445f3d13526526d33c6b2b69cdac5069eb59939",
+            "zip": "assets/right_shoulder_roll_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_shoulder_yaw_link_357564211.STL",
+            "size": 249984,
+            "sha256": "6c5a40e344b68a2a18aa14a18f0ef5851685b09b2c520ba31a8975ecf0503939",
+            "zip": "assets/right_shoulder_yaw_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_wrist_pitch_link_357564211.STL",
+            "size": 79584,
+            "sha256": "c0cf228fe14f856b5265ffbb5a9e833170b558bf93056e9c28c2f4ffc50a4d37",
+            "zip": "assets/right_wrist_pitch_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_wrist_roll_link_357564211.STL",
+            "size": 356084,
+            "sha256": "9f90555e3707912857f1814f5c62c0c2ea4dc1cc0638f8e104a08acc6ef4ea6b",
+            "zip": "assets/right_wrist_roll_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "right_wrist_yaw_link_357564211.STL",
+            "size": 341484,
+            "sha256": "bd645412746b0ea2d8261fdec383015961d2ad005d40c3eee353fbd5ced0b8fd",
+            "zip": "assets/right_wrist_yaw_link_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "rough-tiles-patch_413536033.glb",
+            "size": 33996,
+            "sha256": "7a180c80825ab49a47efdcbd8ae082a2035866d44b2b1132721e87da3331400a",
+            "zip": "assets/rough-tiles-patch_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "rough-tiles-patch_413536033.prop.json",
+            "size": 20403,
+            "sha256": "697522a2b01e8b80c3dbc92ace980a11b420eec780b15418d67df14843f56d1e",
+            "zip": "assets/rough-tiles-patch_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "rough-tiles-patch_413536033.webp",
+            "size": 44824,
+            "sha256": "c7d9075bb4bf5a5559d01b7b4a0fd9b7e6cc88b32563e47a4f87cbc42d7c0368",
+            "zip": "assets/rough-tiles-patch_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "rough-tiles-patch_413536033.xml",
+            "size": 13083,
+            "sha256": "37e4d3141d975f0c05027d0bd6059e1eff8f176b9bb22ffbc42ed55376770222",
+            "zip": "assets/rough-tiles-patch_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "shelf-unit_413536033.glb",
+            "size": 7772,
+            "sha256": "ad64a498cce31bd0cb5460682add93615baa66e2502c4dded5e3bc2a2f4d6b29",
+            "zip": "assets/shelf-unit_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "shelf-unit_413536033.prop.json",
+            "size": 3415,
+            "sha256": "cf69c08852c134001e3d2f60fc087db039273fc1e81a82d96f0f21b61ed36277",
+            "zip": "assets/shelf-unit_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "shelf-unit_413536033.webp",
+            "size": 80098,
+            "sha256": "8944f56c95ea9f0174fdd90de3fcac1070fa4fda26998efe4bb94365955a2238",
+            "zip": "assets/shelf-unit_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "shelf-unit_413536033.xml",
+            "size": 1741,
+            "sha256": "7d30ec2a9eeda0b5fe9210a21693f42a081b34eff58f7f34010391ee41ca153f",
+            "zip": "assets/shelf-unit_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "sofa-two-seat_413536033.glb",
+            "size": 4016,
+            "sha256": "78f42cc96867ffe2a9ab7fa6a56962bd5356b7195b83f5e58a55048db1280d6f",
+            "zip": "assets/sofa-two-seat_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "sofa-two-seat_413536033.prop.json",
+            "size": 2275,
+            "sha256": "527509131774d87fdcdf23148cf0ba1fa58b98c442c6800ca9d923290f9bf0cf",
+            "zip": "assets/sofa-two-seat_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "sofa-two-seat_413536033.webp",
+            "size": 52006,
+            "sha256": "c762ae2cd4edc92fd4b9e83d586808a2572a13f95258c0c69aee52fe53ea5e46",
+            "zip": "assets/sofa-two-seat_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "sofa-two-seat_413536033.xml",
+            "size": 1096,
+            "sha256": "020702e77636d2ed13705f317dcef5ced7a8267c6e5e6313a8878a06ccf8e3db",
+            "zip": "assets/sofa-two-seat_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "speed-bump_413536033.glb",
+            "size": 11136,
+            "sha256": "4305b21d1526563c0fb3abaf3aca18d9c748a0fad35ffa4d5aa2d78c85abdf45",
+            "zip": "assets/speed-bump_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "speed-bump_413536033.prop.json",
+            "size": 1419,
+            "sha256": "ab474766df16f23597ff72449c46500837036996fc6eb6eef35ff791b4dd5090",
+            "zip": "assets/speed-bump_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "speed-bump_413536033.webp",
+            "size": 36512,
+            "sha256": "17fac4aa4dabd065854eae067819a256935b9cb904c681951d7091a0b5eabde4",
+            "zip": "assets/speed-bump_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "speed-bump_413536033.xml",
+            "size": 483,
+            "sha256": "63630ba8ff6825b42ad9c32336d806a411382971c5d226f8c06fe396dcf29d61",
+            "zip": "assets/speed-bump_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-3-steps-concrete_413536033.glb",
+            "size": 3284,
+            "sha256": "3ee5f071fd2c6e4aac5bee23921d0733986bff43d77f008b1196abb55a1bb6be",
+            "zip": "assets/stairs-3-steps-concrete_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-3-steps-concrete_413536033.prop.json",
+            "size": 2021,
+            "sha256": "0f956c9e92f3bdd9f2314b56041d94804f904005d9af30f9b4ea424128240114",
+            "zip": "assets/stairs-3-steps-concrete_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-3-steps-concrete_413536033.webp",
+            "size": 37500,
+            "sha256": "cc57ac7e09e1da96c952f3b7c7b33e6b31b2865c16a30e8beba345300630326e",
+            "zip": "assets/stairs-3-steps-concrete_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-3-steps-concrete_413536033.xml",
+            "size": 900,
+            "sha256": "c3031123a65f2c36ca87657fe3e52c88e4f8955766bb8f35e71b0d1dd6cef718",
+            "zip": "assets/stairs-3-steps-concrete_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-5-steps-concrete_413536033.glb",
+            "size": 4712,
+            "sha256": "0f3a26d5c9619c677c64dad7f9679d2f6b8431c33c49bc6ffdc015617cba9105",
+            "zip": "assets/stairs-5-steps-concrete_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-5-steps-concrete_413536033.prop.json",
+            "size": 2592,
+            "sha256": "ff62b475b68bbe219d83766f84be00068919ff80f227f3b879a9b7e1a1af467a",
+            "zip": "assets/stairs-5-steps-concrete_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-5-steps-concrete_413536033.webp",
+            "size": 47964,
+            "sha256": "27b6da8ef5ff336a8b4fba53206317db128b57ed7eb93e6e6d7dd23e9ff45129",
+            "zip": "assets/stairs-5-steps-concrete_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-5-steps-concrete_413536033.xml",
+            "size": 1288,
+            "sha256": "33d886fef16eae9a86bf474e477f0f960a2f6d9aa50949345b615ff58c9c37d3",
+            "zip": "assets/stairs-5-steps-concrete_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-8-steps-wood-railing_413536033.glb",
+            "size": 16408,
+            "sha256": "cbcecc684e8b49dd6d883ec3030081cee9d6eeea9e10fd1c749a8f16e459a593",
+            "zip": "assets/stairs-8-steps-wood-railing_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-8-steps-wood-railing_413536033.prop.json",
+            "size": 7127,
+            "sha256": "865d08a0cdbd13138177272618c31c81032f1c9f0e83006c17a610e00691095f",
+            "zip": "assets/stairs-8-steps-wood-railing_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-8-steps-wood-railing_413536033.webp",
+            "size": 94788,
+            "sha256": "a715f55cb9c3d1641fc3020283cdf572c5ff5205939a376f51af3176400a1199",
+            "zip": "assets/stairs-8-steps-wood-railing_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-8-steps-wood-railing_413536033.xml",
+            "size": 4400,
+            "sha256": "f5df4759be3f6d58e8814e04f619efadbb4c800927c8d4692c16d4a0162b964a",
+            "zip": "assets/stairs-8-steps-wood-railing_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-bridge-up-over-down_413536033.glb",
+            "size": 7608,
+            "sha256": "afc49d4d4ca96366cd91d96459b9928bb5d788360294ff141f8fd280fc4d05c7",
+            "zip": "assets/stairs-bridge-up-over-down_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-bridge-up-over-down_413536033.prop.json",
+            "size": 3749,
+            "sha256": "d36f83f721a70bd9b1a6412a63c7142a71aada9ce21134a3360fb44431f5d5f3",
+            "zip": "assets/stairs-bridge-up-over-down_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-bridge-up-over-down_413536033.webp",
+            "size": 54766,
+            "sha256": "a751064487f548841f88a21336bd7182bbd80d8892abcfbbb751e8e2d7cfb8ff",
+            "zip": "assets/stairs-bridge-up-over-down_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-bridge-up-over-down_413536033.xml",
+            "size": 2066,
+            "sha256": "87d3ba9ab25a0340730b80ca71430d6f062f1d63bb4a2b442e602a6d6d4ab089",
+            "zip": "assets/stairs-bridge-up-over-down_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-l-landing_413536033.glb",
+            "size": 8324,
+            "sha256": "04a6867222a902f6145d6905d4c2e4715b36e4ae0c132b7d3f12da94d7941ea0",
+            "zip": "assets/stairs-l-landing_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-l-landing_413536033.prop.json",
+            "size": 4079,
+            "sha256": "bf34d4f07ed73b110b9287001ce9299233feecce71c6b2efd50705354459bdc4",
+            "zip": "assets/stairs-l-landing_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-l-landing_413536033.webp",
+            "size": 72468,
+            "sha256": "747a99a625f0dd7acd6543598fbf833de05766a17f7eee3ee90708959675718e",
+            "zip": "assets/stairs-l-landing_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-l-landing_413536033.xml",
+            "size": 2195,
+            "sha256": "c5df171d4fd26974e98fb3c52c20a24fe47e48cdde50868cc6f843fab0f7679e",
+            "zip": "assets/stairs-l-landing_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-open-steel-10-steps_413536033.glb",
+            "size": 10760,
+            "sha256": "4ee3526326234a1a84fa7bb8ed04d6604366c7965a5d7c0d8f736b7b7e0eb903",
+            "zip": "assets/stairs-open-steel-10-steps_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-open-steel-10-steps_413536033.prop.json",
+            "size": 4727,
+            "sha256": "d87a324fec891779b4cda401dcd772953013d8b75480d2f4c60d8072d15b32c5",
+            "zip": "assets/stairs-open-steel-10-steps_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-open-steel-10-steps_413536033.webp",
+            "size": 78128,
+            "sha256": "ebae28188bc262e3ead7eb555c05f4e9528ea65574a9fb40ab5d749d146254fb",
+            "zip": "assets/stairs-open-steel-10-steps_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-open-steel-10-steps_413536033.xml",
+            "size": 2727,
+            "sha256": "a328ccbfc253dbce48e7e77e736005addaa1d5b9dcc49a0c712d85855cfaf67c",
+            "zip": "assets/stairs-open-steel-10-steps_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-pyramid-up-down_413536033.glb",
+            "size": 3992,
+            "sha256": "6fa824c0c4096c3177e54be535c7751f35f6063a4d2f691e654197098f45887e",
+            "zip": "assets/stairs-pyramid-up-down_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-pyramid-up-down_413536033.prop.json",
+            "size": 2328,
+            "sha256": "33fda2ab7964267fc12a563bab32553be3be2f155056b7c34450ed71e9dc57c4",
+            "zip": "assets/stairs-pyramid-up-down_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-pyramid-up-down_413536033.webp",
+            "size": 59386,
+            "sha256": "0068e125185e95eed240cfcbe9164edc828e8393abef6b176ce981653b471316",
+            "zip": "assets/stairs-pyramid-up-down_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-pyramid-up-down_413536033.xml",
+            "size": 1069,
+            "sha256": "07158b688b2839f4a5f5ff74b6427f6b004bdba5304838be543195c57caf3745",
+            "zip": "assets/stairs-pyramid-up-down_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-steep-6-steps_413536033.glb",
+            "size": 10632,
+            "sha256": "e9c58998af2c5f6672ec40f575ee653df33ab1efe9578e9b5fe014921234b345",
+            "zip": "assets/stairs-steep-6-steps_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-steep-6-steps_413536033.prop.json",
+            "size": 2889,
+            "sha256": "cc6ffd0ce9cb4eb0a87b267778962f5c4bcca903d8c56a07a94a6b43fbbb1a51",
+            "zip": "assets/stairs-steep-6-steps_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-steep-6-steps_413536033.webp",
+            "size": 57920,
+            "sha256": "c89b977475d0d1e2568840a3002a89f7f45f6e6f455914519692b8bd9e88c23b",
+            "zip": "assets/stairs-steep-6-steps_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-steep-6-steps_413536033.xml",
+            "size": 1431,
+            "sha256": "2d149ac9f85d60eef61dd85af5239b21cbbbfe52728c938ed14ff97476eb35fb",
+            "zip": "assets/stairs-steep-6-steps_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-wide-shallow_413536033.glb",
+            "size": 4004,
+            "sha256": "54241d5de27d402e7b035eaaee5df8930c3af66db4e0d28f97535ac485c9c15b",
+            "zip": "assets/stairs-wide-shallow_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-wide-shallow_413536033.prop.json",
+            "size": 2314,
+            "sha256": "b09c9efb416796bb19a5c76b06b8fa4b176475b9fde23cfb48e09c7bb403d153",
+            "zip": "assets/stairs-wide-shallow_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-wide-shallow_413536033.webp",
+            "size": 45880,
+            "sha256": "ce9eae59548237538c6d6787746b3cc4a55ea9c324cf02f74097f4c6f049d274",
+            "zip": "assets/stairs-wide-shallow_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-wide-shallow_413536033.xml",
+            "size": 1083,
+            "sha256": "2bdc72109effcf390e0ec79e2bf500d5c61409ce8e7546c9882dabee76c6316e",
+            "zip": "assets/stairs-wide-shallow_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-10-cm_413536033.glb",
+            "size": 1840,
+            "sha256": "88d9bf7b034f61737804bb1a5132f0247da7c62615d39aa936e6d5d63e740f74",
+            "zip": "assets/step-block-10-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-10-cm_413536033.prop.json",
+            "size": 1399,
+            "sha256": "c073283b48f36d7d9225967ced0f8c4978b0f87ac97ad37ed3927311ab8ecbf7",
+            "zip": "assets/step-block-10-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-10-cm_413536033.webp",
+            "size": 25912,
+            "sha256": "87337c94cf0005103577e5b69e813e7b0c38ec6b22ccccf9cdd63cf0349ad14d",
+            "zip": "assets/step-block-10-cm_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-10-cm_413536033.xml",
+            "size": 489,
+            "sha256": "a24d57fbd07f54e9a9658195dfc0297a396a09cab4351bb5ea54ad98541b223a",
+            "zip": "assets/step-block-10-cm_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-20-cm_413536033.glb",
+            "size": 1840,
+            "sha256": "78ba988a8fb3a3f794c2db4c9c57163a33b32df061b03851039be0e9612a33cf",
+            "zip": "assets/step-block-20-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-20-cm_413536033.prop.json",
+            "size": 1397,
+            "sha256": "3d5066a4691d0121a1bb3cbb7813724f4f9d5c89cde8e69a81bf82ccfe2d1cdc",
+            "zip": "assets/step-block-20-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-20-cm_413536033.webp",
+            "size": 28982,
+            "sha256": "fd1546e7166cf6fa5cc13ece6c1313f6dc516e1f8c8ef4cab7140b77dab2c74c",
+            "zip": "assets/step-block-20-cm_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-20-cm_413536033.xml",
+            "size": 487,
+            "sha256": "e1bf84d343dd985ee059f8d402d00b7dd17247bd395d7b643b5a5c18aeeb1a28",
+            "zip": "assets/step-block-20-cm_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-30-cm_413536033.glb",
+            "size": 1840,
+            "sha256": "3f1662070d7d8bb8a834b3cdba08acf0e8b6abcd72169c85b5936a165e15fb3f",
+            "zip": "assets/step-block-30-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-30-cm_413536033.prop.json",
+            "size": 1400,
+            "sha256": "9c2b9f47710316d49cdb3db2e9f743ec87084988943fbc77054e520277dd275e",
+            "zip": "assets/step-block-30-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-30-cm_413536033.webp",
+            "size": 31052,
+            "sha256": "0c08018b16db9792a161153ebf54ea5228327f0601a8ded434442d29e4428c7d",
+            "zip": "assets/step-block-30-cm_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-30-cm_413536033.xml",
+            "size": 489,
+            "sha256": "113090e6bcdcadc99e082aedca7432b5fd78941532e97243d2ec8fdca8d28ae9",
+            "zip": "assets/step-block-30-cm_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-5-cm_413536033.glb",
+            "size": 1840,
+            "sha256": "2464f101c75a07e4c853b715ff9d1f9e9588bcfaa8eb8db3680db8be42b9e30a",
+            "zip": "assets/step-block-5-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-5-cm_413536033.prop.json",
+            "size": 1403,
+            "sha256": "9e2fd7130c81466b74b6e269f1bf1aed0137bed14bbb43e67f76a9c6d0602e0f",
+            "zip": "assets/step-block-5-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-5-cm_413536033.webp",
+            "size": 25046,
+            "sha256": "c5a13eff1d968aaa007b74f55622d5d76a648b1efdbaa656b6ddc965f35797b3",
+            "zip": "assets/step-block-5-cm_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-5-cm_413536033.xml",
+            "size": 486,
+            "sha256": "5af19d57baed4d5c6a3dfdb4b9e291812e8d188f0c88981d2a3e33e6cc33adf9",
+            "zip": "assets/step-block-5-cm_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "step-stack-two-heights_413536033.glb",
+            "size": 2548,
+            "sha256": "be6fe32663b9dec944210dd8fa6917e8cca010aa842154a70a7c626327d5ee30",
+            "zip": "assets/step-stack-two-heights_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-stack-two-heights_413536033.prop.json",
+            "size": 1770,
+            "sha256": "585f470e1905c858405d9408e1b337076a7190f1e2c97c59d362d00bdc6cf7a7",
+            "zip": "assets/step-stack-two-heights_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-stack-two-heights_413536033.webp",
+            "size": 36140,
+            "sha256": "41b5c60c944b97f1310e2dcbbd83aa9cc6152bba961b6d6cf486133775c19f62",
+            "zip": "assets/step-stack-two-heights_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "step-stack-two-heights_413536033.xml",
+            "size": 700,
+            "sha256": "5bc47e5b861e2094a033c12fd645a842ced4be9429fa3347f6c01b0fee8b4601",
+            "zip": "assets/step-stack-two-heights_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stepping-stones-6_413536033.glb",
+            "size": 5448,
+            "sha256": "346c49ed8767e0395b15a256a8779dcf36b04bc7aec674d6625fd791da816d05",
+            "zip": "assets/stepping-stones-6_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stepping-stones-6_413536033.prop.json",
+            "size": 2866,
+            "sha256": "8c0f06f3e4dbc5bec96f8fb3b31885c334c2e301376f67e3537a36cf0a405b7b",
+            "zip": "assets/stepping-stones-6_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stepping-stones-6_413536033.webp",
+            "size": 56580,
+            "sha256": "e9e367a4e62d16a7828d9b5b439fc3cede221cd141a6d63a6338bac7bfe2c504",
+            "zip": "assets/stepping-stones-6_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stepping-stones-6_413536033.xml",
+            "size": 1435,
+            "sha256": "2791db1ba68b259996ed7f88df24cb01a8722f8db954358d32a434ab1b8d9327",
+            "zip": "assets/stepping-stones-6_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "stool_413536033.glb",
+            "size": 8852,
+            "sha256": "b5594d3671efab4140fe075776d2284a39d1359e4f824d039c752f44988bd7b4",
+            "zip": "assets/stool_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stool_413536033.prop.json",
+            "size": 2238,
+            "sha256": "c7eae93a6e9a413c9f9e96ae899245ef3bf2225f2367dfa15dcb3a61a32becc5",
+            "zip": "assets/stool_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stool_413536033.webp",
+            "size": 32116,
+            "sha256": "7cffd90d96ed328910624770b834b5dfb0f7f5673455c439a8f1ac482aab40ec",
+            "zip": "assets/stool_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "stool_413536033.xml",
+            "size": 1049,
+            "sha256": "2ba8a3c406d7ad0eaea1fe84db1233e82a255bb730f1f2aac3ff379f0be4af6c",
+            "zip": "assets/stool_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "table-coffee_413536033.glb",
+            "size": 4704,
+            "sha256": "13351950a6f4f1e5c17fef2145d34cf41d59c686da3df510372a939218eb3602",
+            "zip": "assets/table-coffee_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "table-coffee_413536033.prop.json",
+            "size": 2536,
+            "sha256": "2949e625738da8608d5bed61a306fee9a8283520bf9734037733da8b25a36975",
+            "zip": "assets/table-coffee_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "table-coffee_413536033.webp",
+            "size": 35266,
+            "sha256": "ca374a0591f4cabd855c83fa5988fac3f7d077852c9355a446bda62434cf7a03",
+            "zip": "assets/table-coffee_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "table-coffee_413536033.xml",
+            "size": 1262,
+            "sha256": "ce03078e05b84418ee53c36d96a51e8325596c52b0e35ff279bda9e17b73f2b8",
+            "zip": "assets/table-coffee_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "table-dining_413536033.glb",
+            "size": 4700,
+            "sha256": "446aa59601ae50fae0e7df8d73b7a9339351cee04486c2769202e368d9efc1f5",
+            "zip": "assets/table-dining_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "table-dining_413536033.prop.json",
+            "size": 2538,
+            "sha256": "ad369cd67dd83aa0d9046ebd8dba9e95e3615dc357f391c9879e4dbcd6563416",
+            "zip": "assets/table-dining_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "table-dining_413536033.webp",
+            "size": 50668,
+            "sha256": "6cb89b630e38fe0916607ee8194bf07f5c3c323f3d3b46bb3f9bcded91c60756",
+            "zip": "assets/table-dining_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "table-dining_413536033.xml",
+            "size": 1277,
+            "sha256": "659d6c75adcfb4f4121db14af8d8f2a3a09a9d3d5b795ad8a86609422f0c8f47",
+            "zip": "assets/table-dining_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "toolbox_413536033.glb",
+            "size": 4892,
+            "sha256": "0c6172394245ef20d7bc78e0b2347a028b66b657978d88ac9add0075d2915231",
+            "zip": "assets/toolbox_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "toolbox_413536033.prop.json",
+            "size": 2282,
+            "sha256": "c8b8e36f0ee8070183becd70012b70bc54179960f763520773e95ddb922bcb6e",
+            "zip": "assets/toolbox_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "toolbox_413536033.webp",
+            "size": 25666,
+            "sha256": "f66e3c6f17afa15f80f5ecf9e28e3b676eb853ff6b5f6aafb224daf8f2d403cd",
+            "zip": "assets/toolbox_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "toolbox_413536033.xml",
+            "size": 1046,
+            "sha256": "3fc4d1e4b06b9422d2e355da05776dd1ecc3c17dc3c3a8c1c0e28a4c34aed691",
+            "zip": "assets/toolbox_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "torso_link_rev_1_0_357564211.STL",
+            "size": 2570584,
+            "sha256": "292f60c3fb7fae60aaf2c5ca037871af78cd678bf5911783ffba59154d8f8a09",
+            "zip": "assets/torso_link_rev_1_0_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "traffic-cone_413536033.glb",
+            "size": 21220,
+            "sha256": "22113613acdc0fe472a2fe5409c8bb452ba580e20f00a1760ed47e506f12596d",
+            "zip": "assets/traffic-cone_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "traffic-cone_413536033.prop.json",
+            "size": 2231,
+            "sha256": "6a4a3af5b0c449a218beeb6232eed3077fbd0e8fcb85335146afe5c07c29ad3b",
+            "zip": "assets/traffic-cone_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "traffic-cone_413536033.webp",
+            "size": 34776,
+            "sha256": "22d079be3391261d8d34f2c53f6a018b711a9030b9e3fb82638e3fef5f911927",
+            "zip": "assets/traffic-cone_413536033.webp",
+            "in": "repo"
+        },
+        {
+            "path": "traffic-cone_413536033.xml",
+            "size": 1071,
+            "sha256": "a1cb25144a430aee289478c8723548b0a7a20539facf4f62c01fdb90f3d0b272",
+            "zip": "assets/traffic-cone_413536033.xml",
+            "in": "repo"
+        },
+        {
+            "path": "traps/trap-ball.prop.json",
+            "size": 413,
+            "sha256": "6bfa7cb248d02526c839141b42a2b8480345d2841b71423ececf8ae8bcc19553",
+            "zip": "assets/traps/trap-ball.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "unitree-n5020-16-x2_357564211.actuator.json",
+            "size": 1127,
+            "sha256": "988601c3cfbbce1a2f57c486ab114fcb73f64ec5968d576bdfd8c4df0841812c",
+            "zip": "assets/unitree-n5020-16-x2_357564211.actuator.json",
+            "in": "repo"
+        },
+        {
+            "path": "unitree-n5020-16_357564211.actuator.json",
+            "size": 1107,
+            "sha256": "da55b7a3e8bfbdbe2a8acf157f2dc71a705403a3abe01a23d80a19a061ffa49b",
+            "zip": "assets/unitree-n5020-16_357564211.actuator.json",
+            "in": "repo"
+        },
+        {
+            "path": "unitree-n7520-14.3_357564211.actuator.json",
+            "size": 1106,
+            "sha256": "9847f63ca6d9dae27feaaa735a0366875a2bd9e1c589b2238d0ae06febeddf13",
+            "zip": "assets/unitree-n7520-14.3_357564211.actuator.json",
+            "in": "repo"
+        },
+        {
+            "path": "unitree-n7520-22.5_357564211.actuator.json",
+            "size": 1134,
+            "sha256": "41adf3751ebd08e704d6c678a742a9573ed8b948019c8eeb87bd37b92e3c0800",
+            "zip": "assets/unitree-n7520-22.5_357564211.actuator.json",
+            "in": "repo"
+        },
+        {
+            "path": "unitree-w4010-25_357564211.actuator.json",
+            "size": 1067,
+            "sha256": "233d493bbb3e89bfc007e741c0b78118fb789032b337e69c2698893266ca45dc",
+            "zip": "assets/unitree-w4010-25_357564211.actuator.json",
+            "in": "repo"
+        },
+        {
+            "path": "unitree_g1.walk_357564211.frames.json",
+            "size": 81637,
+            "sha256": "1b2a1c828124a42a93336ce0acfd3077d8b39a4e6dbf8c3e4e1a4dd332ccc46e",
+            "zip": "assets/unitree_g1.walk_357564211.frames.json",
+            "in": "repo"
+        },
+        {
+            "path": "unitree_g1.walk_357564211.replay.json",
+            "size": 282886,
+            "sha256": "4ae19de459cfd58e557e52d1e343863a71003f23872df9d1329adc40f01e8a1e",
+            "zip": "assets/unitree_g1.walk_357564211.replay.json",
+            "in": "repo"
+        },
+        {
+            "path": "unitree_g1_357564211.preview.glb",
+            "size": 4857424,
+            "sha256": "d6d82542e9e6c378cad0f3556cb8f2651645cf13c021e5382e432886975d9068",
+            "zip": "assets/unitree_g1_357564211.preview.glb",
+            "in": "repo"
+        },
+        {
+            "path": "unitree_g1_357564211.profile.json",
+            "size": 4858,
+            "sha256": "4f0f998aa31519c4ae07321e295749eebbfb4e70d744f56a01cbb4f95ccdc6cd",
+            "zip": "assets/unitree_g1_357564211.profile.json",
+            "in": "repo"
+        },
+        {
+            "path": "unitree_g1_357564211.robot.json.gz",
+            "size": 2087218,
+            "sha256": "c9a91edb45347a18a8ad8349ace89622aba7dd6e168e86a088bd12210e297a1a",
+            "zip": "assets/unitree_g1_357564211.robot.json.gz",
+            "in": "repo"
+        },
+        {
+            "path": "unitree_g1_357564211.xml",
+            "size": 26554,
+            "sha256": "bdcf5aec9c3c671f97ac673f55c1d409933f76483f1b04d2fef7697fd2056dca",
+            "zip": "assets/unitree_g1_357564211.xml",
+            "in": "repo"
+        },
+        {
+            "path": "waist_roll_link_rev_1_0_357564211.STL",
+            "size": 85884,
+            "sha256": "3969bd58f2f300aafc80c3cc01d2d6978b56af458055aa9270b07f05e32aaa76",
+            "zip": "assets/waist_roll_link_rev_1_0_357564211.STL",
+            "in": "repo"
+        },
+        {
+            "path": "waist_yaw_link_rev_1_0_357564211.STL",
+            "size": 619984,
+            "sha256": "45937bc547fc2dc273a57496172b7d2eb38e3f0866c74bcb0e58fa7c0db42587",
+            "zip": "assets/waist_yaw_link_rev_1_0_357564211.STL",
+            "in": "repo"
+        }
+    ],
+    "saved": "2026-12-24T16:23:46+00:00"
+}

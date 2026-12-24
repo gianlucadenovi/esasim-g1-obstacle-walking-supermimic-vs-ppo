@@ -1,0 +1,365 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 283
+    },
+    "name": "1 · Train and compare (SuperMimic vs PPO)",
+    "description": "Both methods learn the same marketplace obstacle course on one GPU, then sit the same test; the dashboard compares them.",
+    "published_version": 2,
+    "updated": "2026-12-24 16:12:33",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -560,
+                "y": 120,
+                "params": {
+                    "files": "lib/*.py, unitree_g1_357564211.xml, unitree_g1_357564211.profile.json, *_357564211.STL, head_neon_357564211.obj, *_357564211.actuator.json, *_413536033.prop.json, traps/trap-ball.prop.json"
+                },
+                "title": "Library, G1, course and projectiles (marketplace)"
+            },
+            {
+                "id": "ppo",
+                "type": "ws-g1-course-learn",
+                "x": -160,
+                "y": -80,
+                "params": {
+                    "method": "PPO",
+                    "minutes": 60,
+                    "seed": 1,
+                    "backend": "NVIDIA"
+                },
+                "title": "Learn with PPO",
+                "keep": {
+                    "folder": "policies",
+                    "ports": [
+                        "policy"
+                    ]
+                }
+            },
+            {
+                "id": "exam_ppo",
+                "type": "ws-g1-course-final-exam",
+                "x": 220,
+                "y": -80,
+                "params": {
+                    "attempts": 512,
+                    "which": "Best in training",
+                    "seed": 1000,
+                    "backend": "NVIDIA"
+                },
+                "title": "PPO's exam: 512 walks"
+            },
+            {
+                "id": "supermimic",
+                "type": "ws-g1-course-learn",
+                "x": 220,
+                "y": 160,
+                "params": {
+                    "method": "SuperMimic",
+                    "minutes": 60,
+                    "seed": 1,
+                    "backend": "NVIDIA"
+                },
+                "title": "Learn with SuperMimic",
+                "keep": {
+                    "folder": "policies",
+                    "ports": [
+                        "policy"
+                    ]
+                }
+            },
+            {
+                "id": "exam_sm",
+                "type": "ws-g1-course-final-exam",
+                "x": 600,
+                "y": 160,
+                "params": {
+                    "attempts": 512,
+                    "which": "Best in training",
+                    "seed": 1000,
+                    "backend": "NVIDIA"
+                },
+                "title": "SuperMimic's exam: 512 walks"
+            },
+            {
+                "id": "stress",
+                "type": "ws-g1-course-stress-tests",
+                "x": 600,
+                "y": 400,
+                "params": {
+                    "which": "Best in training",
+                    "size": 1,
+                    "seed": 2000,
+                    "backend": "NVIDIA"
+                },
+                "title": "Balls, a learning trap, bad conditions, a new course"
+            },
+            {
+                "id": "live",
+                "type": "telemetry",
+                "x": 980,
+                "y": -80,
+                "params": {
+                    "interval": 2,
+                    "channels": "race,clip,stage",
+                    "keep": 3000
+                },
+                "title": "Live figures and test walks"
+            },
+            {
+                "id": "dash",
+                "type": "ws-g1-course-dashboard",
+                "x": 1360,
+                "y": 120,
+                "params": [],
+                "title": "SuperMimic vs PPO"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>ppo.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "ppo",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "files.files>supermimic.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "supermimic",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "files.files>exam_ppo.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "exam_ppo",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "files.files>exam_sm.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "exam_sm",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "files.files>stress.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "stress",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "ppo.policy>exam_ppo.policies",
+                "from": {
+                    "node": "ppo",
+                    "port": "policy"
+                },
+                "to": {
+                    "node": "exam_ppo",
+                    "port": "policies"
+                }
+            },
+            {
+                "id": "ppo.curve>exam_ppo.curves",
+                "from": {
+                    "node": "ppo",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "exam_ppo",
+                    "port": "curves"
+                }
+            },
+            {
+                "id": "exam_ppo.results>supermimic.after",
+                "from": {
+                    "node": "exam_ppo",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "supermimic",
+                    "port": "after"
+                }
+            },
+            {
+                "id": "supermimic.policy>exam_sm.policies",
+                "from": {
+                    "node": "supermimic",
+                    "port": "policy"
+                },
+                "to": {
+                    "node": "exam_sm",
+                    "port": "policies"
+                }
+            },
+            {
+                "id": "supermimic.curve>exam_sm.curves",
+                "from": {
+                    "node": "supermimic",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "exam_sm",
+                    "port": "curves"
+                }
+            },
+            {
+                "id": "ppo.policy>stress.policies",
+                "from": {
+                    "node": "ppo",
+                    "port": "policy"
+                },
+                "to": {
+                    "node": "stress",
+                    "port": "policies"
+                }
+            },
+            {
+                "id": "supermimic.policy>stress.policies",
+                "from": {
+                    "node": "supermimic",
+                    "port": "policy"
+                },
+                "to": {
+                    "node": "stress",
+                    "port": "policies"
+                }
+            },
+            {
+                "id": "ppo.telemetry>live.from",
+                "from": {
+                    "node": "ppo",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "exam_ppo.telemetry>live.from",
+                "from": {
+                    "node": "exam_ppo",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "supermimic.telemetry>live.from",
+                "from": {
+                    "node": "supermimic",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "exam_sm.telemetry>live.from",
+                "from": {
+                    "node": "exam_sm",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "stress.telemetry>live.from",
+                "from": {
+                    "node": "stress",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "live.stream>dash.live",
+                "from": {
+                    "node": "live",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "exam_ppo.results>dash.results",
+                "from": {
+                    "node": "exam_ppo",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            },
+            {
+                "id": "exam_sm.results>dash.results",
+                "from": {
+                    "node": "exam_sm",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            },
+            {
+                "id": "stress.results>dash.results",
+                "from": {
+                    "node": "stress",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "dash": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 12,
+                    "h": 22
+                }
+            }
+        }
+    }
+}

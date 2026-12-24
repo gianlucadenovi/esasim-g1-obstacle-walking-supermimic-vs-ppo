@@ -1,0 +1,52 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 284
+    },
+    "name": "Lab · Quick trials",
+    "description": "Short trainings used to tune the two methods.",
+    "published_version": 6,
+    "updated": "2026-12-24 12:48:24",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": 40,
+                "y": 40,
+                "params": {
+                    "files": "lib/*.py, unitree_g1_357564211.xml, unitree_g1_357564211.profile.json, *_357564211.STL, head_neon_357564211.obj, *_357564211.actuator.json, *_413536033.prop.json"
+                },
+                "title": "Library, G1 and course objects"
+            },
+            {
+                "id": "ppo",
+                "type": "ws-g1-course-learn",
+                "x": 380,
+                "y": 40,
+                "params": {
+                    "method": "PPO",
+                    "minutes": 14
+                },
+                "title": "Trial PPO"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>ppo.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "ppo",
+                    "port": "files"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

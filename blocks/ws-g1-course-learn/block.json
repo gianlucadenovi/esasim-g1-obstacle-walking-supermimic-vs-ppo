@@ -1,0 +1,124 @@
+{
+    "id": "ws-g1-course-learn",
+    "version": "1",
+    "name": "G1 course · Learn",
+    "category": "Robotics",
+    "icon": "brain",
+    "side": "backend",
+    "customizable": true,
+    "summary": "A Unitree G1 learns to walk a course of stairs and obstacles in MuJoCo, with PPO (model-free) or a SuperMimic-style learned world model; same robot, reward and tests for both",
+    "help": "Wire the project's assets (lib/*.py, the G1 and the objects) to Files. Method chooses how it learns. After: wire the other method's Learning curve here so they take turns on one GPU instead of sharing it. Live telemetry: race (learning figures), clip (a test robot, for the dashboard), course.",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Files",
+            "type": "files",
+            "many": true,
+            "help": "lib/*.py, the G1's model, profile, motors and meshes, the objects' .prop.json"
+        },
+        {
+            "id": "after",
+            "label": "After",
+            "type": "any",
+            "many": true,
+            "optional": true,
+            "help": "Only an order: this block starts when what is wired here is done"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "policy",
+            "label": "Policy",
+            "type": "files",
+            "formats": [
+                "pt"
+            ],
+            "help": "g1_<method>.pt: the best and the last policy (and the world model)"
+        },
+        {
+            "id": "curve",
+            "label": "Learning curve",
+            "type": "files",
+            "formats": [
+                "json"
+            ],
+            "help": "curve_<method>.json"
+        }
+    ],
+    "params": [
+        {
+            "key": "method",
+            "label": "Method",
+            "type": "select",
+            "default": "PPO",
+            "options": [
+                "PPO",
+                "SuperMimic"
+            ]
+        },
+        {
+            "key": "minutes",
+            "label": "Minutes of learning",
+            "type": "number",
+            "default": 45,
+            "min": 0.2,
+            "max": 600
+        },
+        {
+            "key": "robots",
+            "label": "Robots learning at once",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 8192,
+            "help": "0: 4,096 for PPO, 2,048 for SuperMimic (on a GPU)"
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 1
+        },
+        {
+            "key": "backend",
+            "label": "Backend",
+            "type": "select",
+            "default": "NVIDIA",
+            "options": [
+                "NVIDIA",
+                "CPU"
+            ]
+        },
+        {
+            "key": "settings",
+            "label": "SuperMimic settings",
+            "type": "textarea",
+            "default": "",
+            "help": "JSON, on top of the defaults: lr, horizon, batch, wm_width, wm_batch, wm_steps, wm_updates, pi_updates, env_steps, buffer_steps"
+        }
+    ],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "hardware_by": {
+        "param": "backend",
+        "map": {
+            "CPU": [
+                "cpu"
+            ],
+            "NVIDIA": [
+                "nvidia"
+            ]
+        }
+    },
+    "packages": [
+        "torch",
+        "mujoco>=3.3,<4",
+        "mujoco-warp>=3.5,<4",
+        "warp-lang"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}
