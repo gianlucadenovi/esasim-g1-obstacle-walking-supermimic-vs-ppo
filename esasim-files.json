@@ -238,6 +238,27 @@
             "in": "repo"
         },
         {
+            "path": "browser/g1-live.json.gz",
+            "size": 5887387,
+            "sha256": "73ca61c441e216e41f3046e209e3a3b7a30737f9cf8f8c86994a20f382c0f854",
+            "zip": "assets/browser/g1-live.json.gz",
+            "in": "repo"
+        },
+        {
+            "path": "browser/mujoco.js.gz",
+            "size": 68171,
+            "sha256": "adfeae893d3b3a0bf0e2368785822a282244b566e2689557f19dd3ed37d231b2",
+            "zip": "assets/browser/mujoco.js.gz",
+            "in": "repo"
+        },
+        {
+            "path": "browser/mujoco.wasm.gz",
+            "size": 2687781,
+            "sha256": "a2e88c28a79dab1c153cadd12b2143e84de78b9640e206706a07f976820ac842",
+            "zip": "assets/browser/mujoco.wasm.gz",
+            "in": "repo"
+        },
+        {
             "path": "bucket_413536033.glb",
             "size": 11612,
             "sha256": "6dcb6baa7eb368643342cbdad3ea32fd0f080f25b98badec34f92ba4c7edee0c",
@@ -382,6 +403,13 @@
             "size": 150401,
             "sha256": "bdd4ab3dcf1085dd32ab8d244c88374ef9cc3d6bf5da0f3a6ff24b84ba9361ea",
             "zip": "assets/covers/52c3bb64-04c6-40c2-99a8-bb46561cfb6f.png",
+            "in": "repo"
+        },
+        {
+            "path": "covers/5ff4cc6a-158e-4adf-b012-d17bed5d227a.png",
+            "size": 169797,
+            "sha256": "0801ee25eca7e1c8fde2aaeec5720b286ce98396c84e36b763354e8fea344371",
+            "zip": "assets/covers/5ff4cc6a-158e-4adf-b012-d17bed5d227a.png",
             "in": "repo"
         },
         {
@@ -721,6 +749,20 @@
             "in": "repo"
         },
         {
+            "path": "lab/blend/g1-live.json.gz",
+            "size": 1023433,
+            "sha256": "f9b382956fca593361d6d8a69d8c6b3164291caeaa184004648103e546d2a7f0",
+            "zip": "assets/lab/blend/g1-live.json.gz",
+            "in": "repo"
+        },
+        {
+            "path": "lab/removed-flows.json",
+            "size": 712,
+            "sha256": "772ce5306e954de9507db741aa7040d85d15e70f572265554dd0784debf7ef9b",
+            "zip": "assets/lab/removed-flows.json",
+            "in": "repo"
+        },
+        {
             "path": "ladder-stairs-wood_413536033.glb",
             "size": 8568,
             "sha256": "b3cd5f4dc4ddda3b426732b5a5494a6449fd6435d05033200f9bc566ce52a4a0",
@@ -854,16 +896,37 @@
             "in": "repo"
         },
         {
+            "path": "lib/g1eco.py",
+            "size": 4527,
+            "sha256": "e7aeb5a6e08410203f7f1152bc1dd0d6c9bc2ca2aaac56f5fa4fd46a02619e8d",
+            "zip": "assets/lib/g1eco.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/g1fast.py",
+            "size": 11281,
+            "sha256": "e39ea0b9272142a7bb9d97c1946fe22a818e96ea9061d9ad0d6f9321726b2d4c",
+            "zip": "assets/lib/g1fast.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/g1ground.py",
+            "size": 10944,
+            "sha256": "4089effae475a8b5fdb77f0886835d4bbed0927ac48fc7794ccc879a002a3257",
+            "zip": "assets/lib/g1ground.py",
+            "in": "repo"
+        },
+        {
             "path": "lib/g1race.py",
-            "size": 54394,
-            "sha256": "f0babc29f9fc72e088e3d91340538301040370b8175e706b2462b38826dbaf8d",
+            "size": 57114,
+            "sha256": "345a467068d86e493f7e7c4677fbd9b0999926cd670b6c4f186dc253e64e297d",
             "zip": "assets/lib/g1race.py",
             "in": "repo"
         },
         {
             "path": "lib/g1stress.py",
-            "size": 26970,
-            "sha256": "2ad61ba26e1aa8dd578fe1b8fe18b438ba6ce0872095c6ec64d8a981b0ea5e6a",
+            "size": 33130,
+            "sha256": "73635347f8c71abd4e49c3aa51faac270d66b0c6c7d7844f6a6f798375fc74a0",
             "zip": "assets/lib/g1stress.py",
             "in": "repo"
         },
@@ -1211,6 +1274,657 @@
             "in": "repo"
         },
         {
+            "path": "paper/analyse.py",
+            "size": 24486,
+            "sha256": "c778c974785c48cfceb451bc05a2662b35abde5208cf2e84bac1cbf2bd58d5fb",
+            "zip": "assets/paper/analyse.py",
+            "in": "repo"
+        },
+        {
+            "path": "paper/blending.json",
+            "size": 3367,
+            "sha256": "7d4189ddd471772242890c29b0ce434b0b46eeb92aba637372e8c4e8379e73ad",
+            "zip": "assets/paper/blending.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/confirm.py",
+            "size": 3087,
+            "sha256": "6d36e4e77b91ac272450f5754b2666e814245e7d950367b4edabf674ad037043",
+            "zip": "assets/paper/confirm.py",
+            "in": "repo"
+        },
+        {
+            "path": "paper/confirm_eco.py",
+            "size": 3427,
+            "sha256": "0f3f665eb96a3d13d2b3c2a959afaf7a4275407be5f6b362cf403531f6681790",
+            "zip": "assets/paper/confirm_eco.py",
+            "in": "repo"
+        },
+        {
+            "path": "paper/confirm_fast.py",
+            "size": 3733,
+            "sha256": "b29f30223fc041b0bc36c92aa593af422aeff13651fb95962c7cc45a0508190d",
+            "zip": "assets/paper/confirm_fast.py",
+            "in": "repo"
+        },
+        {
+            "path": "paper/eco-10/stress.csv",
+            "size": 12326,
+            "sha256": "f2e986a250678c691f05f150e8346863bd4fb0f75a52051c579a222a592fa125",
+            "zip": "assets/paper/eco-10/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/eco-10/summary.json",
+            "size": 45223,
+            "sha256": "a9a264eca6c7e83e818ff85c8e69159b2ec03075bbe2d48e0eff3dae1d29f4dc",
+            "zip": "assets/paper/eco-10/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/eco-20/stress.csv",
+            "size": 12326,
+            "sha256": "6bb3fc51af5cae33bd329bd7bf8003f7af156842bc6c579df609c10debbfb04a",
+            "zip": "assets/paper/eco-20/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/eco-20/summary.json",
+            "size": 45219,
+            "sha256": "dd95bec5531c816b391f093f23afe32335eed3ed7add4252815fd53586d95c5a",
+            "zip": "assets/paper/eco-20/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/eco-40/stress.csv",
+            "size": 12332,
+            "sha256": "40fc88858c6f96534f8c77e3209649c448df1954905659cd507a28c6e3a23607",
+            "zip": "assets/paper/eco-40/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/eco-40/summary.json",
+            "size": 45227,
+            "sha256": "872227664454a0fad211d242cbc79b497c4ebcba54dc5cba21fc73f4204a8366",
+            "zip": "assets/paper/eco-40/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-1/stress.csv",
+            "size": 12344,
+            "sha256": "47b99199f7855859a9f43e0eae18bd2cce29512054add5e859348b5b91726eb6",
+            "zip": "assets/paper/final/eco-1/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-1/summary.json",
+            "size": 45238,
+            "sha256": "473baca32aabc9832247cd9e6b3b7d919a212a3fa5cadae76d55ef7c6b97a4ce",
+            "zip": "assets/paper/final/eco-1/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-10/stress.csv",
+            "size": 12341,
+            "sha256": "14d959a77d1fe88bbce4e625a4cacde4bfd087edbc5cdd581f6652be6a7c8cc9",
+            "zip": "assets/paper/final/eco-10/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-10/summary.json",
+            "size": 45242,
+            "sha256": "552101b282601119d53b885c94328db2b8fc9d82bfa9ace18651cc8f60850102",
+            "zip": "assets/paper/final/eco-10/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-11/stress.csv",
+            "size": 12330,
+            "sha256": "c59e9f5cfec06475a26f76441e6aa0cce3b56d68b9d9e56247da31ec96a879b0",
+            "zip": "assets/paper/final/eco-11/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-11/summary.json",
+            "size": 45228,
+            "sha256": "6a4216b91c59bb41ad5e56114d3a0336ab15f8e80a25016507fb05bc4c44843c",
+            "zip": "assets/paper/final/eco-11/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-6/stress.csv",
+            "size": 12320,
+            "sha256": "88b4bd0959bfb183c0ae436a5641b394ddc7f32b8185b89ac23f2485e5e1f380",
+            "zip": "assets/paper/final/eco-6/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-6/summary.json",
+            "size": 45211,
+            "sha256": "5cd8ed8f5e94d19c462210554c958c533671098c4809b3e79ee87c5ae0b43dbc",
+            "zip": "assets/paper/final/eco-6/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-7/stress.csv",
+            "size": 12321,
+            "sha256": "11cadc05669236a4e37c2f56634eb09a2b9ade71ae8006021732dac313b37e5b",
+            "zip": "assets/paper/final/eco-7/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-7/summary.json",
+            "size": 45221,
+            "sha256": "3cc4cc47c3b833761bbefa05189f381608c515133f84c3166f97ad7411481c91",
+            "zip": "assets/paper/final/eco-7/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-8/stress.csv",
+            "size": 12349,
+            "sha256": "de3c7692afe00aa66d536dbc998645dd2463cc2907ff4850d50e1d53a2ebff51",
+            "zip": "assets/paper/final/eco-8/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-8/summary.json",
+            "size": 45250,
+            "sha256": "78b21a6e9aa77f47739000c6fc06e49bd6a7ef3f840d2c00967b826d0e38df8b",
+            "zip": "assets/paper/final/eco-8/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-9/stress.csv",
+            "size": 12335,
+            "sha256": "3e51e4d806275e187259d27a3d016966f2d811889dff8b772d820a9577913f9f",
+            "zip": "assets/paper/final/eco-9/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/eco-9/summary.json",
+            "size": 45229,
+            "sha256": "1c8a5a4870bad556d59e5231e08fbb8d7afb87bffbf41c0779ea44b6a96b963c",
+            "zip": "assets/paper/final/eco-9/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-10/stress.csv",
+            "size": 11477,
+            "sha256": "a54b111e15ebbbd8361e06303e98d5f93770e35b083a4eac8d196e171ed569ab",
+            "zip": "assets/paper/final/fastsac-10/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-10/summary.json",
+            "size": 45189,
+            "sha256": "bcd428b15d4644c6008ebec723ffb2d7496702b80d4d24f6b46d8e375bf89392",
+            "zip": "assets/paper/final/fastsac-10/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-11/stress.csv",
+            "size": 11466,
+            "sha256": "96bd30e6eb3fdae16000946deb7f9e79c68a26a7d3f7fa51cdf8d8d1efc40d27",
+            "zip": "assets/paper/final/fastsac-11/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-11/summary.json",
+            "size": 45176,
+            "sha256": "5247cc6f194253ebd8b95faf3bbf445057a03d2946d2d450b79324b368ca4538",
+            "zip": "assets/paper/final/fastsac-11/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-6/stress.csv",
+            "size": 11448,
+            "sha256": "8db2556b59db58ba91ca24efe38dacf70bce5d27b44417e2bffae4f19732296d",
+            "zip": "assets/paper/final/fastsac-6/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-6/summary.json",
+            "size": 45148,
+            "sha256": "6f58779f2a2a3b488f6518e6927fb1919777ff4f2e0946c32b2392f869e215d8",
+            "zip": "assets/paper/final/fastsac-6/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-7/stress.csv",
+            "size": 11467,
+            "sha256": "dafb46b7515184085a68ce6bdd66e141f440611a6e2588627928055dcd991ff9",
+            "zip": "assets/paper/final/fastsac-7/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-7/summary.json",
+            "size": 45169,
+            "sha256": "0f0fd3f4df62c91dddb44011cf549a2b0680c998a908fdaf736778c6418ad317",
+            "zip": "assets/paper/final/fastsac-7/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-8/stress.csv",
+            "size": 11483,
+            "sha256": "f16f97a2aa99c45049da1e0958b98eeb7530533343d3fb4c8ec81330ee089759",
+            "zip": "assets/paper/final/fastsac-8/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-8/summary.json",
+            "size": 45197,
+            "sha256": "19d75b0fa4269e10e3a741ff793e26ecaeece52c193fc4c6cea6e307f2d6ac34",
+            "zip": "assets/paper/final/fastsac-8/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-9/stress.csv",
+            "size": 11476,
+            "sha256": "053566f47d80d5506fce6afbc3f260e0ef0e008b99a7a7e444134fb87a2d75c9",
+            "zip": "assets/paper/final/fastsac-9/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/fastsac-9/summary.json",
+            "size": 45190,
+            "sha256": "11dba31d8adb853a576ff6672b8035d2156c84cd15dfe2c1620ef3b7663c656b",
+            "zip": "assets/paper/final/fastsac-9/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-1/stress.csv",
+            "size": 22735,
+            "sha256": "da8ab22b75803268e01dfb43a9797cb6791d8110d88edc62770527cf3acc7a6f",
+            "zip": "assets/paper/final/seed-1/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-1/summary.json",
+            "size": 77850,
+            "sha256": "6986e3be5f1433880a9b77560674713472ffa3a0cfa3bfa32ab7890221bb10fc",
+            "zip": "assets/paper/final/seed-1/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-10/stress.csv",
+            "size": 22755,
+            "sha256": "c1cbec54e77f5d4fb6feaf025fbace85252003f766213acceeff796467f4e376",
+            "zip": "assets/paper/final/seed-10/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-10/summary.json",
+            "size": 80372,
+            "sha256": "06e65fac9979af0596a07257e2f34be10a9d517b2a2df3f222ae4fc6219d461a",
+            "zip": "assets/paper/final/seed-10/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-11/stress.csv",
+            "size": 22734,
+            "sha256": "c61819159edf41caf4fdadfdd7f2b8436975fe13660ae9784389168d50daf7a4",
+            "zip": "assets/paper/final/seed-11/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-11/summary.json",
+            "size": 80362,
+            "sha256": "7eb32fc5ebd7d0d741e944650e33e44dbd14adc1898548b7e1df5da62a065970",
+            "zip": "assets/paper/final/seed-11/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-2/stress.csv",
+            "size": 22732,
+            "sha256": "d76f98c288fcd2a6201795882580ed782c798e4675e1bdc3ce6e7efe9eacf35b",
+            "zip": "assets/paper/final/seed-2/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-2/summary.json",
+            "size": 80353,
+            "sha256": "4691091ce4d04d782f536a2e140df84ca0880e654a48abd3ce0e8a638fb30411",
+            "zip": "assets/paper/final/seed-2/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-3/stress.csv",
+            "size": 22717,
+            "sha256": "80fc5f5aa0dcc4f6abd5c61a2dd6d797aeccd0cf4fb3f902d497a4fc94545cae",
+            "zip": "assets/paper/final/seed-3/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-3/summary.json",
+            "size": 80334,
+            "sha256": "474eab7056c6e06fa5e5332110c49d5070bdb60ab9c97bb1569d3c6f697f2bd3",
+            "zip": "assets/paper/final/seed-3/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-4/stress.csv",
+            "size": 22751,
+            "sha256": "46287860cca4fd806ad79096af32fdbe629e6420c6409c452c3fe5a9d314da8d",
+            "zip": "assets/paper/final/seed-4/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-4/summary.json",
+            "size": 80382,
+            "sha256": "4ae9895f07bd667f59bc0a7a45675553d8f6c26b1f1805b164a4ec02e18db428",
+            "zip": "assets/paper/final/seed-4/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-5/stress.csv",
+            "size": 22707,
+            "sha256": "77ec391885463a66aeceecc9a204a59aabba9042522990806294e65a5d5d3772",
+            "zip": "assets/paper/final/seed-5/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-5/summary.json",
+            "size": 80323,
+            "sha256": "ee617a87225511e411a783daf2d0fed994b65c8ea00714a8911c94abd4e2be2c",
+            "zip": "assets/paper/final/seed-5/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-6/stress.csv",
+            "size": 22728,
+            "sha256": "2c93132f59e3e8e797ca2e4a783d9f5e4433c4cf44c07f76fcb0b3273b5aa4a3",
+            "zip": "assets/paper/final/seed-6/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-6/summary.json",
+            "size": 80339,
+            "sha256": "99b84bbe41b562674194ca263b0923d3b8fb493f81886c2b72c26029d6db8b5c",
+            "zip": "assets/paper/final/seed-6/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-7/stress.csv",
+            "size": 22743,
+            "sha256": "8aa065b6b045c746f8a16be3f4e5cf3bf9ef3aed3399a3f7b00c52c72024683a",
+            "zip": "assets/paper/final/seed-7/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-7/summary.json",
+            "size": 80364,
+            "sha256": "37785e42a0339ff0d6df7dd9ef5e6ecf74018dbe4bb35248c248b7004c591dde",
+            "zip": "assets/paper/final/seed-7/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-8/stress.csv",
+            "size": 22735,
+            "sha256": "c30fcad39c06041cb74cab2e46fc1e828b45c6cd8f693b87d8b6d1334bd63060",
+            "zip": "assets/paper/final/seed-8/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-8/summary.json",
+            "size": 80351,
+            "sha256": "66c08a9db89d043bbd1dcc4cb9f02df4a01b12e59c9c0913ca08037c643c5387",
+            "zip": "assets/paper/final/seed-8/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-9/stress.csv",
+            "size": 22733,
+            "sha256": "d4985db2acbc718a772e84c65674c22a5389912948cbca4341b68f4d459812cc",
+            "zip": "assets/paper/final/seed-9/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/final/seed-9/summary.json",
+            "size": 80351,
+            "sha256": "37bd768b16b41102261ad91268ed0f8200a40b77390ad026c9736eb73ca315e6",
+            "zip": "assets/paper/final/seed-9/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/flows-a.json",
+            "size": 22954,
+            "sha256": "5c70a9bc076e55b9dc703d890fa3536b9c8643e72a8c738c484a60e4b56006ea",
+            "zip": "assets/paper/flows-a.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/flows-b.json",
+            "size": 28908,
+            "sha256": "f4075610626a064ff57f83e4bc8bdca111df2b57a1c46c6bd7cb51704df1e58e",
+            "zip": "assets/paper/flows-b.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/main.tex",
+            "size": 44765,
+            "sha256": "f6d2297a52653faaeaa3ec5d51ffeafbb3c93e6482e70dc1ba6225d035e51c5d",
+            "zip": "assets/paper/main.tex",
+            "in": "repo"
+        },
+        {
+            "path": "paper/plan.md",
+            "size": 3066,
+            "sha256": "90814cc7a5e6f6a89d04129571c2112f6cbcd80d395ac808c1385903e8e7ae74",
+            "zip": "assets/paper/plan.md",
+            "in": "repo"
+        },
+        {
+            "path": "paper/plan2.md",
+            "size": 2625,
+            "sha256": "a7de4ae5fbb0ac87e21311359b18c8849b799a20f7a8eb234666aa2269a7ee39",
+            "zip": "assets/paper/plan2.md",
+            "in": "repo"
+        },
+        {
+            "path": "paper/plan3-log.md",
+            "size": 1019,
+            "sha256": "bfe29123770a47bd0da5a79d0cc1466f12e53d6fe26cd8a0f9293d1145ab2d67",
+            "zip": "assets/paper/plan3-log.md",
+            "in": "repo"
+        },
+        {
+            "path": "paper/plan3.md",
+            "size": 3322,
+            "sha256": "f600f25e84bfef813020ab9d13d13697e13727dde125f8eca8c6f69261e88e2f",
+            "zip": "assets/paper/plan3.md",
+            "in": "repo"
+        },
+        {
+            "path": "paper/plan4.md",
+            "size": 1888,
+            "sha256": "7aa9835222be239404ec5f3cc65d6902d67ce7aa9133ce950aea62f8430d5458",
+            "zip": "assets/paper/plan4.md",
+            "in": "repo"
+        },
+        {
+            "path": "paper/plan5.md",
+            "size": 6571,
+            "sha256": "1f82b2127f8342b7085da006fc38206bb58c296d551df26a237549c92b4534d5",
+            "zip": "assets/paper/plan5.md",
+            "in": "repo"
+        },
+        {
+            "path": "paper/refs.bib",
+            "size": 4685,
+            "sha256": "a38e50cb9718201c0d0886d4fbc7ecc08067501402b8e881714343f3cbc5403b",
+            "zip": "assets/paper/refs.bib",
+            "in": "repo"
+        },
+        {
+            "path": "paper/results_final.json",
+            "size": 10356,
+            "sha256": "755b27dcff7daee9c775e239094f70bca265596be649b61386172227d1252713",
+            "zip": "assets/paper/results_final.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-1/stress.csv",
+            "size": 22736,
+            "sha256": "8f367f76a7698e7989f820f9ce4c0b629a441ee633138729e2a6c7384be6d825",
+            "zip": "assets/paper/seed-1/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-1/summary.json",
+            "size": 77851,
+            "sha256": "64759d7bec30989f3b907ee7dfc5ba4e60aa2379750a61964f9bb38365b66847",
+            "zip": "assets/paper/seed-1/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-10/stress.csv",
+            "size": 22749,
+            "sha256": "9cbfd4de7bc396ad9021de15563eed63588ccb7e239e8b41492ef032e92357df",
+            "zip": "assets/paper/seed-10/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-10/summary.json",
+            "size": 80363,
+            "sha256": "6c036c321b8c0c13c7a1480381a87a4e0f827187eb3de58c7f5d17d8ab581685",
+            "zip": "assets/paper/seed-10/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-11/stress.csv",
+            "size": 22724,
+            "sha256": "84fae99c055eba69e79878e3eab0b12265c2a273a7f779ffdf118bc350128110",
+            "zip": "assets/paper/seed-11/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-11/summary.json",
+            "size": 80350,
+            "sha256": "e449a87e40feb069e8562d1ea7ca8d1cb9f9585f307f107160c502a9b47ba0cf",
+            "zip": "assets/paper/seed-11/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-2/stress.csv",
+            "size": 22734,
+            "sha256": "e9ec848798768fcd63dbb6664c6255df9b605abcdcc88fba96c8e2d8bbbdf5c7",
+            "zip": "assets/paper/seed-2/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-2/summary.json",
+            "size": 80356,
+            "sha256": "c98fff08cacfb25f67427d459d74c197440f86c7039c5532d019c9032f650797",
+            "zip": "assets/paper/seed-2/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-3/stress.csv",
+            "size": 22698,
+            "sha256": "4b1cde4050c07f2041ebac6638b27ff4b60bdd26b63179c5203c0cf0b142f0ef",
+            "zip": "assets/paper/seed-3/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-3/summary.json",
+            "size": 80318,
+            "sha256": "f7752f9fac7136402c775ffb023564924d685c797a2bd012f48ad9ebb645e570",
+            "zip": "assets/paper/seed-3/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-4/stress.csv",
+            "size": 22752,
+            "sha256": "30863fe0875b3a0ea1b89eb1580cade6375d38be70363b21ce213db1cf6d2c85",
+            "zip": "assets/paper/seed-4/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-4/summary.json",
+            "size": 80383,
+            "sha256": "bf50525f70fa32941392a74bf9db8f137734af40c342a397ddca43b57b32be1d",
+            "zip": "assets/paper/seed-4/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-5/stress.csv",
+            "size": 22706,
+            "sha256": "52d31b5fda84939e46f0717118096960f892026bf3ebd21f031b0268922b828b",
+            "zip": "assets/paper/seed-5/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-5/summary.json",
+            "size": 80320,
+            "sha256": "5f449f580359e5a41ae46ea7aa1b7a724f15a9d4754ee2d1c99f52e9b9e757c0",
+            "zip": "assets/paper/seed-5/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-6/stress.csv",
+            "size": 22730,
+            "sha256": "aa8daa7dc79df795f6aa9e805b697f4a9bf3d3b0fe1019177446ca9c206eab22",
+            "zip": "assets/paper/seed-6/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-6/summary.json",
+            "size": 80347,
+            "sha256": "f0d912a17d723364758d3b8505486de6555a48886fa8448cb4a6a6452eb70e0f",
+            "zip": "assets/paper/seed-6/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-7/stress.csv",
+            "size": 22719,
+            "sha256": "8ff650aace7d897f92ed31ff2aa7d2c2c05c7555ce5ebb28766cc02883c81e2c",
+            "zip": "assets/paper/seed-7/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-7/summary.json",
+            "size": 80328,
+            "sha256": "64f7beb4e99c90253cdbd4f49e980b22c6d36e6019a2a97f198e907f08be2597",
+            "zip": "assets/paper/seed-7/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-8/stress.csv",
+            "size": 22705,
+            "sha256": "336c922c1bff7f2b7701995071c2685606ede0215ba3f3ac36288e65e2903952",
+            "zip": "assets/paper/seed-8/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-8/summary.json",
+            "size": 79805,
+            "sha256": "48a91e4e5711f621b879f0253d2138d0c4590298b17cfe1c30f5ac7ee6a26356",
+            "zip": "assets/paper/seed-8/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-9/stress.csv",
+            "size": 22742,
+            "sha256": "dec9d37903d1b3c4fbcb230a26ca38af412a7a88e99ee59de5d8941ba287b618",
+            "zip": "assets/paper/seed-9/stress.csv",
+            "in": "repo"
+        },
+        {
+            "path": "paper/seed-9/summary.json",
+            "size": 80360,
+            "sha256": "c205b8eec82f78f449f5cf974b43ee2c274cae730398e343ed302b5ba109f84f",
+            "zip": "assets/paper/seed-9/summary.json",
+            "in": "repo"
+        },
+        {
+            "path": "paper/switching.json",
+            "size": 821,
+            "sha256": "e98d354a42b81db447726186275d4c834ade05d0b5a828dd60af7d22c2375fac",
+            "zip": "assets/paper/switching.json",
+            "in": "repo"
+        },
+        {
             "path": "pelvis_357564211.STL",
             "size": 1060884,
             "sha256": "942d3a513ead676e76bc96ec18e270c267b5019f0de21add17b8fee9acbb5d09",
@@ -1309,6 +2023,272 @@
             "in": "repo"
         },
         {
+            "path": "policies/eco-10/curve_supermimic.json",
+            "size": 425047,
+            "sha256": "7d07047f4229f512370b15a8d23a91cd20717c68287ea4af0877c5def5f94d11",
+            "zip": "assets/policies/eco-10/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-10/g1_supermimic.pt",
+            "size": 13665475,
+            "sha256": "353f791ff2deb50c449815db467be12dc86390fe9a609fec93c92d51dab029ce",
+            "zip": "assets/policies/eco-10/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-20/curve_supermimic.json",
+            "size": 424554,
+            "sha256": "f9786ea9f5982fe3cb47789f9c06f774c9556e655c0951f32e2d10c1830fe4d4",
+            "zip": "assets/policies/eco-20/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-20/g1_supermimic.pt",
+            "size": 14646635,
+            "sha256": "47dccdb44ed4ad7228055b7c6cc16574a0420468883ae50cb073db58927d2be0",
+            "zip": "assets/policies/eco-20/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-40/curve_supermimic.json",
+            "size": 425447,
+            "sha256": "9219e2a67000d81fecde2a0ad0b7a1bcab195ae5b91349f3afc0955d258e8420",
+            "zip": "assets/policies/eco-40/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-40/g1_supermimic.pt",
+            "size": 13665475,
+            "sha256": "aca8b82b96f3991b10398f6b3a02a1088859814c8f9056952a0cdb4979485d6b",
+            "zip": "assets/policies/eco-40/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-10/curve_supermimic.json",
+            "size": 428465,
+            "sha256": "81e6fd54000f314be322ed8ffb24b3a6fe7abcd88fabb9e7b58775f2039b1422",
+            "zip": "assets/policies/eco-seed-10/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-10/g1_supermimic.pt",
+            "size": 13665475,
+            "sha256": "5136c2728e897c9e1217f0f80111d8587796fe4e115784351626f3275eccf708",
+            "zip": "assets/policies/eco-seed-10/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-11/curve_supermimic.json",
+            "size": 428532,
+            "sha256": "a22ef8309412401eefad89d1a66c471d7cb5ab833b2b81f51c6d6a1271f6012a",
+            "zip": "assets/policies/eco-seed-11/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-11/g1_supermimic.pt",
+            "size": 13665475,
+            "sha256": "4cbac097cfa313657543f3f545b1bc2032da7b43ecb8affca76dd41401acb734",
+            "zip": "assets/policies/eco-seed-11/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-6/curve_supermimic.json",
+            "size": 424803,
+            "sha256": "647265ed1a06ad6a4d52c326cab1fdc04dfc37a07810bae4d2f91379ba2381e0",
+            "zip": "assets/policies/eco-seed-6/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-6/g1_supermimic.pt",
+            "size": 14646635,
+            "sha256": "f0a062b447a96d8e0fe4dd3df884ead050d88636230313d309395b1a9fe029d2",
+            "zip": "assets/policies/eco-seed-6/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-7/curve_supermimic.json",
+            "size": 423834,
+            "sha256": "272b169ede283401d14cb65b5a2116372f773ce688ec87ebbd414e03d943180b",
+            "zip": "assets/policies/eco-seed-7/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-7/g1_supermimic.pt",
+            "size": 13665475,
+            "sha256": "30b2d584f465380375fc4d395b71339680d95b3d29548bba2ff83400959094c8",
+            "zip": "assets/policies/eco-seed-7/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-8/curve_supermimic.json",
+            "size": 427922,
+            "sha256": "d81a2c0377998a42243f80639f0b93ba2789e75c3002261c9dacc25826881c92",
+            "zip": "assets/policies/eco-seed-8/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-8/g1_supermimic.pt",
+            "size": 14646635,
+            "sha256": "2c1b17ded03be730f62bea642ce62642eb374ec907fb58788a29d597c0f35548",
+            "zip": "assets/policies/eco-seed-8/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-9/curve_supermimic.json",
+            "size": 428681,
+            "sha256": "4aaf7ca7f0de1c34e27890ad3963a2b2eaa62cd083fe8881c04300476bc792c7",
+            "zip": "assets/policies/eco-seed-9/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/eco-seed-9/g1_supermimic.pt",
+            "size": 14646635,
+            "sha256": "6f0c77b7a9978adf62e1e912c7268edcf8b823f9ceabad78dd178382103df495",
+            "zip": "assets/policies/eco-seed-9/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-A/curve_fastsac.json",
+            "size": 375239,
+            "sha256": "b845a470fe9549b8aec1d704c07d3757ef0ec4a89f66d12e2a21004d5dcf1a46",
+            "zip": "assets/policies/fastsac-A/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-A/g1_fastsac.pt",
+            "size": 8831733,
+            "sha256": "8f061d388285dc88a112c13eb0b34efc15ecb3634e69b38572104ee7758330d0",
+            "zip": "assets/policies/fastsac-A/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-A2/curve_fastsac.json",
+            "size": 425161,
+            "sha256": "6ddb65c62e6c8e7baae7ed1d166de2a228ce4bd8c1483ff006b0970aa2d4af82",
+            "zip": "assets/policies/fastsac-A2/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-A2/g1_fastsac.pt",
+            "size": 7850613,
+            "sha256": "cc1f55575717cbafe55ecaa3b32e85f7d9db2d0a760c6e8692a6d07edf14448c",
+            "zip": "assets/policies/fastsac-A2/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-B/curve_fastsac.json",
+            "size": 400292,
+            "sha256": "2d2409bcab5e66089d90183cd7c6c1f779a28980776ec393285767772da14f36",
+            "zip": "assets/policies/fastsac-B/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-B/g1_fastsac.pt",
+            "size": 8831733,
+            "sha256": "a4897507cac0f670e5147d6966dc7e72eca5af80b3c6e9bbd02e2c9ec8f4be2e",
+            "zip": "assets/policies/fastsac-B/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-C/curve_fastsac.json",
+            "size": 436331,
+            "sha256": "cf9a2e8b6f8dce0b9165e02df2afdddf1709b87e0181d5cedb3698bc97c30f5d",
+            "zip": "assets/policies/fastsac-C/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-C/g1_fastsac.pt",
+            "size": 7850613,
+            "sha256": "d4b9c9647cbc922b5a602da7bafc8e287a6324f81ffcebb47d24149e59730a10",
+            "zip": "assets/policies/fastsac-C/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-10/curve_fastsac.json",
+            "size": 449403,
+            "sha256": "b82d171dc04a71c5d82ba32c0ab6451613bc02d5b5867cb78197365f1d631f66",
+            "zip": "assets/policies/fastsac-seed-10/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-10/g1_fastsac.pt",
+            "size": 7850613,
+            "sha256": "67648cf90e169e9691043f9afed4449dd4a26e6fec2126600b124985b50c893c",
+            "zip": "assets/policies/fastsac-seed-10/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-11/curve_fastsac.json",
+            "size": 449348,
+            "sha256": "f31cc0a258b9d024b6d9bff98111b9a6e2b8c6b6c5408ca80c4e0fe394850593",
+            "zip": "assets/policies/fastsac-seed-11/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-11/g1_fastsac.pt",
+            "size": 7850613,
+            "sha256": "70bc5065857b1269bf074e4d7c33a9cbca71a4d9747a9bd24cd830aa30a037ea",
+            "zip": "assets/policies/fastsac-seed-11/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-6/curve_fastsac.json",
+            "size": 448807,
+            "sha256": "f196d9da256de80b9a0c6835bf777a0b9781a6052c0de9d467e62bf0b2f77fc8",
+            "zip": "assets/policies/fastsac-seed-6/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-6/g1_fastsac.pt",
+            "size": 7850613,
+            "sha256": "9133796dd118de97c7001d9ab519eb75438f3e428f11977e0d79609e65cda923",
+            "zip": "assets/policies/fastsac-seed-6/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-7/curve_fastsac.json",
+            "size": 449616,
+            "sha256": "f0ed1ae377e00701b7b07c15a7649c36b934fed3d373e86fc54a479bcd35cc80",
+            "zip": "assets/policies/fastsac-seed-7/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-7/g1_fastsac.pt",
+            "size": 7850613,
+            "sha256": "fbf2431d1f63767305c69921ac407790d8e852dbbc49ccda0639717055bcd406",
+            "zip": "assets/policies/fastsac-seed-7/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-8/curve_fastsac.json",
+            "size": 449295,
+            "sha256": "05ea738f7bf15718ec50849ae707400a19fa90647df3086ef4d7a6811679fa36",
+            "zip": "assets/policies/fastsac-seed-8/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-8/g1_fastsac.pt",
+            "size": 7850613,
+            "sha256": "f5caba372c536ceef196cfa628130f5c81ad753665f47a5927fdfe66c45107e0",
+            "zip": "assets/policies/fastsac-seed-8/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-9/curve_fastsac.json",
+            "size": 448721,
+            "sha256": "bde640b9737461f5dcfbdbd1cd96bb76f8ced70c4571e41a1f363ca4abbe87f7",
+            "zip": "assets/policies/fastsac-seed-9/curve_fastsac.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/fastsac-seed-9/g1_fastsac.pt",
+            "size": 7850613,
+            "sha256": "abbefacb331fbaab0e639a9d77a32a0fe2e5410e2749430f5ccc74a70fc6276d",
+            "zip": "assets/policies/fastsac-seed-9/g1_fastsac.pt",
+            "in": "repo"
+        },
+        {
             "path": "policies/g1_ppo.pt",
             "size": 1962317,
             "sha256": "fea5825c2eec420594f514c524391ea91ca9638a8b209ab3ea80f23b0cf30a4b",
@@ -1327,6 +2307,314 @@
             "size": 42930,
             "sha256": "7ab45234bf4c4d64c70e652ef7591c24e11b08aac3c26bb0347f1f4a5373048d",
             "zip": "assets/policies/ppo-60min/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-10/curve_ppo.json",
+            "size": 464597,
+            "sha256": "67481809b8bd0239017da192e029dd28aaea4e74b2b8ef831bfd82627c6ef1d7",
+            "zip": "assets/policies/seed-10/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-10/curve_supermimic.json",
+            "size": 409030,
+            "sha256": "3094eb361239c65780b5cf7fa655a8ce15d0ec6c98243a4f17e75acca1b2adc6",
+            "zip": "assets/policies/seed-10/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-10/g1_ppo.pt",
+            "size": 8826869,
+            "sha256": "f2ee19d8cb5fd74ee6e488ee69eb25ad8eea6da99843cde55293666c564ad00c",
+            "zip": "assets/policies/seed-10/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-10/g1_supermimic.pt",
+            "size": 13665347,
+            "sha256": "3cd1c609bab487faccce705ac1451cbf2367c838714f41fc52b6fb3437264078",
+            "zip": "assets/policies/seed-10/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-11/curve_ppo.json",
+            "size": 469079,
+            "sha256": "6e34f589ced124f4b7478b03c3e296e681da8d5585d3fcc7caf05732707e70d5",
+            "zip": "assets/policies/seed-11/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-11/curve_supermimic.json",
+            "size": 409078,
+            "sha256": "6f81af0277c6fd62fe943fa2da207ddd685c219aacf958d235298b9b0823ec1b",
+            "zip": "assets/policies/seed-11/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-11/g1_ppo.pt",
+            "size": 8826869,
+            "sha256": "7fcee6121edd9062735b82ec5e94ab9ca1f5cff72dadf7df156459bd63095df6",
+            "zip": "assets/policies/seed-11/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-11/g1_supermimic.pt",
+            "size": 13665347,
+            "sha256": "a087d4d354a80b5362bd4cec78013d09450c758471a42b922e95e488dad0aede",
+            "zip": "assets/policies/seed-11/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-2/curve_ppo.json",
+            "size": 500968,
+            "sha256": "18ea4e603e57e188a233ab44053a28dc134b6e677241ec3885ba5d918c6ad1bf",
+            "zip": "assets/policies/seed-2/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-2/curve_supermimic.json",
+            "size": 375042,
+            "sha256": "a58d5bbe3a6be3968776159fdd65cbfc834e57cfa5f1e376345f05f6e3db7cb7",
+            "zip": "assets/policies/seed-2/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-2/g1_ppo.pt",
+            "size": 7846237,
+            "sha256": "b838b6e69db0dacdc04e846b1d0f44af591f70564982d6f11997aeb8cc35df1d",
+            "zip": "assets/policies/seed-2/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-2/g1_supermimic.pt",
+            "size": 12684193,
+            "sha256": "20a572d08365e2bf4d2f1cfbc0e9277e0cd3d50bcd8c16e74340c06c55b1be83",
+            "zip": "assets/policies/seed-2/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-3/curve_ppo.json",
+            "size": 536826,
+            "sha256": "537a07bdd996adfa9a3d7f4324bf33ab66437a3463d274e49425bad1bd2ba524",
+            "zip": "assets/policies/seed-3/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-3/curve_supermimic.json",
+            "size": 369491,
+            "sha256": "fa93bd348a2b6c3ebf8dac924cae6cbff7e0c70f25e8e8370cbf44a14505f723",
+            "zip": "assets/policies/seed-3/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-3/g1_ppo.pt",
+            "size": 7846237,
+            "sha256": "e53c9fcd44bab2b767f268bd887b4c4b174a389d05e45a4170b73a85abb2f93a",
+            "zip": "assets/policies/seed-3/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-3/g1_supermimic.pt",
+            "size": 13665347,
+            "sha256": "121511e4e6fb31c07a83ee2d15d00d16db55831b2e4495703f7f09cf0fd337c6",
+            "zip": "assets/policies/seed-3/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-4/curve_ppo.json",
+            "size": 520404,
+            "sha256": "02fbe91460b9df44b81478b03be97d58c5cb3e2a05140fdf23745326b415afdb",
+            "zip": "assets/policies/seed-4/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-4/curve_supermimic.json",
+            "size": 496988,
+            "sha256": "33312f0723f7cf50ee664bd7803fa21bc17ba902948d043cfecc1c3f6287fce4",
+            "zip": "assets/policies/seed-4/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-4/g1_ppo.pt",
+            "size": 8826869,
+            "sha256": "bbe4d47defe98a1fc9b129573d9674fa1bd90e4e3ee54b936417983fd4db5bd7",
+            "zip": "assets/policies/seed-4/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-4/g1_supermimic.pt",
+            "size": 13665347,
+            "sha256": "0be9c3509f73131c17b0fc8e960646709e8e6096c66fb6ea0cca08f070c5782f",
+            "zip": "assets/policies/seed-4/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-5/curve_ppo.json",
+            "size": 529818,
+            "sha256": "2dd8f6a3944ec6227562ce5ab21cd5efb4af8c9fffd0c4ec4c9f2ddd4a6e5afa",
+            "zip": "assets/policies/seed-5/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-5/curve_supermimic.json",
+            "size": 488823,
+            "sha256": "bdc54c2d7263531ac7c78dd261ef1d35879a9e0ed142514ff27213a61ef9f0ca",
+            "zip": "assets/policies/seed-5/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-5/g1_ppo.pt",
+            "size": 7846237,
+            "sha256": "8971a99b55f20900011022165b600f9e79f078dec103388528527020ddb25e16",
+            "zip": "assets/policies/seed-5/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-5/g1_supermimic.pt",
+            "size": 13665347,
+            "sha256": "cca007aaba62a6f09862b56fdce758640037c4d411e8492dcb69fc4b76ca168c",
+            "zip": "assets/policies/seed-5/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-6/curve_ppo.json",
+            "size": 509215,
+            "sha256": "3fb311cd091bbf2a6792b44f3e541182fd34cce6ff505070982f9c2e79723d8d",
+            "zip": "assets/policies/seed-6/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-6/curve_supermimic.json",
+            "size": 571920,
+            "sha256": "71c9272223fdf25e335ddb13ae5e5f98226aad50936f6ba99257f535306df536",
+            "zip": "assets/policies/seed-6/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-6/g1_ppo.pt",
+            "size": 7846237,
+            "sha256": "6eb16b1840cca752ffa3d1ef5e3c8a0ab42cad3ca4bddad05bd8ad5bf976a12e",
+            "zip": "assets/policies/seed-6/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-6/g1_supermimic.pt",
+            "size": 13665347,
+            "sha256": "6d230d021f1e97195b720300048098489bc8fb96ffe9bdd65003522df7d5e7f0",
+            "zip": "assets/policies/seed-6/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-7-rerun/curve_ppo.json",
+            "size": 477612,
+            "sha256": "e3ff9b1eec85edccb67409722c9e21a7cebd669b64c699b8eeffa87b4e35ba5e",
+            "zip": "assets/policies/seed-7-rerun/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-7-rerun/g1_ppo.pt",
+            "size": 7846237,
+            "sha256": "cda12a5a00bee5294e99e8168140300b9a67bfb7f5a715e2791e6f05a3c04355",
+            "zip": "assets/policies/seed-7-rerun/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-7/curve_ppo.json",
+            "size": 425919,
+            "sha256": "0f9753812302d45de2477e9f92a1eac8c6972deff3b067d3bf5b69dee3d21db1",
+            "zip": "assets/policies/seed-7/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-7/curve_supermimic.json",
+            "size": 289818,
+            "sha256": "b05c477c4936f8920c7ff6ffcf682d2edf84072160420c4d1e149947ae18a7d5",
+            "zip": "assets/policies/seed-7/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-7/g1_ppo.pt",
+            "size": 8826869,
+            "sha256": "bab5ac07d0c0ddebe5bac51bd4de9a4ad6851f3c59bbff8f9ca013de06b9712a",
+            "zip": "assets/policies/seed-7/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-7/g1_supermimic.pt",
+            "size": 13665347,
+            "sha256": "a3ed7c7793feeb2164e8474901f2e4afe39d1687a4ee065083e26c72bca3676a",
+            "zip": "assets/policies/seed-7/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-8-rerun/curve_ppo.json",
+            "size": 477365,
+            "sha256": "6005f67f8798539e0d15aa9df5e5262ec41078e6768c8a2ef6c1533cf21a81f1",
+            "zip": "assets/policies/seed-8-rerun/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-8-rerun/g1_ppo.pt",
+            "size": 7846237,
+            "sha256": "52fd5f021b1f06fe43bae44c98d6e1ec2830be975e542767c3d0f292293daf11",
+            "zip": "assets/policies/seed-8-rerun/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-8/curve_ppo.json",
+            "size": 338025,
+            "sha256": "09bfae9413484eeec51c63a677d416d0b6f968aa61b73a6e54ba2669eeee33b8",
+            "zip": "assets/policies/seed-8/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-8/curve_supermimic.json",
+            "size": 404037,
+            "sha256": "0c4cd229304c09078c7a7382a0b8dd6270fbb7bc7c1e3d25447a10bfa1d2de7f",
+            "zip": "assets/policies/seed-8/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-8/g1_ppo.pt",
+            "size": 6865541,
+            "sha256": "6ecbd1d46eada63c8ad36e7746d343e319a4075f2ea8b2c04fe272a2be4a83bb",
+            "zip": "assets/policies/seed-8/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-8/g1_supermimic.pt",
+            "size": 13665347,
+            "sha256": "4a1d3bb5110a0c7d0ad5105374764c4681d316ddb8ac3d8cd21424e9685cc764",
+            "zip": "assets/policies/seed-8/g1_supermimic.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-9/curve_ppo.json",
+            "size": 461360,
+            "sha256": "e14ec7a120a1ad9a5b176f05a64d30ad9a03f122023d69ca7a1288f4d3c0a51a",
+            "zip": "assets/policies/seed-9/curve_ppo.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-9/curve_supermimic.json",
+            "size": 407561,
+            "sha256": "44ee286ba65db7b5dfd7c2f60c488cb092e3df0fdef689d34c10c560fc8f32e3",
+            "zip": "assets/policies/seed-9/curve_supermimic.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-9/g1_ppo.pt",
+            "size": 7846237,
+            "sha256": "8fc38b51314abbe2fee32dc4c3fee613dfecf26fcb15ddb27532d3a4188ec461",
+            "zip": "assets/policies/seed-9/g1_ppo.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/seed-9/g1_supermimic.pt",
+            "size": 13665347,
+            "sha256": "7bb9606d2c705d50cd2fd4e0faa71c1afbde0b7c99f5b63a52bc9aea6556d2e3",
+            "zip": "assets/policies/seed-9/g1_supermimic.pt",
             "in": "repo"
         },
         {
@@ -2408,5 +3696,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-24T16:23:46+00:00"
+    "saved": "2026-12-28T03:50:10+00:00"
 }
