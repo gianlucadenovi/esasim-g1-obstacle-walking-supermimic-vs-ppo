@@ -1,0 +1,263 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 308
+    },
+    "name": "1 · TRAIN all four methods",
+    "description": "PPO, SuperMimic, C-SuperMimic and FastSAC learn the same course one after another on one GPU, 60 minutes each, with a live view. New policies go to policies/new; the paper's are not touched.",
+    "published_version": 0,
+    "updated": "2026-12-27 16:00:26",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -400,
+                "y": 190,
+                "params": {
+                    "files": "lib/*.py, unitree_g1_357564211.xml, unitree_g1_357564211.profile.json, *_357564211.STL, head_neon_357564211.obj, *_357564211.actuator.json, *_413536033.prop.json, traps/trap-ball.prop.json"
+                },
+                "title": "Robot and course"
+            },
+            {
+                "id": "ppo",
+                "type": "ws-g1-course-learn",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "method": "PPO",
+                    "minutes": 60,
+                    "seed": 1,
+                    "backend": "NVIDIA"
+                },
+                "title": "1 · PPO",
+                "keep": {
+                    "folder": "policies/new/ppo",
+                    "ports": [
+                        "policy",
+                        "curve"
+                    ]
+                }
+            },
+            {
+                "id": "supermimic",
+                "type": "ws-g1-course-learn",
+                "x": 400,
+                "y": 0,
+                "params": {
+                    "method": "SuperMimic",
+                    "minutes": 60,
+                    "seed": 1,
+                    "backend": "NVIDIA"
+                },
+                "title": "2 · SuperMimic",
+                "keep": {
+                    "folder": "policies/new/supermimic",
+                    "ports": [
+                        "policy",
+                        "curve"
+                    ]
+                }
+            },
+            {
+                "id": "csupermimic",
+                "type": "ws-g1-course-learn",
+                "x": 0,
+                "y": 360,
+                "params": {
+                    "method": "SuperMimic",
+                    "minutes": 60,
+                    "seed": 1,
+                    "backend": "NVIDIA",
+                    "energy": 0.4
+                },
+                "title": "3 · C-SuperMimic",
+                "keep": {
+                    "folder": "policies/new/csupermimic",
+                    "ports": [
+                        "policy",
+                        "curve"
+                    ]
+                }
+            },
+            {
+                "id": "fastsac",
+                "type": "ws-g1-course-learn",
+                "x": 400,
+                "y": 360,
+                "params": {
+                    "method": "FastSAC",
+                    "minutes": 60,
+                    "seed": 1,
+                    "backend": "NVIDIA"
+                },
+                "title": "4 · FastSAC",
+                "keep": {
+                    "folder": "policies/new/fastsac",
+                    "ports": [
+                        "policy",
+                        "curve"
+                    ]
+                }
+            },
+            {
+                "id": "live",
+                "type": "telemetry",
+                "x": 820,
+                "y": 190,
+                "params": {
+                    "interval": 2,
+                    "channels": "race,clip,stage",
+                    "keep": 3000
+                },
+                "title": "Live figures"
+            },
+            {
+                "id": "dash",
+                "type": "ws-g1-course-dashboard",
+                "x": 1200,
+                "y": 210,
+                "params": [],
+                "title": "Live view"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>ppo.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "ppo",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "files.files>supermimic.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "supermimic",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "files.files>csupermimic.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "csupermimic",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "files.files>fastsac.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "fastsac",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "ppo.curve>supermimic.after",
+                "from": {
+                    "node": "ppo",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "supermimic",
+                    "port": "after"
+                }
+            },
+            {
+                "id": "supermimic.curve>csupermimic.after",
+                "from": {
+                    "node": "supermimic",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "csupermimic",
+                    "port": "after"
+                }
+            },
+            {
+                "id": "csupermimic.curve>fastsac.after",
+                "from": {
+                    "node": "csupermimic",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "fastsac",
+                    "port": "after"
+                }
+            },
+            {
+                "id": "ppo.telemetry>live.from",
+                "from": {
+                    "node": "ppo",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "supermimic.telemetry>live.from",
+                "from": {
+                    "node": "supermimic",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "csupermimic.telemetry>live.from",
+                "from": {
+                    "node": "csupermimic",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "fastsac.telemetry>live.from",
+                "from": {
+                    "node": "fastsac",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "live.stream>dash.live",
+                "from": {
+                    "node": "live",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "live"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

@@ -1,0 +1,139 @@
+{
+    "id": "ws-g1-course-live-kit",
+    "version": "1",
+    "name": "G1 course · Live kit",
+    "category": "Robotics",
+    "icon": "box",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Packs trained G1 policies, the robot, its three tracks and MuJoCo for the browser, so the dashboard can simulate them live in the page",
+    "help": "Wire the project's assets to Files (library, G1, objects, projectiles) and each training's policies to an input of its own: files of the same name overwrite each other within one input. Keep both outputs in the project's folder \"browser\": the dashboard's \"Try it live\" finds them there. No GPU.",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Files",
+            "type": "files",
+            "many": true
+        },
+        {
+            "id": "policies",
+            "label": "Pair 1",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "pair2",
+            "label": "Pair 2",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "pair3",
+            "label": "Pair 3",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "pair4",
+            "label": "Pair 4",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "pair5",
+            "label": "Pair 5",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "pair6",
+            "label": "Pair 6",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "pair7",
+            "label": "Pair 7",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "pair8",
+            "label": "Pair 8",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "pair9",
+            "label": "Pair 9",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "id": "kit",
+            "label": "Kit",
+            "type": "files",
+            "formats": [
+                "gz"
+            ],
+            "help": "g1-live.json.gz: models, tracks and policies"
+        },
+        {
+            "id": "engine",
+            "label": "Engine",
+            "type": "files",
+            "formats": [
+                "gz"
+            ],
+            "help": "MuJoCo for browsers: mujoco.js.gz, mujoco.wasm.gz"
+        }
+    ],
+    "params": [],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "torch",
+        "mujoco>=3.3,<4"
+    ],
+    "esasim": {
+        "version": 7
+    }
+}

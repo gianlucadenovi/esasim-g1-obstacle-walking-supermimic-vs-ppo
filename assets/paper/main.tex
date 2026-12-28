@@ -1,0 +1,293 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{esasimlike}
+\runhead{De Novi $\cdot$ Equal on the Course, Different in the Field}
+\newcommand{\Jh}{J_{50}}\newcommand{\Ns}{\,N\,s}
+\title{\vspace{-6mm}\Large\bfseries Equal on the Course, Different in the Field:\\Resilience and Energy of Four Ways to Train a Humanoid\vspace{-2mm}}
+\author{\large Gianluca De Novi, PhD\\[2pt]\normalsize Esacode AI}
+\date{\sffamily\scriptsize EsaSim Journal\quad$\cdot$\quad \pending{Draft of 27 December 2026, for the author's review; not submitted}}
+\begin{document}
+\twocolumn[{\begin{@twocolumnfalse}\maketitle\vspace{-6mm}
+\begin{center}\begin{minipage}{.86\textwidth}\small
+\textbf{Abstract.} Two controllers that pass the same test can fail in different ways once deployed. We compare four ways of training a simulated Unitree G1 to cross a 25\,m obstacle course on one consumer GPU: PPO and FastSAC, which are model-free; a re-implementation of SuperMimic, which trains through a learned world model; and C-SuperMimic, our variant that adds the estimated battery power of the motors to the goal once the course is learned. After an hour of training every policy finishes the course at least 97\,\% of the time. We then test them where none was trained, with disturbances triggered by \emph{place}, not time: thrown balls, a trap that learns the weakest toppling hit, ground that moves in graded levels, and seven degraded conditions. In six trainings per method, analysed under plans fixed in advance, SuperMimic withstood harder hits than PPO (half survive 55 against 32\,N\,s), crossed moving ground more often (89 against 52\,\%) and learned sooner (16 against 40 minutes; $p=0.031$ each, the smallest value six pairs allow), while the two were indistinguishable in motor energy. C-SuperMimic used 58\,\% less motor energy per metre than SuperMimic without losing resilience or learning time ($p=0.016$, one-sided, for each of five planned tests). The price appeared elsewhere: it walked 9\,\% slower and coped worse with 8\,kg of extra load and with very slippery ground. No policy was best everywhere. Learning fast was not the reason for resilience: FastSAC learned soonest of all, in 12 minutes, and its policies were the most fragile (half survive 31\,N\,s; 30\,\% cross moving ground). Choosing the fastest learner would have been wrong in every one of 36 simulated missions. A forecast built from one-condition tests picked the best of the four policies in 27 of these and lost 0.9 points of success on average, against 2.7 for always taking C-SuperMimic; its absolute values were too optimistic when conditions compound. All results are in simulation. All flows and code run on EsaSim.\\[3pt]
+\textbf{Keywords:} humanoid locomotion, reinforcement learning, world models, robustness, energy efficiency, decision support\par\vspace{2pt}
+\textbf{Project, code and policies:} \href{https://esacode.com/p/66-g1-obstacle-course-four-ways-to-learn-to-walk?k=0d14167b4628ae9e}{G1 Obstacle Course: Four Ways to Learn to Walk, on EsaSim}
+\end{minipage}\end{center}\vspace{4mm}\end{@twocolumnfalse}}]
+
+\section{Introduction}
+A learned walking controller is usually chosen by how fast it learns and how well it does on the task it was trained for. Neither says what happens when the floor is wet, the robot is bumped, or its commands arrive late. For an autonomous robot those are ordinary days, and two further quantities decide whether it is useful: whether it stays up, and how far a battery takes it.
+
+World-model methods have changed the first part of the picture. SuperMimic learns a differentiable model of the simulator and trains the policy through it, with a large reported saving in GPU time over a model-free baseline \citep{liao2026supermimic}. What is less clear is what else changes. If two methods reach the same score by different routes, do they produce the same robot?
+
+We ask five questions.
+\begin{enumerate}
+\item At equal competence on the training task, do the methods differ in resilience and in energy?
+\item Are their weaknesses their own, or shared?
+\item Can the energy use of the world-model policy be reduced by asking for it, and what is lost?
+\item Is a slow start inherent to model-free learning here, or can a faster model-free method close the gap?
+\item Can an engineer predict, from inexpensive one-factor tests, which policy to deploy on a given job?
+\end{enumerate}
+
+\noindent\textbf{Contributions.}
+\begin{enumerate}
+\item A matched-competence protocol with place-triggered, paired disturbances (Section~\ref{sec:protocol}).
+\item The learning trap and its cross-play matrix, and a graded moving-ground course (Sections~\ref{sec:trap} and~\ref{sec:ground}).
+\item A motor-energy estimate that needs only a torque--speed envelope, with its sensitivity (Section~\ref{sec:energy}).
+\item C-SuperMimic, SuperMimic with a scheduled price on estimated battery power, a map of what the saving costs outside the training task, and evidence that the two policies can take turns on one robot (Sections~\ref{sec:csm}, \ref{sec:csmres} and~\ref{sec:switch}).
+\item Evidence that learning speed and resilience are separate: of two methods that learn within minutes from the same amount of experience, one gives the toughest policies and the other the most fragile (Section~\ref{sec:fsres}).
+\item A mission-based decision method without constants fitted to the missions, tested against whole missions and simpler rules (Section~\ref{sec:decision}).
+\item A public, runnable study with the analysis fixed before the confirmatory tests.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{Training.} PPO \citep{schulman2017ppo} is the common baseline for learned locomotion. SuperMimic \citep{liao2026supermimic} trains through one world model. A related method keeps the known terrain outside the learned model and trains a G1 on stairs and gaps several times faster than PPO; its policies fall more often than PPO's on compliant ground and with added mass, and pushes, delay and energy are not reported \citep{heyrman2026tgi}. Off-policy model-free methods, FastSAC among them, have also cut training to minutes \citep{seo2025fifteen}; we include a re-implementation of FastSAC, so that the world model is not compared with a slow baseline only. Later work on SuperMimic studies how its gradients become distorted and reports lower errors under unseen friction, payload and pushes over three seeds \citep{yu2026taming}. Model-based fine-tuning has been used to adapt policies to conditions outside their training \citep{huang2026lift}. These works propose better training; ours asks how to compare and choose.
+
+\textbf{Robustness tests.} Push recovery is often reported at a few fixed strengths. ADP uses $J_{80}$, the impulse that 80\,\% survive \citep{lee2026adp}, and direction and gait phase are known to matter \citep{gu2026thesis}. Learned attacks have exposed weaknesses of quadruped controllers \citep{shi2024rethinking,otomo2022joint}. We use a physical projectile rather than altered observations or joint torques, and ask whether an attack learned on one \emph{training method} transfers to another. Moving ground has its own literature, recently surveyed by \citet{chang2026noninertial}; we use it as a graded test for policies trained on ground that stood still.
+
+\textbf{Energy.} Cost of transport is commonly computed from mechanical work \citep{xia2024duke} or from mechanical power plus Joule heating \citep{zhuang2025kino}. We show how much the choice matters when ranking two policies. Energy has also been made a training goal, as a constraint for humanoid walking \citep{huang2026eco} or by keeping energy gradients from opposing those of the task \citep{pegrad2025}. We add it to learning through a world model, and ask what the saving does to resilience.
+
+\textbf{Reporting and deployment.} With few training runs, interval estimates and full distributions are advised over point estimates \citep{agarwal2021rliable}. Bayesian approval of a learned controller addresses whether one policy is ready \citep{jiang2026bayes}; we address which of several to send on which job.
+
+\section{Robot, Course and Training}
+\subsection{Simulation}
+The robot is the 29-joint Unitree G1 of the EsaSim marketplace, simulated in MuJoCo \citep{todorov2012mujoco} with MuJoCo Warp on the GPU, at 4\,ms physics and 50\,Hz control. The policy outputs joint targets. Each motor follows a torque--speed envelope, with friction, rotor inertia and a delay of up to 6\,ms. The course has a speed bump, rough tiles, a ramp bridge (40\,cm), a 10\,cm hurdle, stairs (four 15\,cm steps up and down), a 15\,cm kerb, stepping stones and a step pyramid; the finish is at 25\,m (Figure~\ref{fig:course}).
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig/course.pdf}
+\caption{The training course with the four methods, seed 1, 14\,s after the start. From the far lane: SuperMimic, C-SuperMimic, PPO and FastSAC. Robot and objects are EsaSim marketplace models.}\label{fig:course}\end{figure*}
+All policies observe the same 148 values: body velocities, gravity direction, command, joint positions and velocities, previous action, a gait clock, and 45 heights of the ground from 0.2\,m behind the pelvis to 1\,m ahead (Figure~\ref{fig:tests}a), all with noise where a sensor would have it. They do not observe projectiles. All are networks of 512, 256 and 128 units.
+
+\subsection{PPO and SuperMimic}
+\textbf{PPO} uses 4,096 robots, 24-step rollouts, five epochs of four mini-batches, clip 0.2, $\gamma=0.99$, $\lambda=0.95$ and an adaptive learning rate. \textbf{SuperMimic}, re-implemented here, uses 2,048 robots. A three-layer network of 1,024 units predicts how velocities change from the state, action, motor parameters and ground under the feet; it is fitted on eight-step sequences from the last 300 steps. The policy is improved by back-propagation through 24 imagined steps with a terminal value, and the critic by TD($\lambda$) on the same steps.
+
+Unlike the original, which imitates motion capture, the task here is to follow a speed command over obstacles, so the ground entered the world model.
+
+\subsection{FastSAC: a faster model-free method}
+\label{sec:fastsac}
+PPO throws its data away after each update. FastSAC \citep{seo2025fifteen}, a variant of soft actor-critic, keeps it. We re-implemented it from the paper and the settings its authors published: 2,048 robots fill a replay buffer; after every control step the critics are updated eight times and the policy twice on batches of 8,192; two distributional critics with layer normalisation are averaged; the exploration temperature is learned, starting at 0.001 with a target entropy of 0; and the discount is 0.97. The policy network, observations, critic's view and common reward are those of the other methods, and training again takes 60 minutes. Two things differ from the authors' version: we do not mirror the data, and actions have no $\tanh$ bound, which they report to work as well. Settings were compared on seed 1 in one-hour trainings. The authors' passed 90\,\% finishes first, after 12.6 minutes; 4,096 robots took 14.3 and a discount of 0.99 took 28.3. We used the authors'.
+
+\subsection{C-SuperMimic: a price on energy}
+\label{sec:csm}
+C-SuperMimic (compensated SuperMimic) is our SuperMimic with one more term in the reward, the motor power $P$ of Section~\ref{sec:energy} with $\kappa=1$. Mechanical power alone could reward stiff joints and hot motors. The price is stated as the share of the largest positive reward that SuperMimic's usual power, about 520\,W, would cost. It is zero until 95\,\% of the training walks finish, rises in steps over ten minutes, and falls while fewer than 90\,\% finish, so that the robot first learns to walk and then to save. Nothing else changes: same network, observations, 60 minutes and GPU.
+
+\subsection{What is not equal}
+\label{sec:unequal}
+All methods receive a common reward for speed tracking, posture, gait timing, smoothness and effort, and all train for 60 minutes. PPO needed two additions, taken from the marketplace's own G1 recipe: a bonus for single support, and a curriculum that starts on flat ground. Without them it learned to stand or shuffle in our trials. FastSAC gets the same two, so that it differs from PPO only in how it learns. SuperMimic did not use them. Only C-SuperMimic was given the energy goal, so its savings say nothing about what PPO could do with the same goal. We therefore compare \emph{working recipes}, not update rules in isolation, and return to this in Section~\ref{sec:limits}.
+
+\section{Protocol}
+\label{sec:protocol}
+\subsection{Matched competence}
+Robustness is only compared between policies that pass the same exam in the trained condition. We also keep each policy at the moment its 128 test robots first pass 90\,\%, and at 20 and 40 minutes, to see whether resilience comes with skill or with further training.
+
+\subsection{Same place, same trap}
+Disturbances timed by a clock are unfair: after ten seconds one robot may be on a ramp while the other is on flat ground, and the outcome mixes the policy with the terrain. Here every trap is tied to a \emph{place}. For attempt $i$ and station $k$ at position $x_k$, the projectile, its direction and its strength are drawn once and used for both policies. The launch time is chosen so that the hit lands as the robot reaches $x_k$. Moving ground likewise starts when the robot reaches it, with the same motion for both. In six recorded attempts per policy, 30 pairs of hits landed a median of 1\,cm and at most 9\,cm apart along the course. What cannot be matched is the exact pose at the hit, which belongs to the policy; the single-hit test below controls the gait phase instead.
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig/tests.pdf}
+\caption{Simulated scenes with the seed-1 policies. From the far lane: SuperMimic, C-SuperMimic, PPO and FastSAC. Each robot is shown at its own time, at the same place. (a) The 45 ground heights each policy receives, coloured by height relative to the robot; drawn without sensor noise. (b) A 30\,cm box 0.1\,s before it reaches each robot. (c, d) The moving course at level 4.}\label{fig:tests}\end{figure*}
+\subsection{Single hits}
+A 5\,kg ball hits the torso of a robot walking on flat ground with momentum $J$ relative to the robot. Direction, gait phase and $J\le80$\Ns{} are drawn uniformly, 4,096 hits per policy. Survival is fitted by
+\begin{equation}
+P(\text{stands}\mid J)=\bigl(1+e^{(J-\Jh)/\beta}\bigr)^{-1},
+\end{equation}
+which gives $\Jh$ and $J_{80}$ with bootstrap intervals. Recovery time is the time to return to the commanded speed with less than 12$^\circ$ of tilt for 0.5\,s.
+
+\subsection{A trap that learns}
+\label{sec:trap}
+Random hits describe an average day. To find the bad one, a cross-entropy search looks for the direction, phase, height and strength that topple a policy with the least momentum. It throws 1,024 balls per generation for ten generations. In the first runs one search per policy could settle on a poor spot: a trap trained on one policy hurt the other more than that policy's own trap did. We therefore run three searches from different directions and keep the strongest.
+
+Each trap $a$ is then fired at each policy $m$, giving the matrix $\Jh(a\to m)$. If a trap hurts its own target most, the weakness is specific to how that policy was trained.
+
+\subsection{Ground that moves}
+\label{sec:ground}
+Policies trained on fixed ground cross a second course in which a bridge rises and sinks so that its slopes change while climbed; the steps of a staircase move independently; plates roll sideways; a staircase has uneven steps; and plates slide sideways. Table~\ref{tab:levels} gives the levels. Level 0 is the same course standing still. Parts are heavy bodies moved with their velocity, so friction carries the feet. The robot sees the ground's current height.
+
+\begin{table}[t]\centering\small
+\caption{Moving ground: amplitude (period in s). Frozen after seed 1.}\label{tab:levels}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Level & 1 & 2 & 3 & 4\\\midrule
+Bridge height (cm) & 12 (4.0) & 20 (2.8) & 28 (2.0) & 32 (1.6)\\
+Step height (cm) & 4 (3.0) & 6 (2.2) & 8 (1.6) & 10 (1.3)\\
+Plate roll ($^\circ$) & 8 (3.0) & 12 (2.2) & 16 (1.7) & 20 (1.4)\\
+Plate slide (cm) & 10 (2.2) & 16 (1.6) & 22 (1.3) & 28 (1.1)\\
+Uneven steps (cm) & 3 & 5 & 7 & 9\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{One condition at a time}
+Grip, motor strength, sensor noise, command delay, speed, payload and repeated hits are varied one at a time on the training course, 96 walks per level. A course with new objects tests generalisation (512 walks).
+
+\subsection{Energy}
+\label{sec:energy}
+For joint $j$ with torque $\tau_j$ and speed $\omega_j$ the motors draw
+\begin{equation}
+P=\sum_j \max(\tau_j\omega_j,0)+\kappa\,\frac{\omega_{0,j}-\omega_{k,j}}{\tau_{p,j}}\,\tau_j^2 .
+\end{equation}
+The second term is copper loss. Its coefficient follows from the torque--speed envelope: at peak torque $\tau_p$ the voltage limit is reached at speed $\omega_k$ instead of the no-load speed $\omega_0$, and the missing back-EMF is the voltage across the windings, so $R/K_t^2=(\omega_0-\omega_k)/\tau_p$. This treats the envelope's corner as purely resistive and is an estimate; $\kappa$ scales it, and we report how the ranking depends on it. Braking energy is not recovered. For comparison, range uses the G1's 421\,Wh battery \citep{unitree2025g1} and an assumed 50\,W for computers and sensors.
+
+\section{Choosing a Policy for a Mission}
+\label{sec:decision}
+An engineer rarely needs to know which method is better, but which policy to send on a job. We propose five steps (Figure~\ref{fig:decision}).
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\footnotesize,b/.style={draw,rounded corners=1.5pt,text width=.86\columnwidth,align=left,inner sep=4pt},node distance=3.2mm,>=Stealth]
+\node[b](a){\textbf{1. Gate.} Drop any policy that fails the exam in the trained condition or a hard limit of the job.};
+\node[b,below=of a](c){\textbf{2. Describe the job.} For each condition, the range expected: grip, load, delay, hits, speed, noise, motor wear.};
+\node[b,below=of c](d){\textbf{3. Forecast} success and energy from the one-condition curves (Eq.~\ref{eq:forecast}).};
+\node[b,below=of d](e){\textbf{4. Compare.} Resample seeds and attempts: how often does A beat B? If above 90\,\%, choose; between similar successes, take the longer range.};
+\node[b,below=of e](f){\textbf{5. If unsure, test the job itself}, starting with the condition that moves the forecast most.};
+\draw[->](a)--(c);\draw[->](c)--(d);\draw[->](d)--(e);\draw[->](e)--(f);
+\end{tikzpicture}
+\caption{The decision method.}\label{fig:decision}\end{figure}
+
+For policy $m$, let $s_m(c)$ be its measured success when condition $c$ takes a value and all others are as trained, and $s_m^0$ its success in the trained condition. For a mission that draws each condition $c$ from a range $\mathcal R_c$,
+\begin{equation}
+\label{eq:forecast}
+\hat S_m=s_m^0\prod_{c}\frac{\mathbb E_{v\sim\mathcal R_c}\,[s_m(c{=}v)]}{s_m^0},\qquad
+\hat E_m=E_m^0\prod_c\frac{\mathbb E_{v}\,[E_m(c{=}v)]}{E_m^0}.
+\end{equation}
+The product assumes that conditions act independently. It will be optimistic where they compound, for instance hits on a slippery floor, but a choice needs only the \emph{order} of the policies to be right. We test this on six missions, written down before any was run: a warehouse with a payload, wet ground outdoors, a crowd that bumps the robot, control from a remote computer, a worn robot, and a damaged site. Each is simulated as a whole, 192 walks per policy. We count how often the forecast picks the better policy and how much success is lost when it does not, against simpler rules.
+
+\section{Study Design}
+Seed 1 of both methods was trained first and used to build the tests, so it is \emph{exploratory}. The hypotheses, measures and analysis were then written to the public project before any policy of seeds 2 to 5 was tested. Four pairs cannot reach $p<0.05$ in an exact sign-flip test, so after seeing them we planned a \emph{confirmation}: six more pairs, seeds 6 to 11, analysed on their own, with the number fixed in advance and no look at a test result before all six were tested. The unit of analysis is the training seed. The test is the exact two-sided sign-flip test on the six paired differences, whose smallest $p$ is 0.031. Hypotheses are tested in a fixed order (H2, H3, H1, H5, H4), each only if the one before passed; after the first failure the rest are descriptive. A training that never passes 90\,\% counts as 60 minutes. All seeds count, including any that fails to learn. Training runs alone on the GPU, and the order of PPO and SuperMimic alternates. Figure~\ref{fig:blocks} shows the four trainings as one flow.
+
+\textbf{A repair.} During the first training of seeds 6 to 11 another program shared the GPU for about two hours. PPO got 189 million steps with seed 7 and 158 million with seed 8, where undisturbed trainings got 259 to 306, and seed 8 did not learn the course. We noticed this after seeing the test results. Under a second written plan both were trained again from scratch with the same seeds (312 million steps each), whatever the outcome, and all policies then sat the same tests once more. SuperMimic with seed 7 was also slowed (26 instead of 39 to 47 million steps) but was kept, since this can only count against it. We report this final run and name what differs from the first. A hypothesis that passes only one of the two is not called confirmed.
+
+\textbf{C-SuperMimic.} The price was chosen on seed 1 among 10, 20 and 40\,\%, by a written rule: the lowest energy among policies that finish 95\,\% of walks and keep 90\,\% of SuperMimic's $\Jh$. This gave 40\,\%. Six trainings with seeds 6 to 11 were then compared with SuperMimic's in five one-sided exact sign-flip tests in a fixed order (smallest $p=0.016$): C1 less total energy; C2 less mechanical work; C3 $\Jh$ at least 90\,\% of SuperMimic's; C4 at most 5 points fewer finishes on moving ground; C5 90\,\% finishes within 1.5 times the time.
+
+\textbf{FastSAC.} This part was planned after the results of the other three methods were known, and before any FastSAC training. The settings are tuned on seed 1 in at most six trainings of one hour. The chosen settings are then trained on seeds 6 to 11 and compared with PPO's policies of the same seeds in two one-sided exact sign-flip tests in a fixed order: F1 less time to 90\,\% finishes; F2 $\Jh$ at least 90\,\% of PPO's. One tuning training was repeated because another program had taken the GPU for minutes; the six of the confirmation ran undisturbed. Comparisons with SuperMimic and C-SuperMimic are descriptive.
+
+\begin{figure*}[t]\centering\includegraphics[width=.68\textwidth]{fig/blocks4.png}
+\caption{Training the four methods as one EsaSim flow, one after another on the same GPU. Dashed lines carry live figures to the dashboard. A second flow tests all four on every track.}\label{fig:blocks}\end{figure*}
+\section{Results}
+\subsection{Exploratory: seed 1}
+\label{sec:seed1}
+In a separate exam with one shove, both policies of seed 1 finished 99.8\,\% of 512 walks. They then separated: SuperMimic took harder hits, carried more and coped with weaker motors, and PPO coped better with late commands and a slippery floor. A smaller repeat of the single-hit test in the reference CPU engine gave 50.0 and 31.8\Ns{} (128 hits each), close to the GPU's 52.4 and 31.4. These observations became the hypotheses. Seed 1 was tested again with the final protocol; Table~\ref{tab:main} gives those values.
+
+\subsection{Replication and confirmation: seeds 2 to 11}
+\begin{table*}[t]\centering\small
+\caption{Means over trainings; SM is SuperMimic, differences are SM minus PPO. Intervals: 95\,\% bootstrap over trainings and, where available, attempts. Sign: pairs that share the more common sign. $p$: exact sign-flip test, only for the hypotheses. $^{b}$Passed in this final run but not in the first run with the disturbed trainings, so not called confirmed.}\label{tab:main}
+\input{tab_main}
+\end{table*}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig/learning.pdf}
+\caption{Learning: share of 128 test robots that finish the course. One line per training; dashed: seed 1.}\label{fig:learning}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig/robust.pdf}
+\caption{Left: robots still standing after one hit (4,096 per training). Right: robots finishing the moving course (128 per level and training). Dashed: seed 1. Green and purple: C-SuperMimic and FastSAC, means of seeds 6--11.}\label{fig:robust}\end{figure}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig/sweeps.pdf}
+\caption{One condition at a time: share of the course walked, 96 walks per point and training. Blue: SuperMimic; orange: PPO; dashed: seed 1. Thick green and purple: C-SuperMimic and FastSAC, means of seeds 6--11. The leftmost point is the trained condition.}\label{fig:sweeps}\end{figure*}
+
+All twenty trainings of seeds 2 to 11 learned the course, counting the repeated ones, and finished 98 to 100\,\% of walks in the trained condition (Table~\ref{tab:main}).
+
+\textbf{H2, impacts: confirmed ($p=0.031$).} SuperMimic had the higher $\Jh$ in all ten pairs of seeds 2 to 11, and the ranges do not overlap: 49 to 57 against 28 to 40\Ns{} (Figure~\ref{fig:robust}).
+
+\textbf{H3, moving ground: confirmed ($p=0.031$).} At level 1 the methods are close. At level 4 SuperMimic finished 66 to 89\,\% in seeds 6 to 11 and PPO 6 to 26\,\%.
+
+\textbf{H1, efficiency: confirmed ($p=0.031$).} In seeds 6 to 11 SuperMimic passed 90\,\% after 14 to 23 minutes and 10 to 14 million steps, PPO after 33 to 50 minutes and 167 to 218 million (Figure~\ref{fig:learning}).
+
+\textbf{H5, mechanical work, and H4, delay: supported, not confirmed.} PPO did less mechanical work in all ten pairs, by 18\,\% on average, and with commands 40\,ms late it walked further in all ten, 46 against 11\,\% of the course in seeds 6 to 11. Both pass in the final run ($p=0.031$). Neither passed in the first ($p=1$ and $0.094$), where the PPO policy that had failed to learn decided the test. H1 to H3 passed in both.
+
+\textbf{What varies.} On the unseen course SuperMimic led in seven pairs of ten and PPO in three. PPO's advantage on a slippery floor, clear in seed 1, did not hold up in seeds 2 to 5.
+
+\subsection{Traps and transfer}
+The learned trap toppled half of the robots with little more than half the momentum of a random hit: 30 instead of 55\Ns{} for SuperMimic and 17 instead of 32 for PPO in seeds 6 to 11. In all eleven pairs, each policy fell to its own trap at a smaller hit than to the trap learned on the other. Part of this is by construction, since a trap is optimised on its target. The size of the gap is informative: the trap learned on SuperMimic needed 1.3 to 3.0 times the momentum of PPO's own trap to topple PPO. A single random or borrowed attack would therefore overstate resilience. We did not fire traps between trainings of the same method, so we cannot say whether the weakness belongs to the method or to the individual policy.
+
+\subsection{Energy depends on what is counted}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig/energy.pdf}
+\caption{Motor energy per metre in the trained condition against the copper-loss scale $\kappa$. Dashed: seed 1.}\label{fig:energy}\end{figure}
+PPO moves its joints with less work but holds larger torques, so the ranking depends on $\kappa$ (Figure~\ref{fig:energy}). Over the ten pairs of seeds 2 to 11, PPO is the cheaper policy in all ten at $\kappa=0$, in six at 0.5 and in four at 1. At $\kappa=1$ the mean difference in seeds 6 to 11 is $-1$\,J/m with an interval from $-83$ to 85: the two are not distinguishable. A ranking by mechanical work alone would have been unanimous, and possibly wrong at the battery.
+
+\subsection{What the energy goal buys, and costs}
+\label{sec:csmres}
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{C-SuperMimic (C-SM), SuperMimic (SM) and PPO, means over seeds 6--11. Pairs: seeds in which C-SM has the higher value than SM. $p$: planned one-sided tests of C-SM against SM, C1 to C5; for $\Jh$, moving ground and time they test that C-SM is not worse by more than the margin. Rows without $p$ are descriptive.}\label{tab:eco}
+\input{tab_eco}
+\end{table}
+\textbf{All five planned tests passed ($p=0.016$ each).} C-SuperMimic drew 386 instead of 923\,J/m, 58\,\% less, and did 43\,\% less mechanical work, in all six pairs (Table~\ref{tab:eco}). Its $\Jh$, its finishes on moving ground and its learning time were within the planned margins; the first two were in fact higher in every pair, which we had not predicted. While walking its motors drew 193 to 209\,W, against 498 to 589 for SuperMimic.
+
+\textbf{Descriptive gains.} In all six pairs it also did better than SuperMimic on the unseen course, with late commands and with weak motors: at 40\,\% motor strength it walked 99\,\% of the course against 50. With commands 40\,ms late it was on a par with PPO.
+
+\textbf{Costs.} It walked 9\,\% slower at the same command (0.53 against 0.59\,m/s). With 4\,kg of extra load nothing changed, but with 8\,kg it walked 47\,\% of the course against 87, and at a grip of 0.35 it walked 30 against 65, worse in all six pairs in both cases. A gait that uses little torque seems to leave less reserve where much is needed; we did not test this explanation.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig/price.pdf}
+\caption{Exploratory, seed 1: one training per energy price; 0 is SuperMimic. Left: motor energy at $\kappa=1$. Right: resilience to a hit, load and delay.}\label{fig:price}\end{figure}
+\textbf{How much to ask for.} In the pilot most of the saving came at the lowest price (815 to 560\,J/m at 10\,\%), and $\Jh$ hardly moved at any price (Figure~\ref{fig:price}). The loss with 8\,kg was largest at 40\,\%. With one training per price this is an indication only.
+
+\subsection{Fast learning is not resilience}
+\label{sec:fsres}
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\caption{FastSAC beside the other methods, means over seeds 6--11. Pairs: seeds in which FastSAC has the higher value than PPO. $p$: the two planned one-sided tests against PPO; F2 tests that FastSAC's $\Jh$ is at least 90\,\% of PPO's. The rest is descriptive.}\label{tab:fastsac}
+\input{tab_fast}
+\end{table}
+\textbf{F1, learning time: confirmed ($p=0.016$).} FastSAC passed 90\,\% finishes after 11 to 13 minutes in all six trainings, PPO after 33 to 50 (Table~\ref{tab:fastsac}). It was also sooner than SuperMimic in all six pairs, with about the same experience, 10 to 12 million steps against 10 to 14. The slow start of PPO is therefore not a property of model-free learning, and fast learning is not special to a world model.
+
+\textbf{F2, resilience no worse than PPO's: not confirmed ($p=0.109$).} FastSAC's $\Jh$ was 28 to 34\Ns, close to PPO's 29 to 35 and far from SuperMimic's 53 to 57.
+
+\textbf{Elsewhere it was the most fragile of the four.} All six FastSAC policies finished fewer walks than those of every other method on moving ground and on the unseen course. With commands 40\,ms late they walked 3\,\% of the course. They did more mechanical work than PPO in all six pairs, at a similar total. On the course itself nothing gave this away: five of the six finished 99 to 100\,\% of walks and one 97\,\%.
+
+\subsection{Two policies on one robot}
+\label{sec:switch}
+SuperMimic carries more and C-SuperMimic saves more, so a robot could hold both. In exploratory trials in a browser build of MuJoCo, with the policy pairs of seeds 6 to 11, the controller was changed in mid-walk, at places spread over the course including its obstacles. All 360 walks finished, in both directions. When 8\,kg were added at 10\,m, 67 of 90 walks finished if the robot changed to SuperMimic at that moment and 35 of 90 if it kept C-SuperMimic; the change helped in five pairs and made no difference in the sixth. We did not test how a robot would notice the load.
+
+\subsection{Does the forecast choose well?}
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{Six missions, mean over the six pairs of seeds 6--11; SM is SuperMimic. Range uses $\kappa=1$ and 50\,W for electronics; see Section~\ref{sec:limits} on its absolute value.}\label{tab:missions}
+\input{tab_missions}
+\end{table}
+\begin{table}[t]\centering\small
+\caption{Choosing a policy for a mission, six missions per pair. Right: the better policy was chosen. Loss: mean points of success given up. SuperMimic is ahead in robustness score and speed of learning in every pair, so three rules coincide.}\label{tab:rules}
+\footnotesize\setlength{\tabcolsep}{3pt}\input{tab_rules}
+\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig/forecast.pdf}
+\caption{Forecast against simulated success, one point per policy and mission. Crosses: seed 1. Points below the line were forecast too well.}\label{fig:forecast}\end{figure}
+\textbf{H6: supported.} Between PPO and SuperMimic the forecast chose the better policy in 23 of 24 cases in seeds 2 to 5 and in 33 of 36 in seeds 6 to 11. In the new pairs it lost 0.7 points on average, against 6.4 for choosing by the trained condition and 2.1 for always choosing SuperMimic (Table~\ref{tab:rules}). It found six of the seven cases in which PPO was the better choice. Its worst error, on the damaged site, cost 18 points.
+
+\textbf{With all four policies to choose from}, a harder test that was not planned, it was right in 27 of 36 cases and lost 0.9 points on average and 8 at worst. Always taking C-SuperMimic was right in 23 and lost 2.7 (19 at worst); always SuperMimic lost 8.5, always PPO 25 and always FastSAC 37. FastSAC was the fastest learner of every seed and the best policy for none of the 36 missions, so choosing by learning speed was wrong each time. C-SuperMimic was best, or tied for best, on the worn robot in all six seeds; PPO and C-SuperMimic shared the remote-control mission three to three, and no other mission had a single winner.
+
+\textbf{Its values are not to be trusted where conditions compound.} In seeds 6 to 11 it was close on average for repeated hits and for delay with noise (Table~\ref{tab:missions}), but 25 to 48 points too high on the damaged site, where five conditions act together, and 13 points too high overall (Figure~\ref{fig:forecast}). The order survived because the policies were overrated alike.
+
+\textbf{Policy or method?} Choosing a \emph{method} for each pair from the forecasts of the other pairs did as well as testing the policy itself: right in 33 of 36 cases, with a loss of 0.3 points. In the first run, with its disturbed trainings, it had been no better than always choosing SuperMimic. Testing the policy to be deployed mainly protects against a training that went wrong.
+
+\section{Discussion}
+\textbf{Where does resilience come from?} Not from learning quickly, nor from the amount of experience: FastSAC and SuperMimic passed the course after similar times and numbers of steps and ended at opposite ends of our tests. The two methods trained through a world model were the resilient ones, the two model-free ones were not. With two methods of each kind this is an association. They also differ in the bonus and curriculum, the discount, and how the policy explores, and which of these matters is open. SuperMimic's policy is improved with gradients through predicted motion; this may teach it to correct a deviation rather than to repeat a gait that scores well, but we did not test it.
+
+\textbf{Resilience was there from the start.} At the moment they first passed 90\,\%, SuperMimic's policies of seeds 2 to 11 had a $\Jh$ of 51 to 59\Ns{} and PPO's 31 to 48. The gap is therefore not a by-product of SuperMimic having had more time left after learning the course. We expected $\Jh$ to fall during the rest of the training (H7). It did in all ten PPO policies; for SuperMimic it fell in all four of seeds 2 to 5 but in only one of seeds 6 to 11. FastSAC showed it most clearly: its $\Jh$ was 41 to 63\Ns{} when it first passed 90\,\% and fell in all six trainings to 28 to 34, while its score on the course rose. With the two model-free methods, training on for a better score cost resilience; with the two world-model methods it cost much less.
+
+\textbf{Efficient and resilient.} We expected to pay for energy with resilience to hits, and did not. The saving was paid in reserve instead: load and grip. An energy goal should therefore be judged on the conditions that need force, not on pushes alone.
+
+\textbf{Why delay?} SuperMimic improves its policy inside a model fitted to motors that respond within 6\,ms. A policy tuned through such a model may rely on that timing. PPO's advantage would then come from a coarser use of the dynamics. That C-SuperMimic, trained through the same kind of model, tolerates delay as PPO does shows that this is not the whole story; smaller torques may also make a late command do less harm. We tested neither explanation; training both with longer delays would.
+
+\textbf{For the engineer.} Four practices follow from the results. Do not read resilience from the learning curve: the fastest learner was the most fragile. Measure resilience directly, because policies nearly equal on the task differed by a factor of up to 2.0 in the hit they survive. Test the condition the job is known for: a remotely controlled robot calls for a different choice from one in a warehouse. Among our four, C-SuperMimic is the first candidate for long, light work, for worn motors and for remote control; SuperMimic for loads of 8\,kg and more or very slippery ground; PPO mainly where commands arrive late and an energy goal was not used; FastSAC for quick trials of a course or a reward, since it answers within a quarter of an hour, but not for deployment without a remedy for its fragility. Use one-condition curves to rank candidates, and simulate the whole job before promising a success rate. The 90\,\% threshold in step 4 of the method is a proposal that we did not evaluate.
+
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Simulation only.} Nothing was tried on a real G1. Impacts, friction and motor heat are where simulators are weakest.
+\item \textbf{Recipes, not algorithms.} PPO and FastSAC used a bonus and a curriculum that SuperMimic did not (Section~\ref{sec:unequal}), and the robots in parallel differ. Differences in resilience may come from these.
+\item \textbf{A re-implementation.} Neither our SuperMimic nor our FastSAC is the authors' code, and the task is not theirs. How well each performs depends on how much it was tuned; PPO and SuperMimic were tuned together on seed 1 in eight runs of short trials, FastSAC in four one-hour trainings and two short checks. FastSAC's authors report transfer to real robots with their own rewards, randomisation and mirrored data; our policies should not be taken as the limit of their method.
+\item \textbf{Few trainings, two of them repeated.} Eleven pairs, six of them for confirmation, on one robot and one course. Two PPO trainings were repeated after their results were known, for a reason that does not depend on the results, and one slowed SuperMimic training was kept. C-SuperMimic and FastSAC were trained later than the others, and FastSAC was planned when the other results were known. While the last tests ran, the progress logs of two seeds were seen; the analysis had been saved before. Many measures are reported; those outside H1--H6 are descriptive.
+\item \textbf{Shared GPU in testing.} Some of the final tests ran while a training used the same GPU. Tests do a fixed amount of work, so this makes them slower but does not shorten them.
+\item \textbf{Tests shaped by one seed.} The levels were set so that seed 1 separated; the later seeds guard against this only in part.
+\item \textbf{The energy goal and the energy test share one formula.} C-SuperMimic was trained on the estimate it is judged by. The saving in mechanical work does not depend on the copper model; the saving at a real battery is untested. PPO and FastSAC were not given the goal.
+\item \textbf{Failed attempts.} Two earlier pilot runs of C-SuperMimic were discarded for programming errors: one stopped, and in the other, with three trainings, the price never took effect. Neither informed the choice of the price.
+\item \textbf{Energy is estimated, and probably too high.} At $\kappa=1$ the motors of PPO, SuperMimic and FastSAC draw about 480 to 740\,W while walking, whereas 421\,Wh over the roughly two hours the maker states for the G1 is about 210\,W. The two are not measured under the same activity, but the ranges in Table~\ref{tab:missions} should be read as comparisons only. Gearbox loss beyond joint friction and inverter loss are not modelled.
+\item \textbf{Blind to projectiles.} The tests measure how a hit is absorbed, not avoided.
+\end{itemize}
+
+\section{Conclusion}
+Training methods that gave a humanoid nearly equal scores on its course gave it clearly different abilities outside it. In all ten later pairs the policy trained through a world model learned sooner and withstood harder hits and moving ground than the model-free one, which did less mechanical work and tolerated delay better. A faster model-free method learned sooner still and gave the most fragile policies of all, so learning speed says nothing about how a robot will take a hit. Pricing the estimated battery power cut the world-model policy's motor energy by more than half and kept its resilience and learning speed, at the cost of some walking speed and of its reserve for heavy loads and slippery ground. There was no best policy for every job, and inexpensive one-condition tests were enough to choose well, though not to predict the success rate.
+
+On a real G1 these results predict that C-SuperMimic draws less from the battery per metre than SuperMimic at the same command, stands the same pushes, and fails earlier under heavy load. Testing these predictions is the next study.
+
+\section*{Reproducibility Statement}
+The project is ``G1 Obstacle Course: Four Ways to Learn to Walk'' on EsaSim:
+
+{\noindent\raggedright\footnotesize\url{https://esacode.com/p/66-g1-obstacle-course-four-ways-to-learn-to-walk?k=0d14167b4628ae9e}\par}
+
+\noindent It is mirrored on \href{https://github.com/gianlucadenovi/esasim-g1-obstacle-walking-supermimic-vs-ppo}{GitHub}. \pending{The EsaSim link opens after signing in to EsaSim; both to be made public before submission; commit to be added.} Its first flow trains the four methods (Figure~\ref{fig:blocks}) and its second tests them on every track. The runs of this paper: seed 1, PPO trained in run 2086, SuperMimic and the exam in run 2088, stress tests in run 2092; seeds 2--5, training in run 2093 and tests of all five pairs in run 2094; seeds 6--11, training in run 2095 and first tests in run 2103; repeated PPO trainings, run 2107; C-SuperMimic, pilot in run 2119, trainings of seeds 6--11 and the final test of these policies in run 2120; FastSAC, checks in run 2155, tuning in runs 2160 and 2161, trainings of seeds 6--11 and tests in run 2162. The flows of these runs are kept as files (\texttt{paper/flows-a.json}, \texttt{flows-b.json}), and the numbers behind the tables in \texttt{paper/results\_final.json}. The analysis plans are \texttt{paper/plan.md} and \texttt{plan2.md} to \texttt{plan5.md}; the scripts of the confirmations, \texttt{paper/confirm.py}, \texttt{confirm\_eco.py} and \texttt{confirm\_fast.py}, were saved before the tests they analyse had finished. Hardware: one NVIDIA RTX 3070 with 8\,GB; each training takes 60 minutes. GPU training is not bit-exact between runs.
+
+\section*{AI Use Statement}
+Claude (Anthropic), working through EsaSim's assistant tools, wrote the code of the blocks, ran the flows, analysed the results, searched the literature and drafted this text, under the author's direction. The author set the question and proposed the place-triggered traps, the moving ground, the attention to battery use and to a decision method, the energy goal for SuperMimic, and the comparison with a faster model-free method. \pending{The author reviews every number and reference before submission and is responsible for them.}
+
+\section*{Funding and Interests}
+\pending{To be completed by the author, including any interest in EsaSim, on which the study runs.}
+
+\bibliographystyle{unsrtnat}
+{\def\bibfont{\footnotesize}\setlength{\bibsep}{1.5pt plus 1pt}
+\bibliography{refs}}
+\end{document}

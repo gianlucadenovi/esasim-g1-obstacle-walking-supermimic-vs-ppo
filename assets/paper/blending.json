@@ -1,0 +1,275 @@
+{
+ "about": "Blends of SuperMimic and C-SuperMimic, seeds 6 to 11, 10 walks each, browser build of MuJoCo, 27 December 2026 (plan5.md). finished: per seed. Both policies of a seed start from identical random weights (checked for seeds 6 and 7 by building both trainings) but are trained separately; cosine of their trained weights 0.52 to 0.58, against 0.00 between seeds.",
+ "trials": [
+  {
+   "kind": "control",
+   "load_kg": 0,
+   "share_csm": 0,
+   "finished": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "of": 10,
+   "mean_m": 25.0
+  },
+  {
+   "kind": "control",
+   "load_kg": 0,
+   "share_csm": 1,
+   "finished": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "of": 10,
+   "mean_m": 25.0
+  },
+  {
+   "kind": "plain",
+   "load_kg": 0,
+   "share_csm": 0.1,
+   "finished": [
+    8,
+    9,
+    7,
+    8,
+    5,
+    10
+   ],
+   "of": 10,
+   "mean_m": 22.4
+  },
+  {
+   "kind": "plain",
+   "load_kg": 0,
+   "share_csm": 0.25,
+   "finished": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "of": 10,
+   "mean_m": 3.6
+  },
+  {
+   "kind": "plain",
+   "load_kg": 0,
+   "share_csm": 0.5,
+   "finished": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "of": 10,
+   "mean_m": 0.5
+  },
+  {
+   "kind": "plain",
+   "load_kg": 0,
+   "share_csm": 0.75,
+   "finished": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "of": 10,
+   "mean_m": 2.0
+  },
+  {
+   "kind": "plain",
+   "load_kg": 0,
+   "share_csm": 0.9,
+   "finished": [
+    8,
+    1,
+    0,
+    4,
+    0,
+    8
+   ],
+   "of": 10,
+   "mean_m": 18.5
+  },
+  {
+   "kind": "matched",
+   "load_kg": 0,
+   "share_csm": 0.1,
+   "finished": [
+    8,
+    9,
+    7,
+    10,
+    9,
+    10
+   ],
+   "of": 10,
+   "mean_m": 23.7
+  },
+  {
+   "kind": "matched",
+   "load_kg": 0,
+   "share_csm": 0.25,
+   "finished": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "of": 10,
+   "mean_m": 3.6
+  },
+  {
+   "kind": "matched",
+   "load_kg": 0,
+   "share_csm": 0.5,
+   "finished": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "of": 10,
+   "mean_m": 0.5
+  },
+  {
+   "kind": "matched",
+   "load_kg": 0,
+   "share_csm": 0.75,
+   "finished": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "of": 10,
+   "mean_m": 2.1
+  },
+  {
+   "kind": "matched",
+   "load_kg": 0,
+   "share_csm": 0.9,
+   "finished": [
+    8,
+    1,
+    0,
+    4,
+    3,
+    8
+   ],
+   "of": 10,
+   "mean_m": 18.1
+  },
+  {
+   "kind": "commands",
+   "load_kg": 0,
+   "share_csm": 0.25,
+   "finished": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "of": 10,
+   "mean_m": 25.0
+  },
+  {
+   "kind": "commands",
+   "load_kg": 0,
+   "share_csm": 0.5,
+   "finished": [
+    10,
+    8,
+    9,
+    10,
+    10,
+    10
+   ],
+   "of": 10,
+   "mean_m": 24.4
+  },
+  {
+   "kind": "commands",
+   "load_kg": 0,
+   "share_csm": 0.75,
+   "finished": [
+    10,
+    9,
+    10,
+    10,
+    9,
+    9
+   ],
+   "of": 10,
+   "mean_m": 24.2
+  },
+  {
+   "kind": "commands",
+   "load_kg": 8,
+   "share_csm": 0.25,
+   "finished": [
+    10,
+    0,
+    6,
+    3,
+    0,
+    9
+   ],
+   "of": 10,
+   "mean_m": 17.5
+  },
+  {
+   "kind": "commands",
+   "load_kg": 8,
+   "share_csm": 0.5,
+   "finished": [
+    10,
+    0,
+    6,
+    1,
+    0,
+    9
+   ],
+   "of": 10,
+   "mean_m": 15.7
+  },
+  {
+   "kind": "commands",
+   "load_kg": 8,
+   "share_csm": 0.75,
+   "finished": [
+    5,
+    1,
+    6,
+    1,
+    0,
+    5
+   ],
+   "of": 10,
+   "mean_m": 15.9
+  }
+ ]
+}

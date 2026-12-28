@@ -1,0 +1,579 @@
+method,test,level,measure,value,low,high
+ppo,single ball,random,J50_Ns,31.4,30.9,32.0
+ppo,single ball,random,J80_Ns,25.7,25.1,26.3
+ppo,single ball,8 to 25 Ns,recovery_s,0.56,,
+ppo,single ball,0 deg,J50_Ns,33.6,32.6,34.9
+ppo,single ball,45 deg,J50_Ns,28.2,27.3,29.3
+ppo,single ball,90 deg,J50_Ns,27.0,25.5,28.5
+ppo,single ball,135 deg,J50_Ns,34.4,33.0,35.9
+ppo,single ball,180 deg,J50_Ns,30.4,28.3,32.1
+ppo,single ball,225 deg,J50_Ns,32.9,30.8,34.5
+ppo,single ball,270 deg,J50_Ns,31.4,30.1,32.8
+ppo,single ball,315 deg,J50_Ns,32.8,31.8,33.8
+ppo,grip,1.0,finish_pct,100.0,96.2,100.0
+ppo,grip,1.0,progress_pct,100.0,,
+ppo,grip,1.0,mech_j_m,245.9,,
+ppo,grip,1.0,copper_j_m,573.7,,
+ppo,grip,1.0,brake_j_m,121.8,,
+ppo,grip,1.0,speed_mps,0.584,,
+ppo,grip,0.7,finish_pct,97.9,92.7,99.4
+ppo,grip,0.7,progress_pct,99.1,,
+ppo,grip,0.7,mech_j_m,253.1,,
+ppo,grip,0.7,copper_j_m,581.9,,
+ppo,grip,0.7,brake_j_m,126.5,,
+ppo,grip,0.7,speed_mps,0.58,,
+ppo,grip,0.5,finish_pct,93.8,87.0,97.1
+ppo,grip,0.5,progress_pct,98.5,,
+ppo,grip,0.5,mech_j_m,262.1,,
+ppo,grip,0.5,copper_j_m,598.4,,
+ppo,grip,0.5,brake_j_m,133.7,,
+ppo,grip,0.5,speed_mps,0.573,,
+ppo,grip,0.35,finish_pct,32.3,23.8,42.2
+ppo,grip,0.35,progress_pct,67.8,,
+ppo,grip,0.35,mech_j_m,294.3,,
+ppo,grip,0.35,copper_j_m,653.3,,
+ppo,grip,0.35,brake_j_m,147.1,,
+ppo,grip,0.35,speed_mps,0.558,,
+ppo,grip,0.25,finish_pct,0.0,0.0,3.8
+ppo,grip,0.25,progress_pct,23.1,,
+ppo,grip,0.25,mech_j_m,354.3,,
+ppo,grip,0.25,copper_j_m,778.7,,
+ppo,grip,0.25,brake_j_m,175.5,,
+ppo,grip,0.25,speed_mps,0.519,,
+ppo,grip,0.15,finish_pct,0.0,0.0,3.8
+ppo,grip,0.15,progress_pct,19.3,,
+ppo,grip,0.15,mech_j_m,375.4,,
+ppo,grip,0.15,copper_j_m,833.1,,
+ppo,grip,0.15,brake_j_m,194.0,,
+ppo,grip,0.15,speed_mps,0.519,,
+ppo,strength,1.0,finish_pct,100.0,96.2,100.0
+ppo,strength,1.0,progress_pct,100.0,,
+ppo,strength,1.0,mech_j_m,247.6,,
+ppo,strength,1.0,copper_j_m,573.1,,
+ppo,strength,1.0,brake_j_m,122.5,,
+ppo,strength,1.0,speed_mps,0.584,,
+ppo,strength,0.8,finish_pct,100.0,96.2,100.0
+ppo,strength,0.8,progress_pct,100.0,,
+ppo,strength,0.8,mech_j_m,246.1,,
+ppo,strength,0.8,copper_j_m,568.3,,
+ppo,strength,0.8,brake_j_m,121.6,,
+ppo,strength,0.8,speed_mps,0.58,,
+ppo,strength,0.65,finish_pct,99.0,94.3,99.8
+ppo,strength,0.65,progress_pct,99.6,,
+ppo,strength,0.65,mech_j_m,254.2,,
+ppo,strength,0.65,copper_j_m,575.7,,
+ppo,strength,0.65,brake_j_m,124.6,,
+ppo,strength,0.65,speed_mps,0.576,,
+ppo,strength,0.5,finish_pct,75.0,65.5,82.6
+ppo,strength,0.5,progress_pct,90.2,,
+ppo,strength,0.5,mech_j_m,274.5,,
+ppo,strength,0.5,copper_j_m,589.6,,
+ppo,strength,0.5,brake_j_m,135.0,,
+ppo,strength,0.5,speed_mps,0.564,,
+ppo,strength,0.4,finish_pct,1.0,0.2,5.7
+ppo,strength,0.4,progress_pct,14.4,,
+ppo,strength,0.4,mech_j_m,342.2,,
+ppo,strength,0.4,copper_j_m,693.5,,
+ppo,strength,0.4,brake_j_m,171.7,,
+ppo,strength,0.4,speed_mps,0.542,,
+ppo,noise,1,finish_pct,100.0,96.2,100.0
+ppo,noise,1,progress_pct,100.0,,
+ppo,noise,1,mech_j_m,244.9,,
+ppo,noise,1,copper_j_m,571.2,,
+ppo,noise,1,brake_j_m,121.6,,
+ppo,noise,1,speed_mps,0.585,,
+ppo,noise,3,finish_pct,77.1,67.7,84.4
+ppo,noise,3,progress_pct,92.1,,
+ppo,noise,3,mech_j_m,353.9,,
+ppo,noise,3,copper_j_m,873.3,,
+ppo,noise,3,brake_j_m,169.4,,
+ppo,noise,3,speed_mps,0.598,,
+ppo,noise,6,finish_pct,0.0,0.0,3.8
+ppo,noise,6,progress_pct,10.5,,
+ppo,noise,6,mech_j_m,560.6,,
+ppo,noise,6,copper_j_m,1279.3,,
+ppo,noise,6,brake_j_m,229.5,,
+ppo,noise,6,speed_mps,0.718,,
+ppo,noise,10,finish_pct,0.0,0.0,3.8
+ppo,noise,10,progress_pct,2.9,,
+ppo,noise,10,mech_j_m,1377.7,,
+ppo,noise,10,copper_j_m,2780.0,,
+ppo,noise,10,brake_j_m,510.7,,
+ppo,noise,10,speed_mps,0.435,,
+ppo,lag,0,finish_pct,100.0,96.2,100.0
+ppo,lag,0,progress_pct,100.0,,
+ppo,lag,0,mech_j_m,245.5,,
+ppo,lag,0,copper_j_m,572.6,,
+ppo,lag,0,brake_j_m,121.6,,
+ppo,lag,0,speed_mps,0.583,,
+ppo,lag,20,finish_pct,87.5,79.4,92.7
+ppo,lag,20,progress_pct,95.0,,
+ppo,lag,20,mech_j_m,287.8,,
+ppo,lag,20,copper_j_m,630.0,,
+ppo,lag,20,brake_j_m,142.4,,
+ppo,lag,20,speed_mps,0.633,,
+ppo,lag,40,finish_pct,11.5,6.5,19.4
+ppo,lag,40,progress_pct,59.6,,
+ppo,lag,40,mech_j_m,404.3,,
+ppo,lag,40,copper_j_m,844.4,,
+ppo,lag,40,brake_j_m,201.9,,
+ppo,lag,40,speed_mps,0.693,,
+ppo,lag,60,finish_pct,0.0,0.0,3.8
+ppo,lag,60,progress_pct,5.7,,
+ppo,lag,60,mech_j_m,560.0,,
+ppo,lag,60,copper_j_m,1194.1,,
+ppo,lag,60,brake_j_m,271.7,,
+ppo,lag,60,speed_mps,0.779,,
+ppo,speed,0.6,finish_pct,99.0,94.3,99.8
+ppo,speed,0.6,progress_pct,99.6,,
+ppo,speed,0.6,mech_j_m,245.7,,
+ppo,speed,0.6,copper_j_m,572.2,,
+ppo,speed,0.6,brake_j_m,122.1,,
+ppo,speed,0.6,speed_mps,0.583,,
+ppo,speed,0.9,finish_pct,97.9,92.7,99.4
+ppo,speed,0.9,progress_pct,99.4,,
+ppo,speed,0.9,mech_j_m,201.8,,
+ppo,speed,0.9,copper_j_m,422.6,,
+ppo,speed,0.9,brake_j_m,100.0,,
+ppo,speed,0.9,speed_mps,0.859,,
+ppo,speed,1.1,finish_pct,96.9,91.2,98.9
+ppo,speed,1.1,progress_pct,99.0,,
+ppo,speed,1.1,mech_j_m,192.8,,
+ppo,speed,1.1,copper_j_m,379.8,,
+ppo,speed,1.1,brake_j_m,94.8,,
+ppo,speed,1.1,speed_mps,1.031,,
+ppo,speed,1.3,finish_pct,80.2,71.1,86.9
+ppo,speed,1.3,progress_pct,91.8,,
+ppo,speed,1.3,mech_j_m,198.5,,
+ppo,speed,1.3,copper_j_m,382.4,,
+ppo,speed,1.3,brake_j_m,96.8,,
+ppo,speed,1.3,speed_mps,1.109,,
+ppo,speed,1.5,finish_pct,77.1,67.7,84.4
+ppo,speed,1.5,progress_pct,91.3,,
+ppo,speed,1.5,mech_j_m,195.2,,
+ppo,speed,1.5,copper_j_m,372.4,,
+ppo,speed,1.5,brake_j_m,94.7,,
+ppo,speed,1.5,speed_mps,1.12,,
+ppo,load,0,finish_pct,99.0,94.3,99.8
+ppo,load,0,progress_pct,99.6,,
+ppo,load,0,mech_j_m,246.7,,
+ppo,load,0,copper_j_m,573.9,,
+ppo,load,0,brake_j_m,122.0,,
+ppo,load,0,speed_mps,0.584,,
+ppo,load,4,finish_pct,96.9,91.2,98.9
+ppo,load,4,progress_pct,99.1,,
+ppo,load,4,mech_j_m,272.4,,
+ppo,load,4,copper_j_m,731.6,,
+ppo,load,4,brake_j_m,138.6,,
+ppo,load,4,speed_mps,0.555,,
+ppo,load,8,finish_pct,11.5,6.5,19.4
+ppo,load,8,progress_pct,62.3,,
+ppo,load,8,mech_j_m,336.3,,
+ppo,load,8,copper_j_m,1025.4,,
+ppo,load,8,brake_j_m,175.0,,
+ppo,load,8,speed_mps,0.505,,
+ppo,load,12,finish_pct,0.0,0.0,3.8
+ppo,load,12,progress_pct,30.1,,
+ppo,load,12,mech_j_m,414.0,,
+ppo,load,12,copper_j_m,1446.9,,
+ppo,load,12,brake_j_m,229.3,,
+ppo,load,12,speed_mps,0.473,,
+ppo,load,16,finish_pct,0.0,0.0,3.8
+ppo,load,16,progress_pct,4.0,,
+ppo,load,16,mech_j_m,721.7,,
+ppo,load,16,copper_j_m,2804.5,,
+ppo,load,16,brake_j_m,452.2,,
+ppo,load,16,speed_mps,0.386,,
+ppo,fire,0,finish_pct,99.0,94.3,99.8
+ppo,fire,0,progress_pct,99.6,,
+ppo,fire,0,mech_j_m,245.6,,
+ppo,fire,0,copper_j_m,572.0,,
+ppo,fire,0,brake_j_m,121.8,,
+ppo,fire,0,speed_mps,0.583,,
+ppo,fire,8,finish_pct,45.8,36.2,55.8
+ppo,fire,8,progress_pct,79.2,,
+ppo,fire,8,mech_j_m,270.9,,
+ppo,fire,8,copper_j_m,632.5,,
+ppo,fire,8,brake_j_m,133.8,,
+ppo,fire,8,speed_mps,0.575,,
+ppo,fire,14,finish_pct,20.8,13.9,30.0
+ppo,fire,14,progress_pct,62.4,,
+ppo,fire,14,mech_j_m,285.7,,
+ppo,fire,14,copper_j_m,674.1,,
+ppo,fire,14,brake_j_m,143.1,,
+ppo,fire,14,speed_mps,0.581,,
+ppo,fire,20,finish_pct,1.0,0.2,5.7
+ppo,fire,20,progress_pct,35.5,,
+ppo,fire,20,mech_j_m,314.3,,
+ppo,fire,20,copper_j_m,746.7,,
+ppo,fire,20,brake_j_m,158.1,,
+ppo,fire,20,speed_mps,0.574,,
+ppo,fire,28,finish_pct,0.0,0.0,3.8
+ppo,fire,28,progress_pct,13.6,,
+ppo,fire,28,mech_j_m,345.7,,
+ppo,fire,28,copper_j_m,815.0,,
+ppo,fire,28,brake_j_m,174.5,,
+ppo,fire,28,speed_mps,0.585,,
+ppo,all axes,,robustness_pct,59.7,59.2,60.2
+ppo,new course,,finish_pct,64.8,60.6,68.9
+ppo,new course,,mech_j_m,257.4,,
+ppo,new course,,copper_j_m,593.7,,
+ppo,new course,,brake_j_m,126.8,,
+ppo,new course,,speed_mps,0.576,,
+ppo,moving ground,0,finish_pct,99.2,95.7,99.9
+ppo,moving ground,0,progress_pct,99.6,,
+ppo,moving ground,0,mech_j_m,236.2,,
+ppo,moving ground,0,copper_j_m,561.0,,
+ppo,moving ground,0,brake_j_m,119.0,,
+ppo,moving ground,0,speed_mps,0.586,,
+ppo,moving ground,1,finish_pct,99.2,95.7,99.9
+ppo,moving ground,1,progress_pct,99.6,,
+ppo,moving ground,1,mech_j_m,241.5,,
+ppo,moving ground,1,copper_j_m,567.4,,
+ppo,moving ground,1,brake_j_m,121.4,,
+ppo,moving ground,1,speed_mps,0.586,,
+ppo,moving ground,2,finish_pct,94.5,89.1,97.3
+ppo,moving ground,2,progress_pct,98.3,,
+ppo,moving ground,2,mech_j_m,252.0,,
+ppo,moving ground,2,copper_j_m,585.4,,
+ppo,moving ground,2,brake_j_m,127.2,,
+ppo,moving ground,2,speed_mps,0.584,,
+ppo,moving ground,3,finish_pct,47.7,39.2,56.3
+ppo,moving ground,3,progress_pct,91.5,,
+ppo,moving ground,3,mech_j_m,267.3,,
+ppo,moving ground,3,copper_j_m,619.0,,
+ppo,moving ground,3,brake_j_m,137.2,,
+ppo,moving ground,3,speed_mps,0.578,,
+ppo,moving ground,4,finish_pct,7.0,3.7,12.8
+ppo,moving ground,4,progress_pct,73.1,,
+ppo,moving ground,4,mech_j_m,284.4,,
+ppo,moving ground,4,copper_j_m,658.6,,
+ppo,moving ground,4,brake_j_m,152.0,,
+ppo,moving ground,4,speed_mps,0.564,,
+ppo,mission,warehouse,finish_pct,77.1,70.6,82.5
+ppo,mission,warehouse,progress_pct,91.6,,
+ppo,mission,warehouse,mech_j_m,257.7,,
+ppo,mission,warehouse,copper_j_m,637.8,,
+ppo,mission,warehouse,brake_j_m,130.9,,
+ppo,mission,warehouse,speed_mps,0.766,,
+ppo,mission,wet,finish_pct,43.8,36.9,50.8
+ppo,mission,wet,progress_pct,69.7,,
+ppo,mission,wet,mech_j_m,330.1,,
+ppo,mission,wet,copper_j_m,793.7,,
+ppo,mission,wet,brake_j_m,163.3,,
+ppo,mission,wet,speed_mps,0.567,,
+ppo,mission,crowd,finish_pct,32.8,26.6,39.7
+ppo,mission,crowd,progress_pct,68.3,,
+ppo,mission,crowd,mech_j_m,281.9,,
+ppo,mission,crowd,copper_j_m,666.2,,
+ppo,mission,crowd,brake_j_m,140.9,,
+ppo,mission,crowd,speed_mps,0.567,,
+ppo,mission,remote,finish_pct,46.9,39.9,53.9
+ppo,mission,remote,progress_pct,72.7,,
+ppo,mission,remote,mech_j_m,342.8,,
+ppo,mission,remote,copper_j_m,750.8,,
+ppo,mission,remote,brake_j_m,169.2,,
+ppo,mission,remote,speed_mps,0.651,,
+ppo,mission,worn,finish_pct,54.2,47.1,61.1
+ppo,mission,worn,progress_pct,75.8,,
+ppo,mission,worn,mech_j_m,319.4,,
+ppo,mission,worn,copper_j_m,774.0,,
+ppo,mission,worn,brake_j_m,156.8,,
+ppo,mission,worn,speed_mps,0.565,,
+ppo,mission,site,finish_pct,5.7,3.2,10.0
+ppo,mission,site,progress_pct,40.4,,
+ppo,mission,site,mech_j_m,360.1,,
+ppo,mission,site,copper_j_m,938.7,,
+ppo,mission,site,brake_j_m,181.5,,
+ppo,mission,site,speed_mps,0.556,,
+supermimic,single ball,random,J50_Ns,52.6,51.9,53.2
+supermimic,single ball,random,J80_Ns,45.1,44.3,45.9
+supermimic,single ball,8 to 25 Ns,recovery_s,0.5,,
+supermimic,single ball,0 deg,J50_Ns,50.5,48.8,52.5
+supermimic,single ball,45 deg,J50_Ns,57.4,55.7,59.3
+supermimic,single ball,90 deg,J50_Ns,60.1,58.1,61.4
+supermimic,single ball,135 deg,J50_Ns,53.3,51.1,54.9
+supermimic,single ball,180 deg,J50_Ns,53.7,51.9,55.3
+supermimic,single ball,225 deg,J50_Ns,50.6,48.9,52.2
+supermimic,single ball,270 deg,J50_Ns,49.4,48.1,51.0
+supermimic,single ball,315 deg,J50_Ns,46.3,44.9,47.7
+supermimic,grip,1.0,finish_pct,97.9,92.7,99.4
+supermimic,grip,1.0,progress_pct,98.2,,
+supermimic,grip,1.0,mech_j_m,282.5,,
+supermimic,grip,1.0,copper_j_m,536.4,,
+supermimic,grip,1.0,brake_j_m,110.3,,
+supermimic,grip,1.0,speed_mps,0.587,,
+supermimic,grip,0.7,finish_pct,99.0,94.3,99.8
+supermimic,grip,0.7,progress_pct,99.4,,
+supermimic,grip,0.7,mech_j_m,289.0,,
+supermimic,grip,0.7,copper_j_m,552.0,,
+supermimic,grip,0.7,brake_j_m,117.0,,
+supermimic,grip,0.7,speed_mps,0.58,,
+supermimic,grip,0.5,finish_pct,96.9,91.2,98.9
+supermimic,grip,0.5,progress_pct,98.1,,
+supermimic,grip,0.5,mech_j_m,299.9,,
+supermimic,grip,0.5,copper_j_m,573.7,,
+supermimic,grip,0.5,brake_j_m,123.0,,
+supermimic,grip,0.5,speed_mps,0.578,,
+supermimic,grip,0.35,finish_pct,16.7,10.5,25.4
+supermimic,grip,0.35,progress_pct,46.0,,
+supermimic,grip,0.35,mech_j_m,383.4,,
+supermimic,grip,0.35,copper_j_m,702.0,,
+supermimic,grip,0.35,brake_j_m,156.1,,
+supermimic,grip,0.35,speed_mps,0.553,,
+supermimic,grip,0.25,finish_pct,0.0,0.0,3.8
+supermimic,grip,0.25,progress_pct,22.7,,
+supermimic,grip,0.25,mech_j_m,583.5,,
+supermimic,grip,0.25,copper_j_m,1040.7,,
+supermimic,grip,0.25,brake_j_m,238.9,,
+supermimic,grip,0.25,speed_mps,0.487,,
+supermimic,grip,0.15,finish_pct,0.0,0.0,3.8
+supermimic,grip,0.15,progress_pct,15.0,,
+supermimic,grip,0.15,mech_j_m,710.5,,
+supermimic,grip,0.15,copper_j_m,1283.4,,
+supermimic,grip,0.15,brake_j_m,313.2,,
+supermimic,grip,0.15,speed_mps,0.481,,
+supermimic,strength,1.0,finish_pct,100.0,96.2,100.0
+supermimic,strength,1.0,progress_pct,100.0,,
+supermimic,strength,1.0,mech_j_m,280.6,,
+supermimic,strength,1.0,copper_j_m,534.6,,
+supermimic,strength,1.0,brake_j_m,110.0,,
+supermimic,strength,1.0,speed_mps,0.587,,
+supermimic,strength,0.8,finish_pct,100.0,96.2,100.0
+supermimic,strength,0.8,progress_pct,100.0,,
+supermimic,strength,0.8,mech_j_m,275.4,,
+supermimic,strength,0.8,copper_j_m,522.1,,
+supermimic,strength,0.8,brake_j_m,109.2,,
+supermimic,strength,0.8,speed_mps,0.588,,
+supermimic,strength,0.65,finish_pct,99.0,94.3,99.8
+supermimic,strength,0.65,progress_pct,99.4,,
+supermimic,strength,0.65,mech_j_m,277.0,,
+supermimic,strength,0.65,copper_j_m,519.9,,
+supermimic,strength,0.65,brake_j_m,112.4,,
+supermimic,strength,0.65,speed_mps,0.589,,
+supermimic,strength,0.5,finish_pct,94.8,88.4,97.8
+supermimic,strength,0.5,progress_pct,96.6,,
+supermimic,strength,0.5,mech_j_m,300.9,,
+supermimic,strength,0.5,copper_j_m,549.6,,
+supermimic,strength,0.5,brake_j_m,125.9,,
+supermimic,strength,0.5,speed_mps,0.581,,
+supermimic,strength,0.4,finish_pct,27.1,19.2,36.7
+supermimic,strength,0.4,progress_pct,62.4,,
+supermimic,strength,0.4,mech_j_m,370.6,,
+supermimic,strength,0.4,copper_j_m,648.7,,
+supermimic,strength,0.4,brake_j_m,159.0,,
+supermimic,strength,0.4,speed_mps,0.531,,
+supermimic,noise,1,finish_pct,100.0,96.2,100.0
+supermimic,noise,1,progress_pct,100.0,,
+supermimic,noise,1,mech_j_m,279.7,,
+supermimic,noise,1,copper_j_m,533.5,,
+supermimic,noise,1,brake_j_m,109.2,,
+supermimic,noise,1,speed_mps,0.588,,
+supermimic,noise,3,finish_pct,94.8,88.4,97.8
+supermimic,noise,3,progress_pct,97.6,,
+supermimic,noise,3,mech_j_m,383.2,,
+supermimic,noise,3,copper_j_m,799.8,,
+supermimic,noise,3,brake_j_m,161.6,,
+supermimic,noise,3,speed_mps,0.573,,
+supermimic,noise,6,finish_pct,2.1,0.6,7.3
+supermimic,noise,6,progress_pct,32.0,,
+supermimic,noise,6,mech_j_m,1044.3,,
+supermimic,noise,6,copper_j_m,2152.2,,
+supermimic,noise,6,brake_j_m,458.6,,
+supermimic,noise,6,speed_mps,0.479,,
+supermimic,noise,10,finish_pct,0.0,0.0,3.8
+supermimic,noise,10,progress_pct,3.4,,
+supermimic,noise,10,mech_j_m,3730.8,,
+supermimic,noise,10,copper_j_m,6704.7,,
+supermimic,noise,10,brake_j_m,1613.9,,
+supermimic,noise,10,speed_mps,0.295,,
+supermimic,lag,0,finish_pct,100.0,96.2,100.0
+supermimic,lag,0,progress_pct,100.0,,
+supermimic,lag,0,mech_j_m,282.1,,
+supermimic,lag,0,copper_j_m,535.3,,
+supermimic,lag,0,brake_j_m,109.9,,
+supermimic,lag,0,speed_mps,0.587,,
+supermimic,lag,20,finish_pct,80.2,71.1,86.9
+supermimic,lag,20,progress_pct,92.4,,
+supermimic,lag,20,mech_j_m,377.6,,
+supermimic,lag,20,copper_j_m,730.9,,
+supermimic,lag,20,brake_j_m,174.4,,
+supermimic,lag,20,speed_mps,0.699,,
+supermimic,lag,40,finish_pct,0.0,0.0,3.8
+supermimic,lag,40,progress_pct,9.1,,
+supermimic,lag,40,mech_j_m,835.7,,
+supermimic,lag,40,copper_j_m,1563.8,,
+supermimic,lag,40,brake_j_m,424.4,,
+supermimic,lag,40,speed_mps,0.798,,
+supermimic,lag,60,finish_pct,0.0,0.0,3.8
+supermimic,lag,60,progress_pct,1.4,,
+supermimic,lag,60,mech_j_m,1590.8,,
+supermimic,lag,60,copper_j_m,2674.1,,
+supermimic,lag,60,brake_j_m,749.0,,
+supermimic,lag,60,speed_mps,0.553,,
+supermimic,speed,0.6,finish_pct,100.0,96.2,100.0
+supermimic,speed,0.6,progress_pct,100.0,,
+supermimic,speed,0.6,mech_j_m,280.0,,
+supermimic,speed,0.6,copper_j_m,531.8,,
+supermimic,speed,0.6,brake_j_m,109.9,,
+supermimic,speed,0.6,speed_mps,0.586,,
+supermimic,speed,0.9,finish_pct,100.0,96.2,100.0
+supermimic,speed,0.9,progress_pct,100.0,,
+supermimic,speed,0.9,mech_j_m,221.0,,
+supermimic,speed,0.9,copper_j_m,407.3,,
+supermimic,speed,0.9,brake_j_m,86.3,,
+supermimic,speed,0.9,speed_mps,0.859,,
+supermimic,speed,1.1,finish_pct,99.0,94.3,99.8
+supermimic,speed,1.1,progress_pct,99.1,,
+supermimic,speed,1.1,mech_j_m,216.5,,
+supermimic,speed,1.1,copper_j_m,387.8,,
+supermimic,speed,1.1,brake_j_m,82.9,,
+supermimic,speed,1.1,speed_mps,1.022,,
+supermimic,speed,1.3,finish_pct,97.9,92.7,99.4
+supermimic,speed,1.3,progress_pct,98.6,,
+supermimic,speed,1.3,mech_j_m,212.5,,
+supermimic,speed,1.3,copper_j_m,380.9,,
+supermimic,speed,1.3,brake_j_m,81.5,,
+supermimic,speed,1.3,speed_mps,1.118,,
+supermimic,speed,1.5,finish_pct,97.9,92.7,99.4
+supermimic,speed,1.5,progress_pct,99.1,,
+supermimic,speed,1.5,mech_j_m,212.9,,
+supermimic,speed,1.5,copper_j_m,382.2,,
+supermimic,speed,1.5,brake_j_m,81.6,,
+supermimic,speed,1.5,speed_mps,1.119,,
+supermimic,load,0,finish_pct,100.0,96.2,100.0
+supermimic,load,0,progress_pct,100.0,,
+supermimic,load,0,mech_j_m,281.3,,
+supermimic,load,0,copper_j_m,535.5,,
+supermimic,load,0,brake_j_m,110.6,,
+supermimic,load,0,speed_mps,0.585,,
+supermimic,load,4,finish_pct,100.0,96.2,100.0
+supermimic,load,4,progress_pct,100.0,,
+supermimic,load,4,mech_j_m,309.4,,
+supermimic,load,4,copper_j_m,660.9,,
+supermimic,load,4,brake_j_m,131.1,,
+supermimic,load,4,speed_mps,0.573,,
+supermimic,load,8,finish_pct,83.3,74.6,89.5
+supermimic,load,8,progress_pct,94.0,,
+supermimic,load,8,mech_j_m,390.9,,
+supermimic,load,8,copper_j_m,993.0,,
+supermimic,load,8,brake_j_m,184.1,,
+supermimic,load,8,speed_mps,0.543,,
+supermimic,load,12,finish_pct,3.1,1.1,8.8
+supermimic,load,12,progress_pct,39.4,,
+supermimic,load,12,mech_j_m,823.8,,
+supermimic,load,12,copper_j_m,2556.0,,
+supermimic,load,12,brake_j_m,437.2,,
+supermimic,load,12,speed_mps,0.37,,
+supermimic,load,16,finish_pct,0.0,0.0,3.8
+supermimic,load,16,progress_pct,5.4,,
+supermimic,load,16,mech_j_m,3751.8,,
+supermimic,load,16,copper_j_m,11922.8,,
+supermimic,load,16,brake_j_m,2099.6,,
+supermimic,load,16,speed_mps,0.111,,
+supermimic,fire,0,finish_pct,100.0,96.2,100.0
+supermimic,fire,0,progress_pct,100.0,,
+supermimic,fire,0,mech_j_m,278.8,,
+supermimic,fire,0,copper_j_m,530.9,,
+supermimic,fire,0,brake_j_m,109.5,,
+supermimic,fire,0,speed_mps,0.588,,
+supermimic,fire,8,finish_pct,70.8,61.1,79.0
+supermimic,fire,8,progress_pct,84.5,,
+supermimic,fire,8,mech_j_m,316.7,,
+supermimic,fire,8,copper_j_m,629.1,,
+supermimic,fire,8,brake_j_m,128.4,,
+supermimic,fire,8,speed_mps,0.575,,
+supermimic,fire,14,finish_pct,69.8,60.0,78.1
+supermimic,fire,14,progress_pct,85.6,,
+supermimic,fire,14,mech_j_m,333.6,,
+supermimic,fire,14,copper_j_m,679.4,,
+supermimic,fire,14,brake_j_m,138.3,,
+supermimic,fire,14,speed_mps,0.575,,
+supermimic,fire,20,finish_pct,49.0,39.2,58.8
+supermimic,fire,20,progress_pct,75.8,,
+supermimic,fire,20,mech_j_m,365.9,,
+supermimic,fire,20,copper_j_m,758.5,,
+supermimic,fire,20,brake_j_m,158.7,,
+supermimic,fire,20,speed_mps,0.572,,
+supermimic,fire,28,finish_pct,13.5,8.1,21.8
+supermimic,fire,28,progress_pct,50.4,,
+supermimic,fire,28,mech_j_m,431.7,,
+supermimic,fire,28,copper_j_m,891.4,,
+supermimic,fire,28,brake_j_m,195.8,,
+supermimic,fire,28,speed_mps,0.568,,
+supermimic,all axes,,robustness_pct,65.3,64.8,65.9
+supermimic,new course,,finish_pct,77.3,73.5,80.8
+supermimic,new course,,mech_j_m,298.3,,
+supermimic,new course,,copper_j_m,577.3,,
+supermimic,new course,,brake_j_m,119.3,,
+supermimic,new course,,speed_mps,0.582,,
+supermimic,moving ground,0,finish_pct,100.0,97.1,100.0
+supermimic,moving ground,0,progress_pct,100.0,,
+supermimic,moving ground,0,mech_j_m,269.7,,
+supermimic,moving ground,0,copper_j_m,513.5,,
+supermimic,moving ground,0,brake_j_m,104.3,,
+supermimic,moving ground,0,speed_mps,0.586,,
+supermimic,moving ground,1,finish_pct,100.0,97.1,100.0
+supermimic,moving ground,1,progress_pct,100.0,,
+supermimic,moving ground,1,mech_j_m,274.2,,
+supermimic,moving ground,1,copper_j_m,519.9,,
+supermimic,moving ground,1,brake_j_m,105.9,,
+supermimic,moving ground,1,speed_mps,0.586,,
+supermimic,moving ground,2,finish_pct,100.0,97.1,100.0
+supermimic,moving ground,2,progress_pct,100.0,,
+supermimic,moving ground,2,mech_j_m,280.7,,
+supermimic,moving ground,2,copper_j_m,532.7,,
+supermimic,moving ground,2,brake_j_m,109.8,,
+supermimic,moving ground,2,speed_mps,0.583,,
+supermimic,moving ground,3,finish_pct,98.4,94.5,99.6
+supermimic,moving ground,3,progress_pct,99.3,,
+supermimic,moving ground,3,mech_j_m,296.7,,
+supermimic,moving ground,3,copper_j_m,567.8,,
+supermimic,moving ground,3,brake_j_m,119.0,,
+supermimic,moving ground,3,speed_mps,0.582,,
+supermimic,moving ground,4,finish_pct,86.7,79.8,91.5
+supermimic,moving ground,4,progress_pct,92.2,,
+supermimic,moving ground,4,mech_j_m,339.1,,
+supermimic,moving ground,4,copper_j_m,657.6,,
+supermimic,moving ground,4,brake_j_m,142.0,,
+supermimic,moving ground,4,speed_mps,0.571,,
+supermimic,mission,warehouse,finish_pct,94.3,90.0,96.8
+supermimic,mission,warehouse,progress_pct,96.9,,
+supermimic,mission,warehouse,mech_j_m,272.5,,
+supermimic,mission,warehouse,copper_j_m,578.1,,
+supermimic,mission,warehouse,brake_j_m,118.9,,
+supermimic,mission,warehouse,speed_mps,0.783,,
+supermimic,mission,wet,finish_pct,52.6,45.6,59.5
+supermimic,mission,wet,progress_pct,72.2,,
+supermimic,mission,wet,mech_j_m,391.5,,
+supermimic,mission,wet,copper_j_m,783.9,,
+supermimic,mission,wet,brake_j_m,166.9,,
+supermimic,mission,wet,speed_mps,0.557,,
+supermimic,mission,crowd,finish_pct,61.5,54.4,68.1
+supermimic,mission,crowd,progress_pct,80.8,,
+supermimic,mission,crowd,mech_j_m,329.0,,
+supermimic,mission,crowd,copper_j_m,662.4,,
+supermimic,mission,crowd,brake_j_m,135.7,,
+supermimic,mission,crowd,speed_mps,0.567,,
+supermimic,mission,remote,finish_pct,37.0,30.5,44.0
+supermimic,mission,remote,progress_pct,51.5,,
+supermimic,mission,remote,mech_j_m,430.0,,
+supermimic,mission,remote,copper_j_m,840.6,,
+supermimic,mission,remote,brake_j_m,203.2,,
+supermimic,mission,remote,speed_mps,0.708,,
+supermimic,mission,worn,finish_pct,83.9,78.0,88.4
+supermimic,mission,worn,progress_pct,91.1,,
+supermimic,mission,worn,mech_j_m,352.9,,
+supermimic,mission,worn,copper_j_m,714.1,,
+supermimic,mission,worn,brake_j_m,152.1,,
+supermimic,mission,worn,speed_mps,0.567,,
+supermimic,mission,site,finish_pct,30.2,24.2,37.0
+supermimic,mission,site,progress_pct,60.6,,
+supermimic,mission,site,mech_j_m,431.9,,
+supermimic,mission,site,copper_j_m,944.4,,
+supermimic,mission,site,brake_j_m,196.0,,
+supermimic,mission,site,speed_mps,0.542,,
+ppo,trap learned on ppo,,J50_Ns,17.9,17.4,18.5
+supermimic,trap learned on ppo,,J50_Ns,41.3,40.3,42.3
+ppo,trap learned on supermimic,,J50_Ns,22.5,21.7,23.2
+supermimic,trap learned on supermimic,,J50_Ns,33.0,32.1,34.1

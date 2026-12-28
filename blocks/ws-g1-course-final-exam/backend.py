@@ -1,13 +1,15 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# G1 course · Final exam (ws-g1-course-final-exam) · version 1 · worker block, Python: def run(ctx)
-# Both trained G1 policies walk the same obstacle course hundreds of times under the same held-out conditions; scores per obstacle, a replay of each and a written comparison
+# G1 course · Final exam (ws-g1-course-final-exam) · version 3 · worker block, Python: def run(ctx)
+# Trained G1 policies walk the same obstacle course hundreds of times under the same held-out conditions; scores per obstacle, a replay of each and a written comparison
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
-# Saved: 2026-12-24
+# Saved: 2026-12-27
 #
 # Inputs   ctx.inputs["id"] is a list of files: .path .name .size .read_text() .read_json()
 #   files       Files                     Files · several
 #   policies    Files (pt)                Policies · several
 #   curves      Files (json)              Learning curves · several · optional
+#   more        Files (pt, json)          More policies and curves · several · optional · C-SuperMimic: its files have the same names as SuperMimic's
+#   more2       Files (pt, json)          More policies and curves 2 · several · optional
 # Outputs  ctx.output("id", "name.ext") is the path to write; ctx.write_json / ctx.write_text
 #   results     Files (json)              Results · results.json: scores, curves and replays
 #   table       Table (csv)               Score table
@@ -40,7 +42,7 @@ def _lib(ctx):
     return importlib.import_module("g1race"), files
 
 
-NAMES = {"ppo": "PPO", "supermimic": "SuperMimic"}
+NAMES = {"supermimic": "SuperMimic", "csupermimic": "C-SuperMimic", "ppo": "PPO", "fastsac": "FastSAC"}
 
 
 def run(ctx):
@@ -49,28 +51,32 @@ def run(ctx):
     p = ctx.params
     which = "last" if str(p.get("which") or "").startswith("Last") else "best"
     st = {}
-    for f in ctx.inputs.get("policies") or []:
+    for f in [f for q in ("policies", "more", "more2") for f in (ctx.inputs.get(q) or [])]:
         if f.path.endswith(".pt"):
             s = torch.load(f.path, map_location="cpu", weights_only=False)
             if s.get("format") == G.FORMAT:
+                if (s.get("eco") or {}).get("share"):          # C-SuperMimic: the same method with a price on energy
+                    s["method"] = "csupermimic"
+                if s["method"] in st:
+                    raise RuntimeError("Two policies of %s came in. Files of the same name overwrite each other: test one training of each method at a time." % s["method"])
                 st[s["method"]] = s
     if not st:
         raise RuntimeError("No policy of a G1 course · Learn block came to Policies.")
     ctx.telemetry("stage", {"exam": True})
     out, course = G.race_test(ctx, files, {m: s[which] for m, s in st.items()}, int(p.get("attempts") or 512), (p.get("backend") or "NVIDIA").lower(), int(p.get("seed") or 1000), ctx.log)
     curves = {}
-    for f in ctx.inputs.get("curves") or []:
+    for f in [f for q in ("curves", "more", "more2") for f in (ctx.inputs.get(q) or [])]:
         if f.path.endswith(".json"):
             j = f.read_json()
             if isinstance(j, dict) and j.get("method"):
-                curves[j["method"]] = j
+                curves["csupermimic" if (j.get("eco") or {}).get("share") else j["method"]] = j
     res = {"format": "g1race.results/1", "course": course, "methods": {}}
     for m, o in out.items():
         s = st[m]
         info = {k: s.get(k) for k in ("minutes", "env_steps_m", "updates", "device", "robots", "seed")}
         res["methods"][m] = {"scores": o["scores"], "replay": o["replay"], "info": info, "rows": (curves.get(m) or {}).get("rows") or []}
     ctx.write_json("results", "results.json", res)
-    order = [m for m in ("supermimic", "ppo") if m in res["methods"]]
+    order = [m for m in NAMES if m in res["methods"]]
     S = [res["methods"][m]["scores"] for m in order]
     I = [res["methods"][m]["info"] for m in order]
     val = lambda x: "" if x is None else x   # noqa: E731

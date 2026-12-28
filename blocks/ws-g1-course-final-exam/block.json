@@ -6,8 +6,8 @@
     "icon": "check",
     "side": "backend",
     "customizable": true,
-    "summary": "Both trained G1 policies walk the same obstacle course hundreds of times under the same held-out conditions; scores per obstacle, a replay of each and a written comparison",
-    "help": "Wire the project's assets to Files, the policies of the two Learn blocks to Policies and their learning curves to Curves. results.json feeds the dashboard; report.md says it in words.",
+    "summary": "Trained G1 policies walk the same obstacle course hundreds of times under the same held-out conditions; scores per obstacle, a replay of each and a written comparison",
+    "help": "Wire the project's assets to Files, the policies of the Learn blocks to Policies and their learning curves to Curves. SuperMimic and C-SuperMimic save files of the same name, so C-SuperMimic's policy and curve go to More. results.json feeds the dashboard; report.md says it in words.",
     "inputs": [
         {
             "id": "files",
@@ -31,6 +31,29 @@
             "many": true,
             "optional": true,
             "formats": [
+                "json"
+            ]
+        },
+        {
+            "id": "more",
+            "label": "More policies and curves",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt",
+                "json"
+            ],
+            "help": "C-SuperMimic: its files have the same names as SuperMimic's"
+        },
+        {
+            "id": "more2",
+            "label": "More policies and curves 2",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt",
                 "json"
             ]
         }
@@ -120,6 +143,6 @@
         "warp-lang"
     ],
     "esasim": {
-        "version": 1
+        "version": 3
     }
 }

@@ -1,14 +1,14 @@
 # G1 course · Final exam
 
-Both trained G1 policies walk the same obstacle course hundreds of times under the same held-out conditions; scores per obstacle, a replay of each and a written comparison
+Trained G1 policies walk the same obstacle course hundreds of times under the same held-out conditions; scores per obstacle, a replay of each and a written comparison
 
-Wire the project's assets to Files, the policies of the two Learn blocks to Policies and their learning curves to Curves. results.json feeds the dashboard; report.md says it in words.
+Wire the project's assets to Files, the policies of the Learn blocks to Policies and their learning curves to Curves. SuperMimic and C-SuperMimic save files of the same name, so C-SuperMimic's policy and curve go to More. results.json feeds the dashboard; report.md says it in words.
 
 An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Python (`backend.py`, `def run(ctx)`).
 
 | | |
 |---|---|
-| Block | `ws-g1-course-final-exam` · version 1 |
+| Block | `ws-g1-course-final-exam` · version 3 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 | Runs on | Any worker, NVIDIA GPU |
@@ -20,6 +20,8 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 | `files` Files | Files | Several connections. |
 | `policies` Policies | Files (pt) | Several connections. |
 | `curves` Learning curves | Files (json) | Several connections. Optional. |
+| `more` More policies and curves | Files (pt, json) | C-SuperMimic: its files have the same names as SuperMimic's Several connections. Optional. |
+| `more2` More policies and curves 2 | Files (pt, json) | Several connections. Optional. |
 
 ## Outputs
 

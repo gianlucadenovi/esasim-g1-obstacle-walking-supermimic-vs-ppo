@@ -349,9 +349,33 @@ def wilson(k, n):
     return [round(100 * (c - h), 1), round(100 * (c + h), 1)]
 
 
-def walk(A, pi, steps, cond, progress, film=None, every=125):
-    """all robots walk the whole course under their conditions; how far each got"""
+STATIONS = [1.2 + 1.7 * k for k in range(16)]          # where the traps of the course fire (m): the same places for every policy
+
+
+def loss_of(A):
+    """each joint's copper loss (W per N²m²), read from the motor's own torque-speed envelope: at full torque the speed left before
+    the voltage runs out (w0 - wk) is the voltage the windings take, so R / Kt² = (w0 - wk) / peak"""
+    d = A.r.env.drive
+    f = lambda v: (v if v.dim() == 1 else v[0]).float().to(A.dev)   # noqa: E731
+    return ((f(d.w0) - f(d.wk)) / f(d.peak0).clamp(min=1e-3))[:29]
+
+
+def energy_row(E, w):
+    """energy over the attempts w: per metre, all of them together"""
+    d = float(E["dist"][w].sum()) + 1e-6
+    t = float(E["time"][w].sum()) + 1e-6
+    return {"mech_j_m": round(float(E["mech"][w].sum()) / d, 1), "copper_j_m": round(float(E["copper"][w].sum()) / d, 1), "brake_j_m": round(float(E["brake"][w].sum()) / d, 1),
+            "speed_mps": round(d / t, 3), "walked_m": round(d, 1), "walked_s": round(t, 1)}
+
+
+def walk(A, pi, steps, cond, progress, film=None, seed=77):
+    """all robots walk the whole course under their conditions; how far each got, and the energy its motors took.
+    The projectiles are fired by place: every robot is hit at the same spots of the course, from the direction, and with the
+    projectile, drawn once per attempt and spot, so that two policies meet the same trap on the same ground.
+    film: a robot, or several (then a list of films comes back)"""
     r, n, dev = A.r, A.n, A.dev
+    many = isinstance(film, (list, tuple))
+    films = list(film) if many else [] if film is None else [film]
     A.start(-0.4, 0.0)
     r.speed[:] = cond["speed"]
     d = r.env.drive
@@ -362,33 +386,54 @@ def walk(A, pi, steps, cond, progress, film=None, every=125):
     r.env.sim.set_force(A.torso, f)
     going = torch.ones(n, dtype=torch.bool, device=dev)
     far, there = r.s.pos[:, 0].clone(), torch.zeros_like(going)
-    nxt = torch.randint(100, 100 + every, (n,), device=dev)
-    slot = torch.zeros(n, dtype=torch.long, device=dev)
-    frames, stop = [], None
+    fires = bool((cond["fire"] > 0).any())
+    if fires:
+        g = torch.Generator().manual_seed(seed)
+        dirs = (2 * math.pi * torch.rand(n, len(STATIONS), generator=g)).to(dev)
+        spot = torch.tensor(STATIONS + [1e9], device=dev)
+        nxt = torch.zeros(n, dtype=torch.long, device=dev)
+    k_cu = loss_of(A)
+    z = lambda: torch.zeros(n, device=dev)   # noqa: E731
+    E = {"mech": z(), "copper": z(), "brake": z(), "dist": z(), "time": z()}
+    frames, stop = [[] for _ in films], [None] * len(films)
     for t in range(steps):
-        rows = ((t >= nxt) & (cond["fire"] > 0) & going).nonzero().flatten()
-        if rows.numel():
-            A.fire(rows, slot[rows], 2 * math.pi * torch.rand(len(rows), device=dev), cond["fire"][rows])
-            slot[rows] = (slot[rows] + 1) % 3
-            nxt[rows] = t + every
+        if fires:
+            v = G.mv(r.L["R"], r.s.vb)[:, 0].clamp(min=0)
+            due = (r.s.pos[:, 0] + v * A.TAU >= spot[nxt]) & going & (cond["fire"] > 0)
+            rows = due.nonzero().flatten()
+            if rows.numel():
+                k = nxt[rows]
+                A.fire(rows, k % 3, dirs[rows, k], cond["fire"][rows])
+                nxt[rows] += 1
         o = r.body.obs(r.s, r.L, r.cmd, r.a_prev, r.phase)
         o = o + (r.body.noise(o) - o) * cond["noise"][:, None]
+        x0 = r.s.pos[:, 0].clone()
         A.step(pi(o), cond["lag"])
+        g_ = going.float() * DT
+        tau, w = r.env.sim.tq.float()[:, :29], r.s.jv
+        pw = tau * w
+        E["mech"] += pw.clamp(min=0).sum(-1) * g_
+        E["brake"] += (-pw).clamp(min=0).sum(-1) * g_
+        E["copper"] += (tau * tau * k_cu).sum(-1) * g_
+        E["dist"] += (r.s.pos[:, 0] - x0) * going
+        E["time"] += g_
         far = torch.where(going, torch.maximum(far, r.s.pos[:, 0]), far)
         done = r.body.fallen(r.s, r.L) | (r.s.pos[:, 0] > A.finish) | ~torch.isfinite(r.env.sim.qpos.float()).all(-1)
         there |= going & (r.s.pos[:, 0] > A.finish)
         going &= ~done
-        if film is not None:
-            if stop is None and not bool(going[film]):
-                stop = t
-            if t % 2 == 0 and (stop is None or (t < stop + 60 and not bool(there[film]))):
-                frames.append(A.shot_frame(film))
+        if t % 2 == 0:
+            for q, i in enumerate(films):
+                if stop[q] is None and not bool(going[i]):
+                    stop[q] = t
+                if stop[q] is None or (t < stop[q] + 60 and not bool(there[i])):
+                    frames[q].append(A.shot_frame(i))
         if t % 100 == 0:
             progress("%d of %d still walking" % (int(going.sum()), n))
-            if not bool(going.any()):
+            if not bool(going.any()) and all(x is not None and t >= x + 60 for x in stop):
                 break
     r.env.sim.set_force(A.torso, torch.zeros(n, 3, device=dev))
-    return far.cpu().numpy(), there.cpu().numpy(), frames
+    E = {k: torch.nan_to_num(v).cpu().numpy() for k, v in E.items()}
+    return far.cpu().numpy(), there.cpu().numpy(), frames if many else frames[0] if frames else [], E
 
 
 NOMINAL = dict(grip=1.0, strength=1.0, noise=1.0, lag=0, speed=0.6, load=0.0, fire=0.0)
@@ -408,7 +453,47 @@ def conditions(n, axes, dev):
     return C, where, each
 
 
-def stress(ctx, files, states, backend="nvidia", seed=2000, scale=1.0, log=print):
+# ── missions: several things off at once, as a job would have them ──────────────────────────────────────────────────────
+# key, title, what varies: (low, high) of each condition, drawn for every attempt. Written before any of them was run.
+MISSIONS = [
+    ("warehouse", "Warehouse, carrying a tote", {"load": (2, 6), "speed": (0.7, 1.0), "grip": (0.6, 1.0), "noise": (1, 2)}),
+    ("wet", "Outdoors in the wet", {"grip": (0.35, 0.6), "noise": (1, 3), "load": (0, 2)}),
+    ("crowd", "In a crowd that bumps it", {"fire": (4, 20), "speed": (0.5, 0.7)}),
+    ("remote", "Controlled from a remote computer", {"lag": (20, 40), "noise": (1, 2)}),
+    ("worn", "Worn robot, late in its battery", {"strength": (0.5, 0.75), "noise": (1, 3), "load": (0, 4)}),
+    ("site", "Damaged site", {"fire": (4, 14), "load": (2, 6), "grip": (0.45, 0.8), "noise": (1, 3), "strength": (0.65, 0.9)}),
+]
+
+
+def missions(files, P, each, seed, backend, log, progress, steps=3000):
+    """every policy on every mission, simulated as a whole: what the decision method's forecast is checked against"""
+    n = each * len(MISSIONS)
+    A = Arena(files, n, seed, backend, log)
+    g = torch.Generator().manual_seed(seed)
+    C = {k: torch.full((n,), float(v)) for k, v in NOMINAL.items()}
+    for i, (_, _, v) in enumerate(MISSIONS):
+        w = slice(i * each, (i + 1) * each)
+        for k, (a, b) in v.items():
+            u = torch.rand(each, generator=g)
+            C[k][w] = (a / 20 + torch.floor(u * ((b - a) / 20 + 1)).clamp(max=(b - a) / 20)) if k == "lag" else a + (b - a) * u
+    C = {k: v.to(A.dev) for k, v in C.items()}
+    C["lag"] = C["lag"].long()
+    A.set_grip(C["grip"])
+    out = {}
+    for m, pi in P.items():
+        torch.manual_seed(seed + 1)
+        far, ok, _, E = walk(A, pi, steps, C, progress, seed=seed + 2)
+        out[m] = {}
+        for i, (key, title, _) in enumerate(MISSIONS):
+            w = slice(i * each, (i + 1) * each)
+            k = int(ok[w].sum())
+            out[m][key] = {"title": title, "attempts": each, "finish_pct": round(100 * k / each, 1), "ci": wilson(k, each),
+                           "progress_pct": round(100 * float(np.clip(far[w], 0, A.finish).mean()) / A.finish, 1), **energy_row(E, w)}
+        log("%s on the missions: %s" % (m, {k: v["finish_pct"] for k, v in out[m].items()}))
+    return out
+
+
+def stress(ctx, files, states, backend="nvidia", seed=2000, scale=1.0, log=print, shots_of=None):
     cuda = torch.cuda.is_available()
     axes = AXES if cuda else [a for a in AXES if a[0] != "grip"]
     cells = sum(len(a[3]) for a in axes)
@@ -453,6 +538,14 @@ def stress(ctx, files, states, backend="nvidia", seed=2000, scale=1.0, log=print
             torch.manual_seed(seed + 3)
             out["cross"]["%s>%s" % (a, m)] = traps[a].attack(A, pi)
             log("trap learned on %s, fired at %s: %s" % (a, m, out["cross"]["%s>%s" % (a, m)]))
+    for m, S in (shots_of or {}).items():          # the policies of earlier moments of the training: single balls only
+        out["methods"][m]["snapshots"] = {}
+        for k in ("pass90", "min20", "min40"):
+            if k in S:
+                torch.manual_seed(seed + 1)
+                q = shots(A, G.Policy(S[k], A.r.body.nobs, A.dev), 2 if cuda else 1, b)
+                out["methods"][m]["snapshots"][k] = dict({z: S[k].get(z) for z in ("minutes", "env_steps_m", "gpu_wh", "finish_pct")}, **{z: q[z] for z in ("J50", "J50_ci", "J80", "J80_ci", "recovery_s")})
+                log("%s at %s: J50 %s" % (m, k, q["J50"]))
     for m, pi in P.items():          # the learned hit, filmed
         torch.manual_seed(seed + 4)
         az, ph, J, up = traps[m].read(traps[m].mu[None].repeat(A.n, 1))
@@ -468,7 +561,7 @@ def stress(ctx, files, states, backend="nvidia", seed=2000, scale=1.0, log=print
     b = bar(1.0)
     for m, pi in P.items():
         torch.manual_seed(seed + 6)
-        far, ok, fr = walk(A, pi, 3000 if cuda else 200, C, b, film=where[("fire", 2)].start)
+        far, ok, fr, E = walk(A, pi, 3000 if cuda else 200, C, b, film=where[("fire", 2)].start)
         o = out["methods"][m]
         o["sweeps"], o["fire_film"] = {}, {"fps": 25, "frames": fr, "J": axes[-1][3][2]}
         for a in axes:
@@ -476,7 +569,7 @@ def stress(ctx, files, states, backend="nvidia", seed=2000, scale=1.0, log=print
             for i, v in enumerate(a[3]):
                 w = where[(a[0], i)]
                 k = int(ok[w].sum())
-                rows.append({"level": v, "finish_pct": round(100 * k / each, 1), "ci": wilson(k, each), "progress_pct": round(100 * float(np.clip(far[w], 0, A.finish).mean()) / A.finish, 1)})
+                rows.append({"level": v, "finish_pct": round(100 * k / each, 1), "ci": wilson(k, each), "progress_pct": round(100 * float(np.clip(far[w], 0, A.finish).mean()) / A.finish, 1), **energy_row(E, w)})
             # the area under the curve of progress over the levels: 100 = nothing bothers it (level 0 is the trained condition)
             o["sweeps"][a[0]] = {"rows": rows, "score": round(float(np.mean([x["progress_pct"] for x in rows[1:]])), 1)}
         o["robustness"] = round(float(np.mean([s["score"] for s in o["sweeps"].values()])), 1)
@@ -494,13 +587,21 @@ def stress(ctx, files, states, backend="nvidia", seed=2000, scale=1.0, log=print
     C, _, _ = conditions(n, [("grip", "", "", [1.0], "")], A.dev)
     for m, pi in P.items():
         torch.manual_seed(seed + 8)
-        far, ok, fr = walk(A, pi, 3200 if cuda else 200, C, b, film=0)
+        far, ok, fr, E = walk(A, pi, 3200 if cuda else 200, C, b, film=0)
         k = int(ok.sum())
         ob = []
         for p in A.r.course.props:
             past = int((far >= min(A.finish, p["to"] + 0.35)).sum())
             came = int((far >= p["from"] - 0.35).sum())
             ob.append({"title": p["title"], "seen": p["title"] in SEEN, "reached": came, "passed": past, "pass_pct": round(100 * past / came, 1) if came else None})
-        out["methods"][m]["new_course"] = {"finish_pct": round(100 * k / n, 1), "ci": wilson(k, n), "distance_m": round(float(np.clip(far, 0, A.finish).mean()), 2), "attempts": n, "obstacles": ob, "film": {"fps": 25, "frames": fr}}
+        out["methods"][m]["new_course"] = {"finish_pct": round(100 * k / n, 1), "ci": wilson(k, n), "distance_m": round(float(np.clip(far, 0, A.finish).mean()), 2), "attempts": n, "obstacles": ob, **energy_row(E, slice(0, n)), "film": {"fps": 25, "frames": fr}}
         log("%s on the new course: %s%% finish, %s m" % (m, out["methods"][m]["new_course"]["finish_pct"], out["methods"][m]["new_course"]["distance_m"]))
+    del A
+    # 4. ground that moves, 5. missions
+    import g1ground
+    mv, out["moving_ground"] = g1ground.test(files, P, max(10, int((640 if cuda else 10) * scale)), seed + 10, backend, log, b, 3000 if cuda else 400)
+    ms = missions(files, P, max(1, int((192 if cuda else 1) * scale)), seed + 20, backend, log, b, 3000 if cuda else 200)
+    out["missions"] = [{"key": k, "title": t, "ranges": v} for k, t, v in MISSIONS]
+    for m in P:
+        out["methods"][m]["moving_ground"], out["methods"][m]["missions"] = mv[m], ms[m]
     return out

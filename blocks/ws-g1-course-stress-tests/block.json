@@ -3,11 +3,11 @@
     "version": "1",
     "name": "G1 course · Stress tests",
     "category": "Robotics",
-    "icon": "alert",
+    "icon": "activity",
     "side": "backend",
     "customizable": true,
-    "summary": "How trained G1 policies cope with what they never met: balls thrown at them, a trap that learns to topple them, slippery ground, weak motors, noise, delay, speed, load, and an unseen course",
-    "help": "Wire the project's assets to Files (with the projectiles: trap-ball.prop.json and the cardboard box) and the policies of the Learn blocks to Policies. Nothing is trained. stress.json feeds the dashboard's Results; stress.csv has every condition.",
+    "summary": "How trained G1 policies cope with what they never met: thrown balls, a trap that learns, bad conditions, ground that moves, an unseen course and whole missions, with the energy the motors take",
+    "help": "Wire the project's assets to Files (with the projectiles: trap-ball.prop.json and the cardboard box) and the policies of the Learn blocks to Policies. SuperMimic and C-SuperMimic save files of the same name, so C-SuperMimic goes to More policies. Nothing is trained. Traps fire by place: every policy is hit at the same spots, from the same directions. stress.json feeds the dashboard's Results; summary.json is the same without the films; stress.csv has every condition. After: an order only.",
     "inputs": [
         {
             "id": "files",
@@ -23,6 +23,35 @@
             "formats": [
                 "pt"
             ]
+        },
+        {
+            "id": "more",
+            "label": "More policies",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ],
+            "help": "C-SuperMimic: its file has the same name as SuperMimic's"
+        },
+        {
+            "id": "more2",
+            "label": "More policies 2",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "after",
+            "label": "After",
+            "type": "any",
+            "many": true,
+            "optional": true,
+            "help": "Only an order: this block starts when what is wired here is done"
         }
     ],
     "outputs": [
@@ -34,6 +63,15 @@
                 "json"
             ],
             "help": "stress.json"
+        },
+        {
+            "id": "summary",
+            "label": "Summary",
+            "type": "files",
+            "formats": [
+                "json"
+            ],
+            "help": "summary.json: every number, no films"
         },
         {
             "id": "table",
@@ -104,6 +142,6 @@
         "warp-lang"
     ],
     "esasim": {
-        "version": 1
+        "version": 3
     }
 }

@@ -844,6 +844,38 @@ SM = dict(lr=3e-4, wm_lr=3e-4, wm_width=1024, wm_batch=1024, wm_steps=8, wm_upda
           warmup_fits=300, critic_updates=4, noise=(0.05, 0.35))
 
 
+class Watts:
+    """the graphics card's electricity while it trains (nvidia-smi, every 5 s): average W and Wh; empty where it cannot be read"""
+
+    def __init__(self):
+        import threading
+        self.t, self.w, self.on, self.t0 = [], [], True, time.time()
+        self.th = threading.Thread(target=self._run, daemon=True)
+        self.th.start()
+
+    def _run(self):
+        import subprocess
+        while self.on:
+            try:
+                o = subprocess.run(["nvidia-smi", "--query-gpu=power.draw", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=10,
+                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                self.w.append(float(o.stdout.strip().splitlines()[0]))
+                self.t.append(time.time() - self.t0)
+            except Exception:      # noqa: BLE001
+                if len(self.w) == 0:
+                    return
+            time.sleep(5)
+
+    def wh(self, minutes=None):
+        a = [w for t, w in zip(self.t, self.w) if minutes is None or t <= minutes * 60]
+        el = (time.time() - self.t0) / 3600 if minutes is None else minutes / 60
+        return round(sum(a) / len(a) * el, 2) if a else None
+
+    def stop(self):
+        self.on = False
+        return {"mean_w": round(sum(self.w) / len(self.w), 1) if self.w else None, "wh": self.wh(), "samples": len(self.w)}
+
+
 def train(ctx, files, method, minutes, n=0, seed=1, backend="auto", cfg=None):
     if (cfg or {}).get("profile"):
         for k in cfg["profile"]:
@@ -865,6 +897,7 @@ def train(ctx, files, method, minutes, n=0, seed=1, backend="auto", cfg=None):
     if left:
         minutes = min(minutes, max(0.5, left / 60 - 4))
     rows, best, best_st, rounds, stopped = [], (-1.0, -1.0), None, 0, "time"
+    watts, shots, passed = Watts(), {}, False          # shots: the policy every 10 minutes, and when its test robots first pass 90 %
 
     def after(rew, done, T):
         race.env.tick2 += 1
@@ -887,7 +920,7 @@ def train(ctx, files, method, minutes, n=0, seed=1, backend="auto", cfg=None):
         rounds += 1
         if time.time() - last > max(3.0, minutes * 60 / 900) or rounds == 1:
             last = time.time()
-            row = dict(method=method, minutes=round((last - t0) / 60, 3), of_minutes=minutes, updates=rounds if method == "ppo" else loop.it,
+            row = dict(method=method, seed=seed, gpu_wh=watts.wh(), minutes=round((last - t0) / 60, 3), of_minutes=minutes, updates=rounds if method == "ppo" else loop.it,
                        steps_per_s=round(sb.steps / max(1e-3, last - t0)), **sb.row(), **st)
             if cuda:
                 row["vram_gb"] = round((torch.cuda.mem_get_info()[1] - torch.cuda.mem_get_info()[0]) / 2 ** 30, 2)
@@ -900,8 +933,14 @@ def train(ctx, files, method, minutes, n=0, seed=1, backend="auto", cfg=None):
             key = (row["finish_pct"], row["distance_m"])
             if row["tests"] >= 32 and key >= best:
                 best, best_st = key, loop.actor_state()
+            if not passed and row["tests"] >= 32 and row["finish_pct"] >= 90:
+                passed = True
+                shots["pass90"] = dict(loop.actor_state(), minutes=row["minutes"], env_steps_m=row.get("env_steps_m"), gpu_wh=row["gpu_wh"], finish_pct=row["finish_pct"])
+            k = int(row["minutes"] // 10) * 10
+            if k and "min%d" % k not in shots:
+                shots["min%d" % k] = dict(loop.actor_state(), minutes=row["minutes"], env_steps_m=row.get("env_steps_m"), gpu_wh=row["gpu_wh"], finish_pct=row["finish_pct"])
     st = {"format": FORMAT, "method": method, "last": loop.actor_state(), "best": best_st or loop.actor_state(), "best_in_training": best, "minutes": (time.time() - t0) / 60,
-          "env_steps_m": sb.steps / 1e6, "updates": rounds if method == "ppo" else loop.it, "device": race.label, "robots": race.n - race.nt, "seed": seed, "stopped": stopped,
+          "env_steps_m": sb.steps / 1e6, "updates": rounds if method == "ppo" else loop.it, "device": race.label, "robots": race.n - race.nt, "seed": seed, "stopped": stopped, "snapshots": shots, "gpu_energy": watts.stop(),
           "config": cfg if method != "ppo" else {}}
     if method != "ppo":
         st["world_model"] = {k: v.half().cpu() for k, v in loop.wm.f.state_dict().items()}
@@ -979,18 +1018,25 @@ def race_test(ctx, files, states, attempts=512, backend="auto", seed=1000, log=p
         res = {}
         z = lambda: torch.zeros(n, device=race.dev)   # noqa: E731
         err, power, dist, slide, smooth, cnt = z(), z(), z(), z(), z(), z()
-        shove = torch.randint(150, 1500, (n,), device=race.dev)
-        shove[:clean] = -1
+        # the shove comes by place, not by time: attempt i is pushed at the same spot, as hard and the same way, whatever the policy
+        g_ = torch.Generator().manual_seed(seed + 7)
+        spot, way, hard = [torch.rand(n, generator=g_).to(race.dev) for _ in range(3)]
+        spot, way, hard = 1.5 + 21.0 * spot, 2 * math.pi * way, 0.1 + 0.3 * hard
+        shoved = torch.zeros(n, dtype=torch.bool, device=race.dev)
+        shoved[:clean] = True
         frames, down_at = [], -1000
         race.test[:] = False
         race.test[:clean] = True
         race.limit[:] = 3000
-        race.push_at[:] = shove
         for t in range(3000):
             o, _ = race.observe()
             ap = race.a_prev
             a = pi(o)
-            rew, done, over, T, _ = race.step(a)
+            now = ~shoved & going & (race.s.pos[:, 0] >= spot)
+            if bool(now.any()):
+                race.env.sim.kick(torch.stack([torch.cos(way), torch.sin(way)], -1) * (hard * now)[:, None])
+                shoved |= now
+            rew, done, over, T, _ = race.step(a, pushes=False)
             g = going.float()
             v = mv(race.L["R"], race.s.vb)
             err += (v[:, 0] - race.speed).abs() * g

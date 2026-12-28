@@ -1,14 +1,14 @@
 # G1 course · Dashboard
 
-Two G1s race side by side over the obstacle course in 3D, and take balls thrown at them, with sound; learning curves, scores per obstacle, stress tests and the verdict
+Trained G1s side by side, one lane for each method, on the obstacle course, an unseen course and moving ground: live in the page, while learning, in the exam and under stress, with every figure compar
 
-Wire a Telemetry block (channels race, clip, stage) with the Learn, Final exam and Stress tests blocks to Live, and the Results of the exams and of the stress tests to Results (as many as you like: each shows as soon as it is there). The robot and the objects are drawn from the project's assets (marketplace models). Click an obstacle on the course map to jump to it; drag the 3D view to turn, Ctrl or Shift and the wheel to zoom. Sound on: footsteps, hits and falls (SuperMimic on the left, PPO on the right).
+Live: a Telemetry block wired to the Learn, Exam and Stress blocks (channels race, clip, stage). Results: results.json of the exam and stress.json of the stress tests. With neither, it opens "Try it live", which needs the live kit in the project's folder "browser" and no run. The coloured buttons choose which robots are shown.
 
 An [EsaSim](https://esacode.com/) blueprint block: a view that draws in the browser, in JavaScript (`frontend.js`, `function render(ctx)`).
 
 | | |
 |---|---|
-| Block | `ws-g1-course-dashboard` · version 11 |
+| Block | `ws-g1-course-dashboard` · version 19 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 

@@ -1,0 +1,256 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 289
+    },
+    "name": "2 · RESULTS: every method on every track (seed 1)",
+    "description": "The saved policies sit the exam, then face balls, a trap that learns, bad conditions and an unseen course. Minutes, no training.",
+    "published_version": 3,
+    "updated": "2026-12-27 16:00:50",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -420,
+                "y": 480,
+                "params": {
+                    "files": "lib/*.py, unitree_g1_357564211.xml, unitree_g1_357564211.profile.json, *_357564211.STL, head_neon_357564211.obj, *_357564211.actuator.json, *_413536033.prop.json, traps/trap-ball.prop.json"
+                },
+                "title": "Robot and tracks"
+            },
+            {
+                "id": "saved",
+                "type": "project-assets",
+                "x": -420,
+                "y": 80,
+                "params": {
+                    "files": "policies/g1_ppo.pt, policies/g1_supermimic.pt, policies/fastsac-A2/g1_fastsac.pt"
+                },
+                "title": "PPO, SM, FastSAC"
+            },
+            {
+                "id": "curves",
+                "type": "project-assets",
+                "x": -420,
+                "y": -120,
+                "params": {
+                    "files": "policies/ppo-60min/curve_ppo.json, policies/supermimic-60min/curve_supermimic.json, policies/fastsac-A2/curve_fastsac.json"
+                },
+                "title": "Learning curves"
+            },
+            {
+                "id": "csm",
+                "type": "project-assets",
+                "x": -420,
+                "y": 280,
+                "params": {
+                    "files": "policies/eco-40/g1_supermimic.pt, policies/eco-40/curve_supermimic.json"
+                },
+                "title": "C-SuperMimic"
+            },
+            {
+                "id": "exam",
+                "type": "ws-g1-course-final-exam",
+                "x": 40,
+                "y": -120,
+                "params": {
+                    "attempts": 512,
+                    "which": "Best in training",
+                    "seed": 1000,
+                    "backend": "NVIDIA"
+                },
+                "title": "Final exam"
+            },
+            {
+                "id": "stress",
+                "type": "ws-g1-course-stress-tests",
+                "x": 40,
+                "y": 360,
+                "params": {
+                    "which": "Best in training",
+                    "size": 1,
+                    "seed": 2000,
+                    "backend": "NVIDIA"
+                },
+                "title": "Stress tests"
+            },
+            {
+                "id": "live",
+                "type": "telemetry",
+                "x": 460,
+                "y": 280,
+                "params": {
+                    "interval": 2,
+                    "channels": "race,clip,stage",
+                    "keep": 3000
+                },
+                "title": "Progress"
+            },
+            {
+                "id": "dash",
+                "type": "ws-g1-course-dashboard",
+                "x": 860,
+                "y": 60,
+                "params": [],
+                "title": "Every track"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>exam.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "exam",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "files.files>stress.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "stress",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "saved.files>exam.policies",
+                "from": {
+                    "node": "saved",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "exam",
+                    "port": "policies"
+                }
+            },
+            {
+                "id": "curves.files>exam.curves",
+                "from": {
+                    "node": "curves",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "exam",
+                    "port": "curves"
+                }
+            },
+            {
+                "id": "saved.files>stress.policies",
+                "from": {
+                    "node": "saved",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "stress",
+                    "port": "policies"
+                }
+            },
+            {
+                "id": "csm.files>exam.more",
+                "from": {
+                    "node": "csm",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "exam",
+                    "port": "more"
+                }
+            },
+            {
+                "id": "csm.files>stress.more",
+                "from": {
+                    "node": "csm",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "stress",
+                    "port": "more"
+                }
+            },
+            {
+                "id": "exam.results>stress.after",
+                "from": {
+                    "node": "exam",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "stress",
+                    "port": "after"
+                }
+            },
+            {
+                "id": "exam.telemetry>live.from",
+                "from": {
+                    "node": "exam",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "stress.telemetry>live.from",
+                "from": {
+                    "node": "stress",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "live.stream>dash.live",
+                "from": {
+                    "node": "live",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "exam.results>dash.results",
+                "from": {
+                    "node": "exam",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            },
+            {
+                "id": "stress.results>dash.results",
+                "from": {
+                    "node": "stress",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "dash": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

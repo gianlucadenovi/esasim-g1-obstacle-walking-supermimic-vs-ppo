@@ -1,0 +1,182 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 294
+    },
+    "name": "Lab · Pack the policies for live tests",
+    "description": "Turns trained policies into the files \"Try it live\" uses. Run again when there are new policies. No GPU.",
+    "published_version": 5,
+    "updated": "2026-12-27 15:42:59",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "files": "lib/*.py, unitree_g1_357564211.xml, unitree_g1_357564211.profile.json, *_357564211.STL, head_neon_357564211.obj, *_357564211.actuator.json, *_413536033.prop.json, traps/trap-ball.prop.json"
+                },
+                "title": "Library, G1, course and projectiles"
+            },
+            {
+                "id": "p1",
+                "type": "project-assets",
+                "x": 0,
+                "y": 200,
+                "params": {
+                    "files": "policies/g1_ppo.pt, policies/g1_supermimic.pt, policies/fastsac-A2/g1_fastsac.pt"
+                },
+                "title": "PPO, SuperMimic and FastSAC, seed 1"
+            },
+            {
+                "id": "c1",
+                "type": "project-assets",
+                "x": 0,
+                "y": 400,
+                "params": {
+                    "files": "policies/eco-40/g1_supermimic.pt"
+                },
+                "title": "C-SuperMimic, seed 1"
+            },
+            {
+                "id": "p6",
+                "type": "project-assets",
+                "x": 0,
+                "y": 600,
+                "params": {
+                    "files": "policies/seed-6/*.pt, policies/fastsac-seed-6/g1_fastsac.pt"
+                },
+                "title": "PPO, SuperMimic and FastSAC, seed 6"
+            },
+            {
+                "id": "c6",
+                "type": "project-assets",
+                "x": 0,
+                "y": 800,
+                "params": {
+                    "files": "policies/eco-seed-6/*.pt"
+                },
+                "title": "C-SuperMimic, seed 6"
+            },
+            {
+                "id": "p7",
+                "type": "project-assets",
+                "x": 0,
+                "y": 1000,
+                "params": {
+                    "files": "policies/seed-7/g1_supermimic.pt, policies/seed-7-rerun/g1_ppo.pt, policies/fastsac-seed-7/g1_fastsac.pt"
+                },
+                "title": "PPO, SuperMimic and FastSAC, seed 7"
+            },
+            {
+                "id": "c7",
+                "type": "project-assets",
+                "x": 0,
+                "y": 1200,
+                "params": {
+                    "files": "policies/eco-seed-7/*.pt"
+                },
+                "title": "C-SuperMimic, seed 7"
+            },
+            {
+                "id": "kit",
+                "type": "ws-g1-course-live-kit",
+                "x": 420,
+                "y": 500,
+                "params": [],
+                "title": "Pack for the browser",
+                "keep": {
+                    "folder": "browser",
+                    "ports": [
+                        "kit",
+                        "engine"
+                    ]
+                }
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>kit.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "kit",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "p1.files>kit.policies",
+                "from": {
+                    "node": "p1",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "kit",
+                    "port": "policies"
+                }
+            },
+            {
+                "id": "c1.files>kit.pair2",
+                "from": {
+                    "node": "c1",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "kit",
+                    "port": "pair2"
+                }
+            },
+            {
+                "id": "p6.files>kit.pair3",
+                "from": {
+                    "node": "p6",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "kit",
+                    "port": "pair3"
+                }
+            },
+            {
+                "id": "c6.files>kit.pair4",
+                "from": {
+                    "node": "c6",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "kit",
+                    "port": "pair4"
+                }
+            },
+            {
+                "id": "p7.files>kit.pair5",
+                "from": {
+                    "node": "p7",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "kit",
+                    "port": "pair5"
+                }
+            },
+            {
+                "id": "c7.files>kit.pair6",
+                "from": {
+                    "node": "c7",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "kit",
+                    "port": "pair6"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

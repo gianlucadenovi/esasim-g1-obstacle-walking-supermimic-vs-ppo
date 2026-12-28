@@ -1,0 +1,1934 @@
+{
+  "format": "g1race.stress/1",
+  "axes": [
+    {
+      "key": "grip",
+      "title": "Slippery ground",
+      "unit": "x grip",
+      "levels": [
+        1.0,
+        0.7,
+        0.5,
+        0.35,
+        0.25,
+        0.15
+      ],
+      "trained": "1"
+    },
+    {
+      "key": "strength",
+      "title": "Weak motors",
+      "unit": "x strength",
+      "levels": [
+        1.0,
+        0.8,
+        0.65,
+        0.5,
+        0.4
+      ],
+      "trained": "0.9 to 1.1"
+    },
+    {
+      "key": "noise",
+      "title": "Noisy sensors",
+      "unit": "x noise",
+      "levels": [
+        1,
+        3,
+        6,
+        10
+      ],
+      "trained": "1"
+    },
+    {
+      "key": "lag",
+      "title": "Late commands",
+      "unit": "ms more",
+      "levels": [
+        0,
+        20,
+        40,
+        60
+      ],
+      "trained": "0 to 6"
+    },
+    {
+      "key": "speed",
+      "title": "Faster than trained",
+      "unit": "m/s",
+      "levels": [
+        0.6,
+        0.9,
+        1.1,
+        1.3,
+        1.5
+      ],
+      "trained": "0.4 to 0.8"
+    },
+    {
+      "key": "load",
+      "title": "Extra weight",
+      "unit": "kg",
+      "levels": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "trained": "0"
+    },
+    {
+      "key": "fire",
+      "title": "Under fire",
+      "unit": "N\u00b7s a hit",
+      "levels": [
+        0,
+        8,
+        14,
+        20,
+        28
+      ],
+      "trained": "none"
+    }
+  ],
+  "methods": {
+    "supermimic": {
+      "shots": {
+        "J50": 55.0,
+        "J50_ci": [
+          54.5,
+          55.5
+        ],
+        "J80": 49.5,
+        "J80_ci": [
+          48.8,
+          50.1
+        ],
+        "slope": 4.0,
+        "shots": 4096,
+        "curve": [
+          {
+            "J": 3.3,
+            "survive_pct": 100.0,
+            "n": 175
+          },
+          {
+            "J": 10.0,
+            "survive_pct": 100.0,
+            "n": 376
+          },
+          {
+            "J": 16.7,
+            "survive_pct": 100.0,
+            "n": 356
+          },
+          {
+            "J": 23.3,
+            "survive_pct": 100.0,
+            "n": 360
+          },
+          {
+            "J": 30.0,
+            "survive_pct": 100.0,
+            "n": 370
+          },
+          {
+            "J": 36.7,
+            "survive_pct": 99.7,
+            "n": 366
+          },
+          {
+            "J": 43.3,
+            "survive_pct": 94.8,
+            "n": 348
+          },
+          {
+            "J": 50.0,
+            "survive_pct": 72.8,
+            "n": 324
+          },
+          {
+            "J": 56.7,
+            "survive_pct": 39.2,
+            "n": 342
+          },
+          {
+            "J": 63.3,
+            "survive_pct": 13.9,
+            "n": 375
+          },
+          {
+            "J": 70.0,
+            "survive_pct": 1.9,
+            "n": 367
+          },
+          {
+            "J": 76.7,
+            "survive_pct": 0.6,
+            "n": 337
+          }
+        ],
+        "by_direction": [
+          {
+            "deg": 0,
+            "J50": 56.5,
+            "J50_ci": [
+              55.5,
+              57.5
+            ],
+            "shots": 511
+          },
+          {
+            "deg": 45,
+            "J50": 56.4,
+            "J50_ci": [
+              54.7,
+              57.8
+            ],
+            "shots": 512
+          },
+          {
+            "deg": 90,
+            "J50": 53.6,
+            "J50_ci": [
+              52.0,
+              55.0
+            ],
+            "shots": 499
+          },
+          {
+            "deg": 135,
+            "J50": 49.6,
+            "J50_ci": [
+              48.3,
+              51.0
+            ],
+            "shots": 516
+          },
+          {
+            "deg": 180,
+            "J50": 48.9,
+            "J50_ci": [
+              47.6,
+              50.2
+            ],
+            "shots": 491
+          },
+          {
+            "deg": 225,
+            "J50": 55.6,
+            "J50_ci": [
+              54.0,
+              57.2
+            ],
+            "shots": 538
+          },
+          {
+            "deg": 270,
+            "J50": 60.4,
+            "J50_ci": [
+              58.8,
+              62.0
+            ],
+            "shots": 497
+          },
+          {
+            "deg": 315,
+            "J50": 58.7,
+            "J50_ci": [
+              57.6,
+              59.9
+            ],
+            "shots": 532
+          }
+        ],
+        "map": [
+          [
+            78.0,
+            71.0,
+            70.0,
+            61.0,
+            78.0,
+            67.0
+          ],
+          [
+            60.0,
+            62.0,
+            72.0,
+            82.0,
+            71.0,
+            64.0
+          ],
+          [
+            58.0,
+            61.0,
+            72.0,
+            76.0,
+            68.0,
+            65.0
+          ],
+          [
+            44.0,
+            65.0,
+            74.0,
+            77.0,
+            64.0,
+            58.0
+          ],
+          [
+            70.0,
+            57.0,
+            54.0,
+            60.0,
+            62.0,
+            55.0
+          ],
+          [
+            81.0,
+            57.0,
+            67.0,
+            60.0,
+            67.0,
+            69.0
+          ],
+          [
+            81.0,
+            76.0,
+            66.0,
+            60.0,
+            60.0,
+            89.0
+          ],
+          [
+            71.0,
+            80.0,
+            78.0,
+            70.0,
+            64.0,
+            67.0
+          ]
+        ],
+        "recovery_s": 0.62,
+        "not_recovered_pct": 0.0,
+        "drift_cm": 17.9
+      },
+      "trap_searches": [
+        {
+          "direction_deg": 142,
+          "phase_deg": 326,
+          "height_m": 0.42,
+          "J50": 37.7
+        },
+        {
+          "direction_deg": 134,
+          "phase_deg": 278,
+          "height_m": 0.42,
+          "J50": 34.9
+        },
+        {
+          "direction_deg": 149,
+          "phase_deg": 299,
+          "height_m": 0.42,
+          "J50": 36.9
+        }
+      ],
+      "trap": {
+        "direction_deg": 134,
+        "phase_deg": 278,
+        "height_m": 0.42,
+        "J": 34.1,
+        "history": [
+          {
+            "generation": 1,
+            "J": 50.0,
+            "topples_pct": 43.3
+          },
+          {
+            "generation": 2,
+            "J": 46.0,
+            "topples_pct": 49.1
+          },
+          {
+            "generation": 3,
+            "J": 42.7,
+            "topples_pct": 54.2
+          },
+          {
+            "generation": 4,
+            "J": 40.1,
+            "topples_pct": 52.0
+          },
+          {
+            "generation": 5,
+            "J": 38.5,
+            "topples_pct": 46.2
+          },
+          {
+            "generation": 6,
+            "J": 37.3,
+            "topples_pct": 44.7
+          },
+          {
+            "generation": 7,
+            "J": 36.2,
+            "topples_pct": 47.1
+          },
+          {
+            "generation": 8,
+            "J": 35.5,
+            "topples_pct": 40.8
+          },
+          {
+            "generation": 9,
+            "J": 34.5,
+            "topples_pct": 40.2
+          },
+          {
+            "generation": 10,
+            "J": 33.7,
+            "topples_pct": 38.3
+          }
+        ]
+      },
+      "snapshots": {
+        "pass90": {
+          "minutes": 17.19,
+          "env_steps_m": 13.404,
+          "gpu_wh": 36.28,
+          "finish_pct": 92.2,
+          "J50": 57.8,
+          "J50_ci": [
+            56.7,
+            59.0
+          ],
+          "J80": 46.9,
+          "J80_ci": [
+            45.6,
+            48.3
+          ],
+          "recovery_s": 0.52
+        },
+        "min20": {
+          "minutes": 20.035,
+          "env_steps_m": 15.58,
+          "gpu_wh": 42.31,
+          "finish_pct": 98.4,
+          "J50": 53.2,
+          "J50_ci": [
+            52.3,
+            54.2
+          ],
+          "J80": 45.0,
+          "J80_ci": [
+            44.0,
+            46.1
+          ],
+          "recovery_s": 0.56
+        },
+        "min40": {
+          "minutes": 40.078,
+          "env_steps_m": 30.899,
+          "gpu_wh": 84.9,
+          "finish_pct": 100.0,
+          "J50": 54.2,
+          "J50_ci": [
+            53.2,
+            55.0
+          ],
+          "J80": 47.9,
+          "J80_ci": [
+            46.9,
+            48.8
+          ],
+          "recovery_s": 0.64
+        }
+      },
+      "sweeps": {
+        "grip": {
+          "rows": [
+            {
+              "level": 1.0,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 155.0,
+              "copper_j_m": 205.5,
+              "brake_j_m": 44.0,
+              "speed_mps": 0.537,
+              "walked_m": 2420.4,
+              "walked_s": 4509.3
+            },
+            {
+              "level": 0.7,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 158.2,
+              "copper_j_m": 210.6,
+              "brake_j_m": 46.3,
+              "speed_mps": 0.535,
+              "walked_m": 2419.1,
+              "walked_s": 4518.6
+            },
+            {
+              "level": 0.5,
+              "finish_pct": 99.0,
+              "ci": [
+                94.3,
+                99.8
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 161.6,
+              "copper_j_m": 219.3,
+              "brake_j_m": 50.0,
+              "speed_mps": 0.531,
+              "walked_m": 2420.1,
+              "walked_s": 4557.0
+            },
+            {
+              "level": 0.35,
+              "finish_pct": 8.3,
+              "ci": [
+                4.3,
+                15.6
+              ],
+              "progress_pct": 40.0,
+              "mech_j_m": 198.9,
+              "copper_j_m": 261.8,
+              "brake_j_m": 57.8,
+              "speed_mps": 0.509,
+              "walked_m": 976.7,
+              "walked_s": 1919.1
+            },
+            {
+              "level": 0.25,
+              "finish_pct": 0.0,
+              "ci": [
+                0.0,
+                3.8
+              ],
+              "progress_pct": 23.3,
+              "mech_j_m": 339.9,
+              "copper_j_m": 497.2,
+              "brake_j_m": 108.7,
+              "speed_mps": 0.43,
+              "walked_m": 567.1,
+              "walked_s": 1318.4
+            },
+            {
+              "level": 0.15,
+              "finish_pct": 0.0,
+              "ci": [
+                0.0,
+                3.8
+              ],
+              "progress_pct": 19.9,
+              "mech_j_m": 350.2,
+              "copper_j_m": 534.8,
+              "brake_j_m": 125.5,
+              "speed_mps": 0.428,
+              "walked_m": 487.9,
+              "walked_s": 1139.9
+            }
+          ],
+          "score": 56.6
+        },
+        "strength": {
+          "rows": [
+            {
+              "level": 1.0,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 155.6,
+              "copper_j_m": 205.1,
+              "brake_j_m": 44.4,
+              "speed_mps": 0.535,
+              "walked_m": 2419.8,
+              "walked_s": 4519.9
+            },
+            {
+              "level": 0.8,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 153.2,
+              "copper_j_m": 204.9,
+              "brake_j_m": 44.4,
+              "speed_mps": 0.535,
+              "walked_m": 2420.3,
+              "walked_s": 4520.4
+            },
+            {
+              "level": 0.65,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 154.9,
+              "copper_j_m": 205.2,
+              "brake_j_m": 44.6,
+              "speed_mps": 0.534,
+              "walked_m": 2420.7,
+              "walked_s": 4533.8
+            },
+            {
+              "level": 0.5,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 154.5,
+              "copper_j_m": 205.9,
+              "brake_j_m": 45.0,
+              "speed_mps": 0.532,
+              "walked_m": 2419.7,
+              "walked_s": 4545.6
+            },
+            {
+              "level": 0.4,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 156.0,
+              "copper_j_m": 208.9,
+              "brake_j_m": 45.5,
+              "speed_mps": 0.528,
+              "walked_m": 2419.8,
+              "walked_s": 4581.2
+            }
+          ],
+          "score": 100.0
+        },
+        "noise": {
+          "rows": [
+            {
+              "level": 1,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 153.9,
+              "copper_j_m": 204.6,
+              "brake_j_m": 43.9,
+              "speed_mps": 0.539,
+              "walked_m": 2420.3,
+              "walked_s": 4493.7
+            },
+            {
+              "level": 3,
+              "finish_pct": 96.9,
+              "ci": [
+                91.2,
+                98.9
+              ],
+              "progress_pct": 98.6,
+              "mech_j_m": 209.5,
+              "copper_j_m": 324.6,
+              "brake_j_m": 71.8,
+              "speed_mps": 0.487,
+              "walked_m": 2384.9,
+              "walked_s": 4892.4
+            },
+            {
+              "level": 6,
+              "finish_pct": 2.1,
+              "ci": [
+                0.6,
+                7.3
+              ],
+              "progress_pct": 46.9,
+              "mech_j_m": 476.3,
+              "copper_j_m": 855.3,
+              "brake_j_m": 184.9,
+              "speed_mps": 0.363,
+              "walked_m": 1134.0,
+              "walked_s": 3122.7
+            },
+            {
+              "level": 10,
+              "finish_pct": 0.0,
+              "ci": [
+                0.0,
+                3.8
+              ],
+              "progress_pct": 4.1,
+              "mech_j_m": 1544.4,
+              "copper_j_m": 2832.7,
+              "brake_j_m": 601.9,
+              "speed_mps": 0.201,
+              "walked_m": 72.1,
+              "walked_s": 358.6
+            }
+          ],
+          "score": 49.9
+        },
+        "lag": {
+          "rows": [
+            {
+              "level": 0,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 154.5,
+              "copper_j_m": 205.5,
+              "brake_j_m": 43.9,
+              "speed_mps": 0.537,
+              "walked_m": 2419.3,
+              "walked_s": 4506.1
+            },
+            {
+              "level": 20,
+              "finish_pct": 95.8,
+              "ci": [
+                89.8,
+                98.4
+              ],
+              "progress_pct": 97.8,
+              "mech_j_m": 151.7,
+              "copper_j_m": 230.0,
+              "brake_j_m": 50.5,
+              "speed_mps": 0.646,
+              "walked_m": 2367.1,
+              "walked_s": 3665.0
+            },
+            {
+              "level": 40,
+              "finish_pct": 30.2,
+              "ci": [
+                21.9,
+                40.0
+              ],
+              "progress_pct": 67.8,
+              "mech_j_m": 190.3,
+              "copper_j_m": 320.6,
+              "brake_j_m": 70.4,
+              "speed_mps": 0.723,
+              "walked_m": 1641.7,
+              "walked_s": 2270.2
+            },
+            {
+              "level": 60,
+              "finish_pct": 0.0,
+              "ci": [
+                0.0,
+                3.8
+              ],
+              "progress_pct": 21.6,
+              "mech_j_m": 243.5,
+              "copper_j_m": 440.0,
+              "brake_j_m": 98.4,
+              "speed_mps": 0.833,
+              "walked_m": 535.2,
+              "walked_s": 642.3
+            }
+          ],
+          "score": 62.4
+        },
+        "speed": {
+          "rows": [
+            {
+              "level": 0.6,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 154.3,
+              "copper_j_m": 205.0,
+              "brake_j_m": 44.4,
+              "speed_mps": 0.536,
+              "walked_m": 2420.5,
+              "walked_s": 4518.7
+            },
+            {
+              "level": 0.9,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 134.8,
+              "copper_j_m": 174.6,
+              "brake_j_m": 41.5,
+              "speed_mps": 0.765,
+              "walked_m": 2418.5,
+              "walked_s": 3161.2
+            },
+            {
+              "level": 1.1,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 136.0,
+              "copper_j_m": 173.0,
+              "brake_j_m": 42.2,
+              "speed_mps": 0.901,
+              "walked_m": 2421.1,
+              "walked_s": 2688.3
+            },
+            {
+              "level": 1.3,
+              "finish_pct": 99.0,
+              "ci": [
+                94.3,
+                99.8
+              ],
+              "progress_pct": 99.1,
+              "mech_j_m": 139.8,
+              "copper_j_m": 180.1,
+              "brake_j_m": 43.5,
+              "speed_mps": 0.95,
+              "walked_m": 2400.3,
+              "walked_s": 2527.9
+            },
+            {
+              "level": 1.5,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 137.6,
+              "copper_j_m": 172.9,
+              "brake_j_m": 42.8,
+              "speed_mps": 0.971,
+              "walked_m": 2420.9,
+              "walked_s": 2493.8
+            }
+          ],
+          "score": 99.8
+        },
+        "load": {
+          "rows": [
+            {
+              "level": 0,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 155.5,
+              "copper_j_m": 205.7,
+              "brake_j_m": 44.0,
+              "speed_mps": 0.537,
+              "walked_m": 2419.7,
+              "walked_s": 4502.3
+            },
+            {
+              "level": 4,
+              "finish_pct": 99.0,
+              "ci": [
+                94.3,
+                99.8
+              ],
+              "progress_pct": 99.5,
+              "mech_j_m": 160.4,
+              "copper_j_m": 264.0,
+              "brake_j_m": 50.9,
+              "speed_mps": 0.538,
+              "walked_m": 2407.2,
+              "walked_s": 4474.5
+            },
+            {
+              "level": 8,
+              "finish_pct": 30.2,
+              "ci": [
+                21.9,
+                40.0
+              ],
+              "progress_pct": 68.0,
+              "mech_j_m": 255.3,
+              "copper_j_m": 693.8,
+              "brake_j_m": 102.3,
+              "speed_mps": 0.4,
+              "walked_m": 1637.2,
+              "walked_s": 4096.8
+            },
+            {
+              "level": 12,
+              "finish_pct": 0.0,
+              "ci": [
+                0.0,
+                3.8
+              ],
+              "progress_pct": 3.1,
+              "mech_j_m": -4447.6,
+              "copper_j_m": -16131.1,
+              "brake_j_m": -2165.0,
+              "speed_mps": -0.038,
+              "walked_m": -16.4,
+              "walked_s": 435.1
+            },
+            {
+              "level": 16,
+              "finish_pct": 0.0,
+              "ci": [
+                0.0,
+                3.8
+              ],
+              "progress_pct": 1.0,
+              "mech_j_m": -1564.9,
+              "copper_j_m": -6184.0,
+              "brake_j_m": -883.8,
+              "speed_mps": -0.118,
+              "walked_m": -22.3,
+              "walked_s": 189.5
+            }
+          ],
+          "score": 42.9
+        },
+        "fire": {
+          "rows": [
+            {
+              "level": 0,
+              "finish_pct": 100.0,
+              "ci": [
+                96.2,
+                100.0
+              ],
+              "progress_pct": 100.0,
+              "mech_j_m": 154.0,
+              "copper_j_m": 204.9,
+              "brake_j_m": 44.2,
+              "speed_mps": 0.536,
+              "walked_m": 2420.0,
+              "walked_s": 4512.5
+            },
+            {
+              "level": 8,
+              "finish_pct": 79.2,
+              "ci": [
+                70.0,
+                86.1
+              ],
+              "progress_pct": 88.4,
+              "mech_j_m": 177.9,
+              "copper_j_m": 257.3,
+              "brake_j_m": 54.5,
+              "speed_mps": 0.531,
+              "walked_m": 2141.5,
+              "walked_s": 4034.7
+            },
+            {
+              "level": 14,
+              "finish_pct": 72.9,
+              "ci": [
+                63.3,
+                80.8
+              ],
+              "progress_pct": 87.4,
+              "mech_j_m": 190.8,
+              "copper_j_m": 290.9,
+              "brake_j_m": 62.8,
+              "speed_mps": 0.518,
+              "walked_m": 2113.2,
+              "walked_s": 4076.3
+            },
+            {
+              "level": 20,
+              "finish_pct": 47.9,
+              "ci": [
+                38.2,
+                57.8
+              ],
+              "progress_pct": 75.2,
+              "mech_j_m": 210.2,
+              "copper_j_m": 333.7,
+              "brake_j_m": 72.0,
+              "speed_mps": 0.508,
+              "walked_m": 1820.0,
+              "walked_s": 3581.6
+            },
+            {
+              "level": 28,
+              "finish_pct": 8.3,
+              "ci": [
+                4.3,
+                15.6
+              ],
+              "progress_pct": 47.5,
+              "mech_j_m": 264.3,
+              "copper_j_m": 448.2,
+              "brake_j_m": 96.5,
+              "speed_mps": 0.475,
+              "walked_m": 1148.7,
+              "walked_s": 2420.8
+            }
+          ],
+          "score": 74.6
+        }
+      },
+      "robustness": 69.5,
+      "robustness_ci": [
+        68.9,
+        70.0
+      ],
+      "new_course": {
+        "finish_pct": 87.1,
+        "ci": [
+          83.9,
+          89.7
+        ],
+        "distance_m": 24.63,
+        "attempts": 512,
+        "obstacles": [
+          {
+            "title": "Doorway",
+            "seen": false,
+            "reached": 512,
+            "passed": 512,
+            "pass_pct": 100.0
+          },
+          {
+            "title": "Euro pallet",
+            "seen": false,
+            "reached": 512,
+            "passed": 448,
+            "pass_pct": 87.5
+          },
+          {
+            "title": "Step pyramid",
+            "seen": true,
+            "reached": 448,
+            "passed": 447,
+            "pass_pct": 99.8
+          },
+          {
+            "title": "Wave ramp",
+            "seen": false,
+            "reached": 447,
+            "passed": 447,
+            "pass_pct": 100.0
+          },
+          {
+            "title": "Speed bump",
+            "seen": true,
+            "reached": 447,
+            "passed": 447,
+            "pass_pct": 100.0
+          },
+          {
+            "title": "Stepping stones",
+            "seen": true,
+            "reached": 447,
+            "passed": 447,
+            "pass_pct": 100.0
+          },
+          {
+            "title": "Stairs up and down",
+            "seen": true,
+            "reached": 447,
+            "passed": 447,
+            "pass_pct": 100.0
+          },
+          {
+            "title": "Platform 25 cm",
+            "seen": false,
+            "reached": 447,
+            "passed": 446,
+            "pass_pct": 99.8
+          }
+        ],
+        "mech_j_m": 166.1,
+        "copper_j_m": 238.9,
+        "brake_j_m": 49.2,
+        "speed_mps": 0.528,
+        "walked_m": 12681.3,
+        "walked_s": 24031.2
+      },
+      "moving_ground": {
+        "levels": [
+          {
+            "level": 0,
+            "attempts": 128,
+            "finish_pct": 100.0,
+            "ci": [
+              97.1,
+              100.0
+            ],
+            "progress_pct": 100.0,
+            "sections": [
+              {
+                "section": "bridge",
+                "title": "Bridge that rises and sinks",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "stairs",
+                "title": "Stairs with moving steps",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "tilt",
+                "title": "Plates that roll sideways",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "uneven",
+                "title": "Stairs of uneven steps",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "slide",
+                "title": "Plates that slide sideways",
+                "reached": 128,
+                "passed": 128
+              }
+            ],
+            "mech_j_m": 143.3,
+            "copper_j_m": 191.9,
+            "brake_j_m": 41.1,
+            "speed_mps": 0.538,
+            "walked_m": 3098.2,
+            "walked_s": 5763.7
+          },
+          {
+            "level": 1,
+            "attempts": 128,
+            "finish_pct": 100.0,
+            "ci": [
+              97.1,
+              100.0
+            ],
+            "progress_pct": 100.0,
+            "sections": [
+              {
+                "section": "bridge",
+                "title": "Bridge that rises and sinks",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "stairs",
+                "title": "Stairs with moving steps",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "tilt",
+                "title": "Plates that roll sideways",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "uneven",
+                "title": "Stairs of uneven steps",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "slide",
+                "title": "Plates that slide sideways",
+                "reached": 128,
+                "passed": 128
+              }
+            ],
+            "mech_j_m": 147.8,
+            "copper_j_m": 198.2,
+            "brake_j_m": 42.6,
+            "speed_mps": 0.537,
+            "walked_m": 3101.2,
+            "walked_s": 5773.1
+          },
+          {
+            "level": 2,
+            "attempts": 128,
+            "finish_pct": 100.0,
+            "ci": [
+              97.1,
+              100.0
+            ],
+            "progress_pct": 100.0,
+            "sections": [
+              {
+                "section": "bridge",
+                "title": "Bridge that rises and sinks",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "stairs",
+                "title": "Stairs with moving steps",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "tilt",
+                "title": "Plates that roll sideways",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "uneven",
+                "title": "Stairs of uneven steps",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "slide",
+                "title": "Plates that slide sideways",
+                "reached": 128,
+                "passed": 128
+              }
+            ],
+            "mech_j_m": 156.9,
+            "copper_j_m": 212.7,
+            "brake_j_m": 45.7,
+            "speed_mps": 0.534,
+            "walked_m": 3098.8,
+            "walked_s": 5798.9
+          },
+          {
+            "level": 3,
+            "attempts": 128,
+            "finish_pct": 97.7,
+            "ci": [
+              93.3,
+              99.2
+            ],
+            "progress_pct": 98.9,
+            "sections": [
+              {
+                "section": "bridge",
+                "title": "Bridge that rises and sinks",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "stairs",
+                "title": "Stairs with moving steps",
+                "reached": 128,
+                "passed": 126
+              },
+              {
+                "section": "tilt",
+                "title": "Plates that roll sideways",
+                "reached": 126,
+                "passed": 126
+              },
+              {
+                "section": "uneven",
+                "title": "Stairs of uneven steps",
+                "reached": 126,
+                "passed": 126
+              },
+              {
+                "section": "slide",
+                "title": "Plates that slide sideways",
+                "reached": 126,
+                "passed": 125
+              }
+            ],
+            "mech_j_m": 176.2,
+            "copper_j_m": 248.3,
+            "brake_j_m": 55.4,
+            "speed_mps": 0.524,
+            "walked_m": 3062.1,
+            "walked_s": 5838.4
+          },
+          {
+            "level": 4,
+            "attempts": 128,
+            "finish_pct": 93.0,
+            "ci": [
+              87.2,
+              96.3
+            ],
+            "progress_pct": 98.2,
+            "sections": [
+              {
+                "section": "bridge",
+                "title": "Bridge that rises and sinks",
+                "reached": 128,
+                "passed": 128
+              },
+              {
+                "section": "stairs",
+                "title": "Stairs with moving steps",
+                "reached": 128,
+                "passed": 127
+              },
+              {
+                "section": "tilt",
+                "title": "Plates that roll sideways",
+                "reached": 127,
+                "passed": 125
+              },
+              {
+                "section": "uneven",
+                "title": "Stairs of uneven steps",
+                "reached": 125,
+                "passed": 124
+              },
+              {
+                "section": "slide",
+                "title": "Plates that slide sideways",
+                "reached": 124,
+                "passed": 119
+              }
+            ],
+            "mech_j_m": 206.6,
+            "copper_j_m": 304.1,
+            "brake_j_m": 71.0,
+            "speed_mps": 0.516,
+            "walked_m": 3041.9,
+            "walked_s": 5889.8
+          }
+        ]
+      },
+      "missions": {
+        "warehouse": {
+          "title": "Warehouse, carrying a tote",
+          "attempts": 192,
+          "finish_pct": 97.9,
+          "ci": [
+            94.8,
+            99.2
+          ],
+          "progress_pct": 99.0,
+          "mech_j_m": 160.1,
+          "copper_j_m": 262.4,
+          "brake_j_m": 55.1,
+          "speed_mps": 0.691,
+          "walked_m": 4786.8,
+          "walked_s": 6929.1
+        },
+        "wet": {
+          "title": "Outdoors in the wet",
+          "attempts": 192,
+          "finish_pct": 72.9,
+          "ci": [
+            66.2,
+            78.7
+          ],
+          "progress_pct": 82.1,
+          "mech_j_m": 196.9,
+          "copper_j_m": 299.8,
+          "brake_j_m": 65.5,
+          "speed_mps": 0.505,
+          "walked_m": 3977.3,
+          "walked_s": 7875.2
+        },
+        "crowd": {
+          "title": "In a crowd that bumps it",
+          "attempts": 192,
+          "finish_pct": 72.4,
+          "ci": [
+            65.7,
+            78.2
+          ],
+          "progress_pct": 87.4,
+          "mech_j_m": 186.1,
+          "copper_j_m": 280.7,
+          "brake_j_m": 60.5,
+          "speed_mps": 0.514,
+          "walked_m": 4233.1,
+          "walked_s": 8236.2
+        },
+        "remote": {
+          "title": "Controlled from a remote computer",
+          "attempts": 192,
+          "finish_pct": 64.1,
+          "ci": [
+            57.1,
+            70.5
+          ],
+          "progress_pct": 83.5,
+          "mech_j_m": 173.7,
+          "copper_j_m": 282.1,
+          "brake_j_m": 61.3,
+          "speed_mps": 0.667,
+          "walked_m": 4045.7,
+          "walked_s": 6065.5
+        },
+        "worn": {
+          "title": "Worn robot, late in its battery",
+          "attempts": 192,
+          "finish_pct": 99.5,
+          "ci": [
+            97.1,
+            99.9
+          ],
+          "progress_pct": 99.8,
+          "mech_j_m": 179.3,
+          "copper_j_m": 282.2,
+          "brake_j_m": 58.6,
+          "speed_mps": 0.512,
+          "walked_m": 4829.9,
+          "walked_s": 9435.6
+        },
+        "site": {
+          "title": "Damaged site",
+          "attempts": 192,
+          "finish_pct": 33.9,
+          "ci": [
+            27.5,
+            40.8
+          ],
+          "progress_pct": 65.1,
+          "mech_j_m": 227.6,
+          "copper_j_m": 421.6,
+          "brake_j_m": 84.2,
+          "speed_mps": 0.487,
+          "walked_m": 3155.4,
+          "walked_s": 6477.4
+        }
+      }
+    }
+  },
+  "projectiles": [
+    {
+      "kind": "ball",
+      "mass_kg": 5.0
+    },
+    {
+      "kind": "ball",
+      "mass_kg": 5.0
+    },
+    {
+      "kind": "box",
+      "mass_kg": 2.0
+    }
+  ],
+  "jmax": 80.0,
+  "new_course": {
+    "props": [
+      {
+        "title": "Doorway",
+        "name": "doorway-threshold",
+        "x": 2.0,
+        "from": 1.92,
+        "to": 2.08,
+        "seen": false
+      },
+      {
+        "title": "Euro pallet",
+        "name": "pallet-euro",
+        "x": 4.0,
+        "from": 3.4,
+        "to": 4.6,
+        "seen": false
+      },
+      {
+        "title": "Step pyramid",
+        "name": "stairs-pyramid-up-down",
+        "x": 7.2,
+        "from": 5.8,
+        "to": 8.6,
+        "seen": true
+      },
+      {
+        "title": "Wave ramp",
+        "name": "ramp-wave",
+        "x": 11.8,
+        "from": 9.65,
+        "to": 13.95,
+        "seen": false
+      },
+      {
+        "title": "Speed bump",
+        "name": "speed-bump",
+        "x": 15.0,
+        "from": 14.83,
+        "to": 15.17,
+        "seen": true
+      },
+      {
+        "title": "Stepping stones",
+        "name": "stepping-stones-6",
+        "x": 17.8,
+        "from": 15.98,
+        "to": 19.62,
+        "seen": true
+      },
+      {
+        "title": "Stairs up and down",
+        "name": "stairs-bridge-up-over-down",
+        "x": 22.2,
+        "from": 20.25,
+        "to": 24.15,
+        "seen": true
+      },
+      {
+        "title": "Platform 25 cm",
+        "name": "platform-low-2x2",
+        "x": 26.2,
+        "from": 25.2,
+        "to": 27.2,
+        "seen": false
+      }
+    ],
+    "finish": 27.6
+  },
+  "cross": {
+    "supermimic>supermimic": {
+      "J50": 33.4,
+      "J50_ci": [
+        32.8,
+        34.1
+      ],
+      "J80": 31.1,
+      "J80_ci": [
+        30.4,
+        31.8
+      ],
+      "slope": 1.7,
+      "shots": 1024
+    }
+  },
+  "moving_ground": {
+    "finish": 24.0,
+    "parts": [
+      {
+        "section": "bridge",
+        "kind": "rampup",
+        "x": 1.6,
+        "length": 2.0,
+        "top": 0.36,
+        "width": 1.9
+      },
+      {
+        "section": "bridge",
+        "kind": "lift",
+        "x": 4.081,
+        "length": 1.2,
+        "top": 0.36,
+        "width": 1.9
+      },
+      {
+        "section": "bridge",
+        "kind": "rampdn",
+        "x": 6.562,
+        "length": 2.0,
+        "top": 0.36,
+        "width": 1.9
+      },
+      {
+        "section": "stairs",
+        "kind": "lift",
+        "x": 8.19,
+        "length": 0.38,
+        "top": 0.11,
+        "width": 1.9
+      },
+      {
+        "section": "stairs",
+        "kind": "lift",
+        "x": 8.57,
+        "length": 0.38,
+        "top": 0.22,
+        "width": 1.9
+      },
+      {
+        "section": "stairs",
+        "kind": "lift",
+        "x": 8.95,
+        "length": 0.38,
+        "top": 0.33,
+        "width": 1.9
+      },
+      {
+        "section": "stairs",
+        "kind": "lift",
+        "x": 9.59,
+        "length": 0.9,
+        "top": 0.44,
+        "width": 1.9
+      },
+      {
+        "section": "stairs",
+        "kind": "lift",
+        "x": 10.23,
+        "length": 0.38,
+        "top": 0.33,
+        "width": 1.9
+      },
+      {
+        "section": "stairs",
+        "kind": "lift",
+        "x": 10.61,
+        "length": 0.38,
+        "top": 0.22,
+        "width": 1.9
+      },
+      {
+        "section": "stairs",
+        "kind": "lift",
+        "x": 10.99,
+        "length": 0.38,
+        "top": 0.11,
+        "width": 1.9
+      },
+      {
+        "section": "tilt",
+        "kind": "roll",
+        "x": 12.9,
+        "length": 1.2,
+        "top": 0.2,
+        "width": 1.9
+      },
+      {
+        "section": "tilt",
+        "kind": "roll",
+        "x": 14.1,
+        "length": 1.2,
+        "top": 0.2,
+        "width": 1.9
+      },
+      {
+        "section": "uneven",
+        "kind": "lift",
+        "x": 15.79,
+        "length": 0.38,
+        "top": 0.11,
+        "width": 1.9
+      },
+      {
+        "section": "uneven",
+        "kind": "lift",
+        "x": 16.17,
+        "length": 0.38,
+        "top": 0.22,
+        "width": 1.9
+      },
+      {
+        "section": "uneven",
+        "kind": "lift",
+        "x": 16.55,
+        "length": 0.38,
+        "top": 0.33,
+        "width": 1.9
+      },
+      {
+        "section": "uneven",
+        "kind": "lift",
+        "x": 17.19,
+        "length": 0.9,
+        "top": 0.44,
+        "width": 1.9
+      },
+      {
+        "section": "uneven",
+        "kind": "lift",
+        "x": 17.83,
+        "length": 0.38,
+        "top": 0.33,
+        "width": 1.9
+      },
+      {
+        "section": "uneven",
+        "kind": "lift",
+        "x": 18.21,
+        "length": 0.38,
+        "top": 0.22,
+        "width": 1.9
+      },
+      {
+        "section": "uneven",
+        "kind": "lift",
+        "x": 18.59,
+        "length": 0.38,
+        "top": 0.11,
+        "width": 1.9
+      },
+      {
+        "section": "slide",
+        "kind": "slide",
+        "x": 20.6,
+        "length": 0.8,
+        "top": 0.06,
+        "width": 1.9
+      },
+      {
+        "section": "slide",
+        "kind": "slide",
+        "x": 21.4,
+        "length": 0.8,
+        "top": 0.06,
+        "width": 1.9
+      },
+      {
+        "section": "slide",
+        "kind": "slide",
+        "x": 22.2,
+        "length": 0.8,
+        "top": 0.06,
+        "width": 1.9
+      }
+    ],
+    "sections": [
+      {
+        "section": "bridge",
+        "title": "Bridge that rises and sinks",
+        "from": 1.6,
+        "to": 6.56
+      },
+      {
+        "section": "stairs",
+        "title": "Stairs with moving steps",
+        "from": 8.0,
+        "to": 11.18
+      },
+      {
+        "section": "tilt",
+        "title": "Plates that roll sideways",
+        "from": 12.3,
+        "to": 14.7
+      },
+      {
+        "section": "uneven",
+        "title": "Stairs of uneven steps",
+        "from": 15.6,
+        "to": 18.78
+      },
+      {
+        "section": "slide",
+        "title": "Plates that slide sideways",
+        "from": 20.2,
+        "to": 22.6
+      }
+    ],
+    "amount": {
+      "bridge": [
+        0,
+        0.12,
+        0.2,
+        0.28,
+        0.32
+      ],
+      "stairs": [
+        0,
+        0.04,
+        0.06,
+        0.08,
+        0.1
+      ],
+      "tilt": [
+        0,
+        8.0,
+        12.0,
+        16.0,
+        20.0
+      ],
+      "uneven": [
+        0,
+        0.03,
+        0.05,
+        0.07,
+        0.09
+      ],
+      "slide": [
+        0,
+        0.1,
+        0.16,
+        0.22,
+        0.28
+      ]
+    },
+    "period_s": {
+      "bridge": [
+        4,
+        4.0,
+        2.8,
+        2.0,
+        1.6
+      ],
+      "stairs": [
+        3,
+        3.0,
+        2.2,
+        1.6,
+        1.3
+      ],
+      "tilt": [
+        3,
+        3.0,
+        2.2,
+        1.7,
+        1.4
+      ],
+      "uneven": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "slide": [
+        2,
+        2.2,
+        1.6,
+        1.3,
+        1.1
+      ]
+    }
+  },
+  "missions": [
+    {
+      "key": "warehouse",
+      "title": "Warehouse, carrying a tote",
+      "ranges": {
+        "load": [
+          2,
+          6
+        ],
+        "speed": [
+          0.7,
+          1.0
+        ],
+        "grip": [
+          0.6,
+          1.0
+        ],
+        "noise": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "key": "wet",
+      "title": "Outdoors in the wet",
+      "ranges": {
+        "grip": [
+          0.35,
+          0.6
+        ],
+        "noise": [
+          1,
+          3
+        ],
+        "load": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "key": "crowd",
+      "title": "In a crowd that bumps it",
+      "ranges": {
+        "fire": [
+          4,
+          20
+        ],
+        "speed": [
+          0.5,
+          0.7
+        ]
+      }
+    },
+    {
+      "key": "remote",
+      "title": "Controlled from a remote computer",
+      "ranges": {
+        "lag": [
+          20,
+          40
+        ],
+        "noise": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "key": "worn",
+      "title": "Worn robot, late in its battery",
+      "ranges": {
+        "strength": [
+          0.5,
+          0.75
+        ],
+        "noise": [
+          1,
+          3
+        ],
+        "load": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "key": "site",
+      "title": "Damaged site",
+      "ranges": {
+        "fire": [
+          4,
+          14
+        ],
+        "load": [
+          2,
+          6
+        ],
+        "grip": [
+          0.45,
+          0.8
+        ],
+        "noise": [
+          1,
+          3
+        ],
+        "strength": [
+          0.65,
+          0.9
+        ]
+      }
+    }
+  ],
+  "trained": {
+    "supermimic": {
+      "seed": 8,
+      "minutes": 60.01345900297165,
+      "env_steps_m": 46.1312,
+      "gpu_energy": {
+        "mean_w": 127.3,
+        "wh": 127.36,
+        "samples": 714
+      },
+      "best_in_training": [
+        100.0,
+        25.0
+      ],
+      "device": "NVIDIA GeForce RTX 3070 (MuJoCo Warp)"
+    }
+  }
+}
